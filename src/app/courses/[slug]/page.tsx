@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "next/link";import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Clock3, ExternalLink } from "lucide-react";
 import { courses } from "@/lib/data";
 import { enrollInCourse } from "@/app/auth/actions";
-import CourseLearningKit from "@/components/CourseLearningKit";
+import CourseLearningKit from "@/components/CourseLearningKit";import {courseLessons} from "@/lib/course-lessons";import {courseMedia} from "@/lib/editorial-media";
 
 type Props = { params: Promise<{slug:string}> };
 const siteUrl = "https://siteshahab.vercel.app";
@@ -40,12 +40,12 @@ export default async function CoursePage({params}:Props){
     <Link href="/courses" className="back-link"><ArrowRight size={17}/> بازگشت به دوره‌ها</Link>
     <div className="detail-layout">
       <div>
-        <div className={`detail-art ${course.color}`}><span>{course.icon}</span><small>LEARN • PRACTICE • BUILD</small></div>
+        <div className={`detail-art detail-art-photo ${course.color}`}><Image src={courseCover.src} alt={courseCover.alt} fill priority sizes="(max-width: 800px) 100vw, 700px"/><span>{course.icon}</span><small>LEARN • PRACTICE • BUILD</small></div>
         <div className="detail-copy">
           <span className="eyebrow">{course.category}</span><h1>{course.title}</h1><p>{course.description}</p>
           <div className="detail-facts"><span><BookOpen size={17}/>{course.syllabus.length} سرفصل</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div>
           <h2>سرفصل‌های مسیر یادگیری</h2>
-          <ol className="syllabus-list">{course.syllabus.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,"0")}</span>{item}</li>)}</ol>
+          <ol className="syllabus-list">{course.syllabus.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,"0")}</span>{item}</li>)}</ol><section className="course-deep-lessons"><span className="eyebrow">آموزش تفصیلی همراه با مثال هتلداری و گردشگری</span><h2>درس‌ها را با مثال واقعی یاد بگیرید</h2><p className="course-deep-intro">فهرست بالا نقشه راه را نشان می‌دهد. در این قسمت، مفاهیم اصلی را باز می‌کنیم، کاربردشان را در هتل و گردشگری می‌بینیم و برای هر درس یک تمرین انجام می‌دهیم. لازم نیست همه مطالب را از قبل بدانید.</p>{courseLessonsForPage.map((lesson,i)=><article className="course-deep-lesson" key={lesson.title}><div className="course-lesson-heading"><span>درس {String(i+1).padStart(2,"0")}</span><h3>{lesson.title}</h3></div><p>{lesson.explanation}</p><div className="course-hotel-example"><b>مثال در هتل و گردشگری</b><p>{lesson.hotelExample}</p></div><div className="course-exercise"><b>تمرین این درس</b><p>{lesson.exercise}</p></div></article>)}</section>
           <form action={enrollInCourse}><input type="hidden" name="slug" value={course.slug}/><button type="submit" className="button button-dark">ثبت‌نام در مسیر <ArrowRight size={18}/></button></form>
         </div>
       </div>
