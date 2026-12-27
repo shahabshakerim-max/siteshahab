@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, Clock3, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Clock3, ExternalLink } from "lucide-react";
 import { courses } from "@/lib/data";
 import { enrollInCourse, markLessonComplete } from "@/app/auth/actions";
 import { createClient } from "@/lib/supabase/server";
