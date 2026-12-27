@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { courses } from "@/lib/data";
+export const metadata: Metadata = { title: "دوره‌های آموزشی" };
+export default function CoursesPage() { return <section className="section container page-section"><div className="page-intro"><span className="eyebrow">کتابخانه یادگیری</span><h1>دوره‌ای برای <span>قدم بعدی تو.</span></h1><p>از آشنایی با مفاهیم پایه تا مهارت‌های تخصصی؛ مسیر مناسب خودت را پیدا کن.</p></div><div className="course-grid all-courses">{courses.map((course,i)=><Link href={`/courses/${course.slug}`} className="course-card" key={course.slug}><div className={`course-art ${course.color}`}><span className="course-symbol">{course.icon}</span><span className="course-number">۰{i+1}</span><span className="art-ring"/></div><div className="course-content"><div className="course-meta"><span>{course.level}</span><span>{course.duration}</span></div><h3>{course.title}</h3><p>{course.description}</p><div className="card-bottom"><span>{course.lessons} درس</span><span className="round-arrow"><ArrowLeft size={17}/></span></div></div></Link>)}</div></section>; }
