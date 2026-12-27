@@ -7,10 +7,10 @@ type Props = {
   entries: ArchiveEntry[];
   children: ReactNode;
   className?: string;
-  initialPageSize?: number;
+  initialPageSize?: number;\n  showDateFilters?: boolean;
 };
 
-export default function ArchiveList({ entries, children, className = "", initialPageSize = 6 }: Props) {
+export default function ArchiveList({ entries, children, className = "", initialPageSize = 6, showDateFilters = true }: Props) {
   const nodes = Children.toArray(children);
   const [year, setYear] = useState("همه سال‌ها");
   const [month, setMonth] = useState("همه ماه‌ها");
