@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, Clock3, ExternalLink } from "lucide-react";
 import { courses } from "@/lib/data";
 import { enrollInCourse, markLessonComplete } from "@/app/auth/actions";
 import { createClient } from "@/lib/supabase/server";
-import CourseLearningKit from "@/components/CourseLearningKit";import {courseLessons} from "@/lib/course-lessons";import {courseMedia} from "@/lib/editorial-media";
+import CourseLearningKit from "@/components/CourseLearningKit";import CourseLessonsList from "@/components/CourseLessonsList";import {courseLessons} from "@/lib/course-lessons";import {courseMedia} from "@/lib/editorial-media";
 
 type Props = { params: Promise<{slug:string}> };
 const siteUrl = "https://siteshahab.vercel.app";
@@ -63,9 +63,9 @@ export default async function CoursePage({params}:Props){
         <div className={`detail-art detail-art-photo ${course.color}`}><Image src={courseCover.src} alt={courseCover.alt} fill priority sizes="(max-width: 800px) 100vw, 700px"/><span>{course.icon}</span><small>LEARN • PRACTICE • BUILD</small></div>
         <div className="detail-copy">
           <span className="eyebrow">{course.category}</span><h1>{course.title}</h1><p>{course.description}</p>
-          <div className="detail-facts"><span><BookOpen size={17}/>{course.syllabus.length} سرفصل</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div>
+          <div className="detail-facts"><span><BookOpen size={17}/>{course.syllabus.length} سرفصل · {courseLessonsForPage.length} درس تفصیلی</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div>
           <h2>سرفصل‌های مسیر یادگیری</h2>
-          <ol className="syllabus-list">{course.syllabus.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,"0")}</span>{item}</li>)}</ol><section className="course-deep-lessons"><span className="eyebrow">آموزش تفصیلی همراه با مثال هتلداری و گردشگری</span><h2>درس‌ها را با مثال واقعی یاد بگیرید</h2><p className="course-deep-intro">فهرست بالا نقشه راه را نشان می‌دهد. در این قسمت، مفاهیم اصلی را باز می‌کنیم، کاربردشان را در هتل و گردشگری می‌بینیم و برای هر درس یک تمرین انجام می‌دهیم. لازم نیست همه مطالب را از قبل بدانید.</p>{courseLessonsForPage.map((lesson,i)=><article className="course-deep-lesson" key={lesson.title}><div className="course-lesson-heading"><span>درس {String(i+1).padStart(2,"0")}</span><h3>{lesson.title}</h3></div><p>{lesson.explanation}</p><div className="course-hotel-example"><b>مثال در هتل و گردشگری</b><p>{lesson.hotelExample}</p></div><div className="course-exercise"><b>تمرین این درس</b><p>{lesson.exercise}</p></div>{lessonIds[i]&&(completedLessonIds.includes(lessonIds[i])?<p className="lesson-progress-done">✓ این درس در صفحه شخصی شما تکمیل شده است.</p>:signedIn?<form action={markLessonComplete} className="lesson-progress-form"><input type="hidden" name="slug" value={slug}/><input type="hidden" name="lesson_id" value={lessonIds[i]}/><button type="submit" className="button button-outline">این درس را تکمیل کردم</button></form>:<Link href="/login" className="lesson-progress-link">برای ثبت پیشرفت وارد حساب کاربری شوید</Link>)}</article>)}</section>
+          <ol className="syllabus-list">{course.syllabus.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,"0")}</span>{item}</li>)}</ol><section className="course-deep-lessons"><span className="eyebrow">آموزش تفصیلی همراه با مثال هتلداری و گردشگری</span><h2>درس‌ها را باز کنید و مرحله‌به‌مرحله یاد بگیرید</h2><p className="course-deep-intro">هر درس یک صفحه مستقل دارد و شامل توضیح مفهوم، مثال از هتل و گردشگری، تمرین و پیوند به مطالب مرتبط است. برای شروع روی عنوان هر درس بزنید.</p><CourseLessonsList slug={slug} lessons={courseLessonsForPage} lessonIds={lessonIds} completedLessonIds={completedLessonIds} signedIn={signedIn} markComplete={markLessonComplete}/></section>
           <form action={enrollInCourse}><input type="hidden" name="slug" value={course.slug}/><button type="submit" className="button button-dark">ثبت‌نام در مسیر <ArrowRight size={18}/></button></form>
         </div>
       </div>
