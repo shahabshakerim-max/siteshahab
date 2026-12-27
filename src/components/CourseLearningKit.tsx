@@ -96,7 +96,7 @@ export default function CourseLearningKit({ slug, title, syllabus }: Props) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const score = useMemo(() => answers.reduce((sum, answer, index) => sum + (answer === questions[index]?.answer ? 1 : 0), 0), [answers, questions]);
-  const complete = answers.length === questions.length;
+  const complete = questions.every((_, index) => answers[index] !== undefined);
   return (
     <section className="learning-kit" aria-labelledby="practice-title">
       <div className="kit-heading"><span className="eyebrow">یادگیری فعال</span><h2 id="practice-title">از مطالعه تا مهارت واقعی</h2><p>هر مسیر با هدف روشن، تمرین، سنجش و یک خروجی قابل ارائه کامل می‌شود.</p></div>
