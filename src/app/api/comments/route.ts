@@ -8,14 +8,24 @@ export const dynamic = "force-dynamic";
 
 function isAdmin(request: Request) {
   const expected = process.env.ADMIN_REPLY_TOKEN || "";
-  const actual = (request.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const actual = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!expected || !actual) return false;
   const a = Buffer.from(actual), b = Buffer.from(expected);
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
 export async function GET(request: Request) {
-  const path = new URL(request.url).searchParams.get("path") || "";
+  const requestUrl = new URL(request.url);
+  if (requestUrl.searchParams.get("pending") === "1") {
+    if (!isAdmin(request)) return NextResponse.json({ error: "دسترسی غیرمجاز است." }, { status: 401 });
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) return NextResponse.json({ error: "تنظیمات مدیریتی ناقص است." }, { status: 503 });
+    const admin = createAdminClient(url, key, { auth: { persistSession: false } });
+    const { data, error } = await admin.from("article_comments").select("id,content_path,author_name,body,created_at").eq("status", "pending").order("created_at", { ascending: true }).limit(100);
+    if (error) return NextResponse.json({ error: "خواندن صف بررسی دیدگاه‌ها ممکن نشد." }, { status: 503 });
+    return NextResponse.json({ comments: data || [] }, { headers: { "Cache-Control": "no-store" } });
+  }
+  const path = requestUrl.searchParams.get("path") || "";
   if (!/^\/(knowledge|projects)\/[a-z0-9-]+$/.test(path)) {
     return NextResponse.json({ error: "مسیر مطلب معتبر نیست." }, { status: 400 });
   }
