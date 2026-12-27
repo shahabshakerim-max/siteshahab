@@ -1,40 +1,65 @@
-# فرداچی — راهنمای هویت برند
+# فرداچی — Brand System 2.0
+## Brand idea
+A premium editorial intelligence journal for the hospitality and tourism industry. The brand should feel like a blend of a luxury hotel journal, a serious research publication and a contemporary travel-tech studio — never like a generic AI tool directory.
 
-## جایگاه برند
-مرجع فارسی‌زبان و شواهد‌محور هوش مصنوعی در هتلداری، مهمان‌نوازی و گردشگری؛ از پژوهش تا اجرای عملی. آموزش عمومی هوش مصنوعی نقش مکمل دارد.
+## Positioning
+مرجع تخصصی و فارسی هوش مصنوعی در هتلداری، مهمان‌نوازی و گردشگری؛ از پژوهش و خبر تا طراحی پایلوت و پیاده‌سازی مسئولانه.
 
-## نشان و امضای بصری
-- نام نوشتاری: «فرداچی»
-- نشان متنی فعلی: حرف «ف» در قاب سبز لیمویی؛ تا زمان دریافت فایل لوگوی برداری اختصاصی، همین نشان ساده و ثابت استفاده شود.
-- امضای بصری: زمینه روشن و فضای سفید، سبز جنگلی برای تیتر و ناوبری، سبز لیمویی فقط برای تأکید، عکس‌های واقعی و افقی از تجربه مهمان‌نوازی.
-- از گرادیان‌های پرزرق‌وبرق، آیکون‌های تزئینی متعدد و عکس‌های بی‌ربط فناوری پرهیز شود.
+## Visual signature
+Dark forest-green editorial canvas, warm champagne-metal accents, architectural photography, thin framing lines, square/low-radius geometry, oversized Persian headlines and generous whitespace. The signature device is the champagne hairline frame around a dark architectural image.
 
-## رنگ‌ها
-| نقش | نام | HEX |
-|---|---|---|
-| رنگ اصلی | سبز جنگلی | #17231F |
-| زمینه | سفید گرم | #FBFCF9 |
-| تأکید | سبز لیمویی | #C7F36B |
-| متن فرعی | خاکستری سبز | #75817B |
-| خطوط | سبز خاکستری روشن | #E7EBE4 |
-| زمینه مکمل | سبز مریم‌گلی | #EFF5E7 |
+## Palette
+- Obsidian forest: #101B17 — primary dark
+- Deep evergreen: #182B23 — secondary dark
+- Champagne brass: #C5A77A — premium accent
+- Warm ivory: #F8F7F3 — page background
+- Limestone: #E8E1D4 — soft panel
+- Sage: #B7D88A — restrained success accent
+- Graphite: #526057 — body text
+- Hairline: #E6E3DA — dividers
 
-## تایپوگرافی
-- فارسی: Vazirmatn در صورت در دسترس بودن؛ جایگزین پایدار: Tahoma، سپس Arial.
-- تیترها وزن ۷۰۰ تا ۸۰۰؛ متن بدنه وزن ۴۰۰.
-- اعداد، واحدها و اصطلاحات انگلیسی در کنار معادل فارسی روشن نوشته شوند.
+Use champagne as a small accent, not as a large fill. Use dark backgrounds for hero, research features and CTA bands. Keep content pages warm ivory with high contrast.
 
-## لحن و واژه‌نامه
-- «هوش مصنوعی» به‌جای «AI» در متن فارسی؛ در نخستین کاربرد می‌توان AI را داخل پرانتز آورد.
-- «هتلداری»، «مهمان‌نوازی»، «گردشگری»، «مدیریت درآمد»، «پایلوت»، «مطالعه موردی» و «شاخص کلیدی عملکرد (KPI)» با معنای ثابت به‌کار روند.
-- «اجراشده و مستند»، «پژوهش/پایلوت» و «راهنمای پیشنهادی» هرگز به‌جای یکدیگر استفاده نشوند.
-- جمله‌ها کوتاه، دقیق و فعال باشند. از ترجمه تحت‌اللفظی و اصطلاح مبهم پرهیز شود.
+## Typography
+- Persian UI/body: Vazirmatn (fallback Tahoma, Arial)
+- Persian display: Vazirmatn, weight 700–800, tight but readable line-height
+- Latin labels: system sans, uppercase, tracking 0.12em
+- Never use Nastaliq for functional UI or dense body text.
+- Paragraph line-height: 2.0–2.4 for Persian.
 
-## قواعد تصویر
-- اولویت با عکس واقعی مرتبط با هتل، پذیرش، اتاق، رستوران، مقصد و تجربه سفر.
-- از عکس دارای مجوز روشن استفاده شود؛ نام عکاس و پیوند مجوز/صفحه اصلی تصویر در کنار تصویر ثبت شود.
-- متن جایگزین (alt) توصیفی و طبیعی باشد، نه انباشته از کلیدواژه.
-- تصویر تزئینی باید alt خالی داشته باشد؛ تصویر اطلاع‌رسان باید alt دقیق داشته باشد.
+## Photography
+Use original commissioned/generated editorial images for hero and section covers where possible. Subjects: refined hotel architecture, concierge interactions, destination landscapes, culinary hospitality, smart-room details and tourism operations. Realistic, cinematic, sophisticated, natural skin tones, warm ambient lighting, architectural composition. No generic robot heads, neon circuit brains, random abstract stock visuals or fake interface text.
+All external photography requires a verified license and visible photographer/source attribution. Generated images should be labelled as AI-generated when disclosure is relevant; do not imply a real property or real customer case.
 
-## استفاده ثابت
-رنگ‌ها، تایپوگرافی، نشان و لحن در همه صفحات، خبرنامه، تصاویر اجتماعی و محتوای آموزشی از همین فایل و src/lib/brand.ts پیروی کنند. تغییر هویت بصری فقط با ویرایش این مرجع انجام شود.
+## Components
+- Radius: 2–4px for premium editorial components; avoid bubbly pill UI except filters/status.
+- Buttons: squared corners, dark evergreen primary, champagne outline or ivory secondary.
+- Cards: subtle hairline borders, low shadows, strong title hierarchy.
+- Images: 16:9 or 4:3, crop with focal point preserved, no stretched assets.
+- Hero: dark canvas, large Persian headline, one architectural image, no decorative random floating chips unless tied to actual product categories.
+- Chat: fixed discreet concierge-style launcher, compact welcome panel, clear human handoff.
+- Article: visible evidence label, reading time, publication date, source list, methodology, practical interpretation, pros/cons and implementation checklist.
+
+## Voice and Persian glossary
+- AI: هوش مصنوعی
+- Generative AI: هوش مصنوعی مولد
+- Hospitality: مهمان‌نوازی
+- Guest experience: تجربه مهمان
+- Revenue management: مدیریت درآمد
+- Dynamic pricing: قیمت‌گذاری پویا
+- Demand forecasting: پیش‌بینی تقاضا
+- Conversational AI: هوش مصنوعی مکالمه‌ای
+- Retrieval-augmented generation (RAG): تولید تقویت‌شده با بازیابی
+- Human handoff: ارجاع به نیروی انسانی
+- Pilot: اجرای آزمایشی / پایلوت
+- KPI: شاخص کلیدی عملکرد
+- RevPAR: درآمد اتاق به‌ازای هر اتاقِ در دسترس
+- ADR: میانگین نرخ روزانه اتاق
+- OTA: آژانس مسافرتی آنلاین
+- PMS: سامانه مدیریت هتل
+- F&B: غذا و نوشیدنی
+
+Prefer clear Persian first; show English technical term in parentheses on first use. Do not transliterate technical terms when a precise Persian equivalent exists.
+
+## Editorial rules
+Every research page identifies study type, publication date, sample/method, findings, limitations and practical implications. A case study is not independent causal proof. A proposal is never labelled as implemented. Link to the publisher or primary source. Do not reproduce full copyrighted articles; publish original Persian analysis and permitted quotations only.
