@@ -1,10 +1,1 @@
-import type {Metadata} from "next";
-import {redirect} from "next/navigation";
-import {createClient} from "@/lib/supabase/server";
-import AssistantChat from "@/components/AssistantChat";
-export const metadata:Metadata={title:"دستیار هوشمند"};
-export default async function AssistantPage(){
- let supabase;try{supabase=await createClient();}catch{redirect("/login?error=setup");}
- const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
- return <section className="section container page-section"><div className="page-intro"><span className="eyebrow">همراه یادگیری تو</span><h1>دستیار <span>هوشمند.</span></h1><p>سؤالت را بپرس، مفهوم‌ها را روشن کن و برای تمرین ایده بگیر.</p></div><AssistantChat/></section>;
-}
+import type {Metadata} from "next";import AssistantChat from "@/components/AssistantChat";export const metadata:Metadata={title:"دستیار هوشمند هتلداری و گردشگری"};export default function AssistantPage(){return <section className="section container page-section"><div className="page-intro"><span className="eyebrow">Hospitality AI Copilot</span><h1>دستیار <span>هوشمند صنعت سفر.</span></h1><p>برای طراحی پروژه، انتخاب ابزار، تحلیل کاربرد AI و برنامه‌ریزی پیاده‌سازی در هتل و گردشگری سؤال بپرس.</p></div><AssistantChat/></section>;}

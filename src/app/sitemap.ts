@@ -1,17 +1,1 @@
-import type { MetadataRoute } from "next";
-import { courses } from "@/lib/data";
-
-const siteUrl = "https://siteshahab.vercel.app";
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    { url: siteUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}/courses`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    ...courses.map((course) => ({
-      url: `${siteUrl}/courses/${course.slug}`,
-      lastModified: new Date(course.updatedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.8
-    }))
-  ];
-}
+import type {MetadataRoute} from "next";import {courses} from "@/lib/data";import {industryArticles} from "@/lib/industry-data";const siteUrl="https://siteshahab.vercel.app";export default function sitemap():MetadataRoute.Sitemap{const now=new Date();return [{url:siteUrl,lastModified:now,changeFrequency:"weekly",priority:1},{url:`${siteUrl}/industry`,lastModified:now,changeFrequency:"weekly",priority:.95},{url:`${siteUrl}/knowledge`,lastModified:now,changeFrequency:"weekly",priority:.9},{url:`${siteUrl}/news`,lastModified:now,changeFrequency:"daily",priority:.85},{url:`${siteUrl}/projects`,lastModified:now,changeFrequency:"monthly",priority:.85},{url:`${siteUrl}/newsletter`,lastModified:now,changeFrequency:"monthly",priority:.5},{url:`${siteUrl}/courses`,lastModified:now,changeFrequency:"weekly",priority:.8},...industryArticles.map(a=>({url:`${siteUrl}/knowledge/${a.slug}`,lastModified:now,changeFrequency:"monthly" as const,priority:.8})),...courses.map(c=>({url:`${siteUrl}/courses/${c.slug}`,lastModified:new Date(c.updatedAt),changeFrequency:"monthly" as const,priority:.65}))];}
