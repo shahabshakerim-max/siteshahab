@@ -875,3 +875,13 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .footer small{color:rgba(255,255,255,.5)}
 @media(max-width:900px){.plugin-grid,.software-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-slider{height:700px}.home-slider-content{padding-top:110px}.home-slider-content h1{font-size:clamp(2.2rem,6vw,3.5rem)}}
 @media(max-width:640px){.topline-inner{min-height:30px;font-size:9px}.nav-wrap{min-height:68px}.home-slider{height:690px;min-height:690px}.home-slider-shade{background:linear-gradient(90deg,rgba(8,44,78,.58),rgba(8,44,78,.84)),linear-gradient(0deg,rgba(5,25,43,.5),transparent)}.home-slider-content{padding-top:105px;padding-bottom:85px}.home-slider-content h1{font-size:2.25rem;line-height:1.38}.home-slider-content>p{font-size:14px;line-height:1.9}.hero-search{min-height:52px;margin-top:24px}.slider-controls{margin-top:24px}.slider-counter{bottom:22px;font-size:18px}.section{padding-top:48px;padding-bottom:48px}.section-heading{align-items:flex-start;gap:16px}.section-heading h2{font-size:1.65rem}.sector-card-image{height:210px}.software-hero{min-height:560px}.software-hero-copy{padding-top:100px;padding-bottom:80px}.software-hero-copy h1{font-size:2.35rem}.plugin-grid,.software-grid,.software-path-grid{grid-template-columns:1fr}.plugin-card{min-height:0}.read-aloud{align-items:flex-start}.read-aloud-actions{width:100%}.read-aloud-actions button{flex:1;justify-content:center}.software-ai-note{padding:20px;gap:12px}}
+
+
+.domestic-software{padding-top:72px;padding-bottom:72px}
+.domestic-software-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.domestic-software-grid article{background:#fff;border:1px solid #e5dfd3;border-top:3px solid #b79a62;padding:20px;display:flex;flex-direction:column;gap:10px}
+.domestic-software-grid h3{font-size:17px;color:#082c4e;margin:4px 0}
+.domestic-software-grid p{font-size:11px;line-height:2;color:#64717a}
+.domestic-software-grid a{display:inline-flex;align-items:center;gap:7px;color:#075b91;font-size:11px;font-weight:700;margin-top:auto}
+@media(max-width:900px){.domestic-software-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.domestic-software-grid{grid-template-columns:1fr}}
