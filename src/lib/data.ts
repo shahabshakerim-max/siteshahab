@@ -104,6 +104,8 @@ export const courses: Course[] = [
     resources: [
       {label:"Deep Learning Specialization",publisher:"DeepLearning.AI",url:"https://www.deeplearning.ai/courses/deep-learning-specialization/"},
       {label:"آموزش‌های رسمی PyTorch",publisher:"PyTorch",url:"https://pytorch.org/tutorials/"},
+      {label:"Practical Deep Learning for Coders",publisher:"fast.ai",url:"https://course.fast.ai/"},
+      {label:"دوره‌های متن‌باز یادگیری ماشین",publisher:"Hugging Face",url:"https://huggingface.co/learn"},
       {label:"برنامه هوش مصنوعی برای مبتدیان",publisher:"Microsoft",url:"https://microsoft.github.io/AI-For-Beginners/"}
     ], updatedAt: reviewedAt
   },
