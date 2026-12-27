@@ -20,7 +20,11 @@ export default function sitemap():MetadataRoute.Sitemap{
   {url:siteUrl+"/calculations",lastModified:now,changeFrequency:"monthly",priority:.8},
   {url:siteUrl+"/newsletter",lastModified:now,changeFrequency:"monthly",priority:.5},
   {url:siteUrl+"/assistant",lastModified:now,changeFrequency:"monthly",priority:.5},
-  {url:siteUrl+"/courses",lastModified:now,changeFrequency:"weekly",priority:.8},\n  {url:siteUrl+"/software",lastModified:now,changeFrequency:"monthly",priority:.8},\n  {url:siteUrl+"/plugins",lastModified:now,changeFrequency:"monthly",priority:.75},\n  {url:siteUrl+"/en/software",lastModified:now,changeFrequency:"monthly",priority:.7},\n  {url:siteUrl+"/en/plugins",lastModified:now,changeFrequency:"monthly",priority:.65},
+  {url:siteUrl+"/courses",lastModified:now,changeFrequency:"weekly",priority:.8},
+  {url:siteUrl+"/software",lastModified:now,changeFrequency:"monthly",priority:.8},
+  {url:siteUrl+"/plugins",lastModified:now,changeFrequency:"monthly",priority:.75},
+  {url:siteUrl+"/en/software",lastModified:now,changeFrequency:"monthly",priority:.7},
+  {url:siteUrl+"/en/plugins",lastModified:now,changeFrequency:"monthly",priority:.65},
   ...industryArticles.map(a=>({url:siteUrl+"/knowledge/"+a.slug,lastModified:now,changeFrequency:"monthly" as const,priority:.8,images:[heroImage]})),
   ...courses.map(c=>({url:siteUrl+"/courses/"+c.slug,lastModified:new Date(c.updatedAt),changeFrequency:"monthly" as const,priority:.65}))
  ];
