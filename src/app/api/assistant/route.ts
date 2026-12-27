@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { industryArticles, newsItems, sectors, sectorGuides } from "@/lib/industry-data";
 import { courses } from "@/lib/data";
+import { courseLessons } from "@/lib/course-lessons";
 import { projectGuides } from "@/lib/project-guides";
 import { terms } from "@/lib/glossary";
 
@@ -21,7 +22,7 @@ const docs: KnowledgeDoc[] = [
   ...sectors.map((s) => ({ title: s.title, kind: "حوزه کاربرد", path: "/industry", keywords: [s.title, s.desc], content: s.desc, sources: [{ label: "نقشه کاربردهای صنعت در فرداچی", url: site + "/industry" }] })),
   ...sectorGuides.map((s) => ({ title: s.title, kind: "راهنمای جامع کاربرد و پیاده‌سازی", path: "/industry/" + s.slug, keywords: [s.title, s.problem, ...s.methods.map((m) => m.name), ...s.kpis], content: [s.problem, ...s.methods.flatMap((m) => [m.name, m.how, m.data, m.kpi, m.risk]), ...s.implementation, ...s.kpis].join("\n"), sources: s.sources.map((url) => ({ label: "منبع راهنمای " + s.title, url })) })),
 
-  ...courses.map((c) => ({ title: c.title, kind: "مسیر آموزشی", path: "/courses/" + c.slug, keywords: [c.title, c.category, c.level], content: [c.description, ...c.syllabus].join("\n"), sources: (c.resources || []).map((r) => ({ label: r.label + " · " + r.publisher, url: r.url })) })),
+  ...courses.map((c) => ({ title: c.title, kind: "مسیر آموزشی", path: "/courses/" + c.slug, keywords: [c.title, c.category, c.level], content: [c.description, ...c.syllabus, ...(courseLessons[c.slug] || []).flatMap((lesson) => [lesson.title, lesson.explanation, lesson.hotelExample, lesson.exercise])].join("\n"), sources: (c.resources || []).map((r) => ({ label: r.label + " · " + r.publisher, url: r.url })) })),
   ...projectDocs,
   ...terms.map((t)=>({title:t.fa+" ("+t.en+")",kind:"واژه‌نامه هتلداری",path:"/glossary/"+t.slug,keywords:[t.fa,t.en,t.category],content:[t.definition,t.example].join("\n"),sources:[{label:"واژه‌نامه فرداچی",url:site+"/glossary/"+t.slug}]}))
 ];
