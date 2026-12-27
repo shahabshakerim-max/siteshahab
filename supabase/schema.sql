@@ -47,6 +47,7 @@ create policy "Published lessons are public" on public.lessons for select using(
 create policy "Users can view own enrollments" on public.enrollments for select using(auth.uid()=user_id);
 create policy "Users can enroll themselves" on public.enrollments for insert with check(auth.uid()=user_id);
 create policy "Users can view own progress" on public.lesson_progress for select using(auth.uid()=user_id);
+drop policy if exists "Users can add own progress" on public.lesson_progress;
 drop policy if exists "Users can update own progress" on public.lesson_progress;
 drop policy if exists "Users can mark enrolled lessons complete" on public.lesson_progress;
 create policy "Users can mark enrolled lessons complete"
