@@ -18,8 +18,8 @@ export async function markLessonComplete(formData:FormData){
  if(!user)redirect("/login");
  const {data:lesson}=await supabase.from("lessons").select("id,course_id").eq("id",lessonId).eq("published",true).maybeSingle();
  if(!lesson)redirect("/courses/"+slug+"?error=lesson");
- const {data:enrollment}=await supabase.from("enrollments").select("course_id").eq("user_id",user.id).eq("course_id",lesson.course_id).maybeSingle();
- if(!enrollment)redirect("/courses/"+slug+"?error=enrollfirst");
+ const {error:enrollmentError}=await supabase.from("enrollments").insert({user_id:user.id,course_id:lesson.course_id});
+ if(enrollmentError&&enrollmentError.code!=="23505")redirect("/courses/"+slug+"?error=enroll");
  const {error}=await supabase.from("lesson_progress").insert({user_id:user.id,lesson_id:lessonId});
  if(error&&error.code!=="23505")redirect("/courses/"+slug+"?error=progress");
  redirect("/courses/"+slug+"?progress=1");
