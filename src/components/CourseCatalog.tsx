@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "next/link";import Image from "next/image";import {courseMedia} from "@/lib/editorial-media";
 import { ArrowLeft, Search, SlidersHorizontal } from "lucide-react";
 import type { Course } from "@/lib/data";
 
@@ -26,6 +26,6 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
       <div className="catalog-filter"><span>سطح:</span><div className="filter-chips">{levels.map((item) => <button key={item} type="button" className={level === item ? "filter-chip active" : "filter-chip"} onClick={() => setLevel(item)}>{item}</button>)}</div></div>
       <p className="catalog-count">{filtered.length} مسیر از {courses.length} مسیر</p>
     </div>
-    {filtered.length ? <div className="course-grid all-courses">{filtered.map((course,i)=><Link href={`/courses/${course.slug}`} className="course-card" key={course.slug}><div className={`course-art ${course.color}`}><span className="course-symbol">{course.icon}</span><span className="course-number">{String(i+1).padStart(2,"0")}</span><span className="art-ring"/></div><div className="course-content"><div className="course-meta"><span>{course.level}</span><span>{course.duration}</span></div><h3>{course.title}</h3><p>{course.description}</p><div className="card-bottom"><span>{course.lessons} درس پیشنهادی</span><span className="round-arrow"><ArrowLeft size={17}/></span></div></div></Link>)}</div> : <div className="catalog-empty"><h2>مسیری پیدا نشد</h2><p>عبارت جست‌وجو یا فیلترها را تغییر بده.</p><button className="button button-outline" onClick={() => {setQuery("");setCategory("همه");setLevel("همه");}}>پاک‌کردن فیلترها</button></div>}
+    {filtered.length ? <div className="course-grid all-courses">{filtered.map((course,i)=><Link href={`/courses/${course.slug}`} className="course-card" key={course.slug}><div className={`course-art course-art-photo ${course.color}`}>{courseMedia[course.slug]&&<Image src={courseMedia[course.slug].src} alt={courseMedia[course.slug].alt} fill sizes="(max-width: 700px) 100vw, 33vw"/>}<span className="course-symbol">{course.icon}</span><span className="course-number">{String(i+1).padStart(2,"0")}</span><span className="art-ring"/></div><div className="course-content"><div className="course-meta"><span>{course.level}</span><span>{course.duration}</span></div><h3>{course.title}</h3><p>{course.description}</p><div className="card-bottom"><span>{course.lessons} درس پیشنهادی</span><span className="round-arrow"><ArrowLeft size={17}/></span></div></div></Link>)}</div> : <div className="catalog-empty"><h2>مسیری پیدا نشد</h2><p>عبارت جست‌وجو یا فیلترها را تغییر بده.</p><button className="button button-outline" onClick={() => {setQuery("");setCategory("همه");setLevel("همه");}}>پاک‌کردن فیلترها</button></div>}
   </>;
 }
