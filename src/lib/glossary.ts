@@ -1,5 +1,6 @@
+import {extraTerms} from "./glossary-extra";
 export type Term={slug:string;fa:string;en:string;category:string;definition:string;example:string;related:string[]};
-export const terms:Term[]=[
+const baseTerms:Term[]=[
 {slug:"check-in",fa:"ثبت ورود و تحویل اتاق",en:"Check-in",category:"پذیرش و رزرواسیون",definition:"مراحلی که هتل هنگام ورود مهمان انجام می‌دهد؛ بررسی رزرو، احراز اطلاعات لازم، دریافت تضمین یا تسویه طبق مقررات و تحویل اتاق.",example:"مهمان ساعت ۱۴ می‌رسد؛ پذیرش رزرو را پیدا می‌کند، مدارک لازم را طبق قانون بررسی می‌کند و کلید اتاق را تحویل می‌دهد.",related:["check-out","pms","early-check-in"]},
 {slug:"check-out",fa:"ثبت خروج و تسویه",en:"Check-out",category:"پذیرش و رزرواسیون",definition:"فرایند پایان اقامت؛ بررسی هزینه‌های ثبت‌شده، تسویه حساب، دریافت کلید و تغییر وضعیت اتاق برای خانه‌داری.",example:"پس از خروج مهمان، پذیرش صورت‌حساب را بررسی و اتاق را برای نظافت به خانه‌داری اعلام می‌کند.",related:["check-in","housekeeping","folio"]},
 {slug:"occupancy-rate",fa:"درصد اشغال اتاق",en:"Occupancy Rate",category:"محاسبات و مدیریت درآمد",definition:"نشان می‌دهد چه سهمی از اتاق‌های قابل‌فروش در یک بازه زمانی فروخته یا اشغال شده‌اند. اتاق خارج از سرویس را باید طبق تعریف گزارش از ظرفیت قابل‌فروش کنار گذاشت.",example:"اگر ۸۰ اتاق قابل‌فروش دارید و ۶۰ اتاق فروخته شده، درصد اشغال ۷۵ درصد است.",related:["adr","revpar","room-available"]},
@@ -21,4 +22,5 @@ export const terms:Term[]=[
 {slug:"conversion-rate",fa:"نرخ تبدیل",en:"Conversion Rate",category:"فروش و بازاریابی",definition:"درصد افرادی که پس از دیدن پیشنهاد یا صفحه، اقدام موردنظر مثل رزرو یا ارسال درخواست را انجام می‌دهند.",example:"اگر ۱۰۰۰ نفر صفحه رزرو را ببینند و ۳۰ نفر رزرو کنند، نرخ تبدیل ۳ درصد است.",related:["direct-booking","ota","marketing"]},
 {slug:"roi",fa:"بازده سرمایه‌گذاری",en:"Return on Investment (ROI)",category:"مدیریت و مالی",definition:"نسبت سود خالص حاصل از یک سرمایه‌گذاری به هزینه همان سرمایه‌گذاری. باید دوره زمانی و هزینه‌های منظورشده مشخص باشد.",example:"اگر پروژه ۱۰ میلیون هزینه و ۱۳ میلیون منفعت خالص قابل‌اندازه‌گیری ایجاد کند، ROI برابر ۳۰ درصد است.",related:["cost-benefit","revpar","food-cost"]}
 ];
+export const terms:Term[]=[...baseTerms,...extraTerms];
 export const categories=Array.from(new Set(terms.map(t=>t.category)));
