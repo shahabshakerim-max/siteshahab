@@ -571,3 +571,11 @@ a{transition:color .18s ease}
 .course-hotel-example b,.course-exercise b{font-size:12px;color:#075b91}
 .course-hotel-example p,.course-exercise p{font-size:12px;line-height:2.3;color:#4e6576;margin:6px 0 0}
 @media(max-width:700px){.course-deep-lessons{padding:18px}.course-lesson-heading{align-items:flex-start;flex-direction:column;gap:7px}.course-deep-lesson>p{font-size:13px}}
+
+.project-detail-cover{height:320px;position:relative;overflow:hidden;border-radius:18px;margin:18px 0 28px;background:#edf3f7}
+.project-detail-cover img{object-fit:cover}
+.industry-visual-editorial{position:relative;overflow:hidden;border-radius:22px}
+.industry-visual-editorial>img{object-fit:cover;opacity:.72}
+.industry-visual-editorial:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#082c4e65,#082c4e15)}
+.industry-visual-editorial .visual-main,.industry-visual-editorial .visual-chip{z-index:1;position:relative}
+@media(max-width:700px){.project-detail-cover{height:210px}}
