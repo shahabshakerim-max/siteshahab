@@ -7,3 +7,20 @@ export async function verifyPhoneOtp(formData:FormData){const phone=String(formD
 export async function enrollInCourse(formData:FormData){const slug=String(formData.get("slug")??"");let supabase;try{supabase=await createClient();}catch{redirect("/login?error=setup");}const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");const {data:course}=await supabase.from("courses").select("id").eq("slug",slug).eq("published",true).maybeSingle();if(!course)redirect("/courses");const {error}=await supabase.from("enrollments").upsert({user_id:user.id,course_id:course.id},{onConflict:"user_id,course_id"});if(error)redirect(`/courses/${slug}?error=enroll`);redirect("/dashboard?enrolled=1");}
 export async function signOut(){const supabase=await createClient();await supabase.auth.signOut();redirect("/");}
 export async function updateProfile(formData:FormData){let supabase;try{supabase=await createClient();}catch{redirect("/login?error=setup");}const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");const firstName=String(formData.get("first_name")??"").trim().slice(0,60);const lastName=String(formData.get("last_name")??"").trim().slice(0,60);const interests=formData.getAll("interests").map(String).slice(0,12);if(!firstName||!lastName)redirect("/dashboard?error=profile");const {error}=await supabase.auth.updateUser({data:{first_name:firstName,last_name:lastName,interests}});if(error)redirect("/dashboard?error=profile");redirect("/dashboard?updated=1");}
+
+export async function markLessonComplete(formData:FormData){
+ const slug=String(formData.get("slug")??"");
+ const lessonId=String(formData.get("lesson_id")??"");
+ if(!lessonId||!slug)redirect("/courses");
+ let supabase;
+ try{supabase=await createClient();}catch{redirect("/login?error=setup");}
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user)redirect("/login");
+ const {data:lesson}=await supabase.from("lessons").select("id,course_id").eq("id",lessonId).eq("published",true).maybeSingle();
+ if(!lesson)redirect("/courses/"+slug+"?error=lesson");
+ const {data:enrollment}=await supabase.from("enrollments").select("course_id").eq("user_id",user.id).eq("course_id",lesson.course_id).maybeSingle();
+ if(!enrollment)redirect("/courses/"+slug+"?error=enrollfirst");
+ const {error}=await supabase.from("lesson_progress").insert({user_id:user.id,lesson_id:lessonId});
+ if(error&&error.code!=="23505")redirect("/courses/"+slug+"?error=progress");
+ redirect("/courses/"+slug+"?progress=1");
+}
