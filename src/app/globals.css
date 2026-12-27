@@ -214,3 +214,6 @@ h1,h2,h3{letter-spacing:-.55px}
 .chat-popup .chat-message{max-width:96%;padding:10px 12px}
 .chat-popup .chat-message p{font-size:11px;line-height:1.9}
 @media(max-width:600px){.chat-launcher{bottom:12px;right:12px}.chat-popup{right:-2px;bottom:64px;width:calc(100vw - 24px)}.chat-launch-button{padding:12px 14px}.industry-hero-grid{min-height:unset}.industry-visual{min-height:330px}.method-facts{grid-template-columns:1fr}.sector-detail h1{font-size:28px}.editorial-note{display:block}.editorial-note b{margin-bottom:7px}.kpi-grid{grid-template-columns:1fr}}
+
+.industry-visual{background:linear-gradient(90deg,#101b1740,#101b1770),url('/fardachi-hotel-hero.webp') center/cover no-repeat}
+.generated-image-credit{position:absolute;bottom:12px;left:12px;color:#fff;background:#17231fbb;padding:5px 10px;border-radius:3px;font-size:10px}
