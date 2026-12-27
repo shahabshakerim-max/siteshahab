@@ -22,15 +22,15 @@ export const articleMedia:Record<string,{src:string;alt:string}>={
 "genai-consumer-effects-hospitality-2026":{src:"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1800&q=88",alt:"اقامتگاه و تصمیم‌گیری مسافر"}
 };
 export const hotelBrands=[
-{name:"Hilton",logo:"https://cdn.simpleicons.org/hilton/082C4E"},
-{name:"Marriott",logo:"https://cdn.simpleicons.org/marriott/082C4E"},
-{name:"Hyatt",logo:"https://cdn.simpleicons.org/hyatt/082C4E"},
-{name:"Accor",logo:"https://cdn.simpleicons.org/accor/082C4E"},
-{name:"IHG",logo:"https://cdn.simpleicons.org/ihg/082C4E"},
-{name:"Radisson",logo:"https://cdn.simpleicons.org/radisson/082C4E"},
-{name:"Booking.com",logo:"https://cdn.simpleicons.org/bookingdotcom/082C4E"},
-{name:"Expedia",logo:"https://cdn.simpleicons.org/expedia/082C4E"},
-{name:"Amadeus",logo:"https://cdn.simpleicons.org/amadeus/082C4E"}
+{name:"Hilton",logo:"https://cdn.simpleicons.org/hilton/102B5C"},
+{name:"Marriott",logo:"https://cdn.simpleicons.org/marriott/A50034"},
+{name:"Hyatt",logo:"https://cdn.simpleicons.org/hyatt/6F1D46"},
+{name:"Accor",logo:"https://cdn.simpleicons.org/accor/111111"},
+{name:"IHG",logo:"https://cdn.simpleicons.org/ihg/003B4A"},
+{name:"Radisson",logo:"https://cdn.simpleicons.org/radisson/003B70"},
+{name:"Booking.com",logo:"https://cdn.simpleicons.org/bookingdotcom/003580"},
+{name:"Expedia",logo:"https://cdn.simpleicons.org/expedia/F5B316"},
+{name:"Amadeus",logo:"https://cdn.simpleicons.org/amadeus/0B6CE0"}
 ];
 
 export const sectorBrandNames:Record<string,string[]>={
