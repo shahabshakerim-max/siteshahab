@@ -1,13 +1,15 @@
 "use client";
 
-import { Children, ReactNode, useMemo, useState } from "react";
+import { Children, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 
 type ArchiveEntry = { year: string; month: string; category: string };
 type Props = {
   entries: ArchiveEntry[];
   children: ReactNode;
   className?: string;
-  initialPageSize?: number;\n  showDateFilters?: boolean;
+  initialPageSize?: number;
+  showDateFilters?: boolean;
 };
 
 export default function ArchiveList({ entries, children, className = "", initialPageSize = 6, showDateFilters = true }: Props) {
@@ -34,8 +36,10 @@ export default function ArchiveList({ entries, children, className = "", initial
 
   return <div className="archive-wrap">
     <div className="archive-toolbar" aria-label="فیلتر و آرشیو مطالب">
-      <label>سال انتشار<select value={year} onChange={e => resetPage(() => setYear(e.target.value))}>{years.map(x => <option key={x}>{x}</option>)}</select></label>
-      <label>ماه انتشار<select value={month} onChange={e => resetPage(() => setMonth(e.target.value))}>{months.map(x => <option key={x}>{x}</option>)}</select></label>
+      {showDateFilters ? <>
+        <label>سال انتشار<select value={year} onChange={e => resetPage(() => setYear(e.target.value))}>{years.map(x => <option key={x}>{x}</option>)}</select></label>
+        <label>ماه انتشار<select value={month} onChange={e => resetPage(() => setMonth(e.target.value))}>{months.map(x => <option key={x}>{x}</option>)}</select></label>
+      </> : null}
       <label>دسته‌بندی<select value={category} onChange={e => resetPage(() => setCategory(e.target.value))}>{categories.map(x => <option key={x}>{x}</option>)}</select></label>
       <label>تعداد در هر صفحه<select value={pageSize} onChange={e => resetPage(() => setPageSize(Number(e.target.value)))}>{[6,10,20,50].map(x => <option key={x} value={x}>{x} مطلب</option>)}</select></label>
     </div>
