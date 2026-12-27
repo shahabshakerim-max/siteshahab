@@ -18,6 +18,11 @@ values
 ('ai-ethics','هوش مصنوعی مسئولانه، امنیت و حریم خصوصی','شناخت ریسک‌ها، سوگیری، حفاظت داده، ارزیابی ایمنی و استفاده مسئولانه از سامانه‌های هوشمند.','همه سطوح',true)
 on conflict (slug) do update set title=excluded.title, description=excluded.description, level=excluded.level, published=true;
 
+-- Hide legacy course slugs that are no longer part of the current public catalog; keep their data intact.
+update public.courses
+set published = false
+where slug not in ('ai-basics', 'ai-productivity', 'prompt-engineering', 'chatgpt', 'claude-gemini', 'ai-image-video', 'python-ai', 'machine-learning', 'deep-learning', 'llm-apps', 'ai-agents', 'mcp-context', 'ai-ethics');
+
 insert into public.lessons (course_id, title, body, position, published)
 select c.id, v.title, v.body, v.position, true
 from public.courses c
