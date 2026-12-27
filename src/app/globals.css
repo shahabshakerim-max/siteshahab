@@ -890,3 +890,12 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .english-home-hero .home-slider-content h1,.english-home-hero .home-slider-content>p{margin-left:0;margin-right:auto}
 .english-home-hero .industry-tags{justify-content:flex-start}
 .english-home-hero .hero-actions{justify-content:flex-start}
+
+.plugin-icon img{width:32px;height:32px;object-fit:contain}
+.software-learn{margin:16px 0 4px;border-top:1px solid rgba(8,44,78,.1);border-bottom:1px solid rgba(8,44,78,.1);padding:12px 0}
+.software-learn summary{cursor:pointer;display:flex;align-items:center;gap:8px;color:#075b91;font-size:13px;font-weight:800;list-style:none}
+.software-learn summary::-webkit-details-marker{display:none}
+.software-learn summary:after{content:"+";margin-inline-start:auto;font-size:19px;color:#b79a62}
+.software-learn[open] summary:after{content:"−"}
+.software-learn ol{padding-inline-start:22px;margin:12px 0 4px;color:#5c7180;font-size:13px;line-height:1.9}
+.software-learn li{margin-bottom:6px}
