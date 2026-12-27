@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Clock3, ExternalLink } from "lucide-re
 import { courses } from "@/lib/data";
 import { enrollInCourse, markLessonComplete } from "@/app/auth/actions";
 import { createClient } from "@/lib/supabase/server";
-import CourseLearningKit from "@/components/CourseLearningKit";import CourseLessonsList from "@/components/CourseLessonsList";import {courseLessons} from "@/lib/course-lessons";import {courseMedia} from "@/lib/editorial-media";
+import CourseLearningKit from "@/components/CourseLearningKit";import ReadAloud from "@/components/ReadAloud";import CourseLessonsList from "@/components/CourseLessonsList";import {courseLessons} from "@/lib/course-lessons";import {courseMedia} from "@/lib/editorial-media";
 
 type Props = { params: Promise<{slug:string}> };
 const siteUrl = "https://siteshahab.vercel.app";
@@ -55,14 +55,14 @@ export default async function CoursePage({params}:Props){
     educationalLevel:course.level,
     teaches:course.syllabus
   };
-  return <section className="section container page-section">
+  return <section id="course-reading-content" className="section container page-section">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(courseJsonLd).replace(/</g,"\\u003c")}}/>
     <Link href="/courses" className="back-link"><ArrowRight size={17}/> بازگشت به دوره‌ها</Link>
     <div className="detail-layout">
       <div>
         <div className={`detail-art detail-art-photo ${course.color}`}><Image src={courseCover.src} alt={courseCover.alt} fill priority sizes="(max-width: 800px) 100vw, 700px"/><span>{course.icon}</span><small>LEARN • PRACTICE • BUILD</small></div>
         <div className="detail-copy">
-          <span className="eyebrow">{course.category}</span><h1>{course.title}</h1><p>{course.description}</p>
+          <span className="eyebrow">{course.category}</span><h1>{course.title}</h1><p>{course.description}</p><ReadAloud targetId="course-reading-content"/>
           <div className="detail-facts"><span><BookOpen size={17}/>{course.syllabus.length} سرفصل · {courseLessonsForPage.length} درس تفصیلی</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div>
           <h2>سرفصل‌های مسیر یادگیری</h2>
           <ol className="syllabus-list">{course.syllabus.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,"0")}</span>{item}</li>)}</ol><section className="course-deep-lessons"><span className="eyebrow">آموزش تفصیلی همراه با مثال هتلداری و گردشگری</span><h2>درس‌ها را باز کنید و مرحله‌به‌مرحله یاد بگیرید</h2><p className="course-deep-intro">هر درس یک صفحه مستقل دارد و شامل توضیح مفهوم، مثال از هتل و گردشگری، تمرین و پیوند به مطالب مرتبط است. برای شروع روی عنوان هر درس بزنید.</p><CourseLessonsList slug={slug} lessons={courseLessonsForPage} lessonIds={lessonIds} completedLessonIds={completedLessonIds} signedIn={signedIn} markComplete={markLessonComplete}/></section>
