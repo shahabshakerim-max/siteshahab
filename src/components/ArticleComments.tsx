@@ -7,6 +7,7 @@ export default function ArticleComments({ path }: { path: string }) {
   const [name, setName] = useState("");
   const [comment, setComment] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function load() {
@@ -24,7 +25,7 @@ export default function ArticleComments({ path }: { path: string }) {
     try {
       const response = await fetch("/api/comments", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path, name, comment })
+        body: JSON.stringify({ path, name, comment, website })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "ثبت دیدگاه انجام نشد.");
@@ -43,7 +44,7 @@ export default function ArticleComments({ path }: { path: string }) {
     <form onSubmit={submit} className="comments-form">
       <label>نام نمایشی<input value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={80} required placeholder="اسمت رو بنویس"/></label>
       <label>دیدگاه<textarea value={comment} onChange={e=>setComment(e.target.value)} minLength={10} maxLength={2000} required rows={4} placeholder="نظرت یا تجربه‌ات درباره این موضوع چیه؟"/></label>
-      <input className="comments-honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/>
+      <input className="comments-honeypot" name="website" value={website} onChange={e=>setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"/>
       <button type="submit" disabled={busy}>{busy ? "در حال ثبت..." : "ارسال برای بررسی"}</button>
       {message && <p role="status">{message}</p>}
     </form>
