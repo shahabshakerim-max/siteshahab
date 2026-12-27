@@ -417,3 +417,42 @@ a{transition:color .18s ease}
 .auth-icon,.empty-icon,.welcome-icon{background:#edf5f9;color:#075b91}
 @media(max-width:800px){.topline-inner{font-size:9px}.topline-inner>div{gap:10px}.nav-group{height:auto;display:block;width:100%}.nav-group>a{height:auto;padding:10px 5px;border:0;justify-content:space-between}.nav-dropdown{position:static;box-shadow:none;border:0;border-radius:0;padding:0 10px 8px;min-width:0}.nav-dropdown.show{display:grid}.nav-links.is-open{display:flex;align-items:stretch;top:115px;max-height:calc(100vh - 115px);overflow:auto}.site-header{height:82px}.nav-actions{margin-right:auto}.nav-search{display:none}}
 @media(max-width:540px){.topline-inner{min-height:29px}.topline-inner>div{display:none}.site-header{height:70px}.nav-links.is-open{top:99px}.home-slider{min-height:550px}.home-slider h1{font-size:33px}.home-slider p{font-size:13px}}
+
+
+.article-reading-guide{display:flex;gap:15px;align-items:flex-start;padding:21px 23px;background:#edf5f9;border:1px solid #dce8ef;border-radius:13px;margin:26px 0 42px}
+.reading-guide-icon{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#dcebf4;color:#064775}
+.article-reading-guide b{font-size:14px;color:#123853}
+.article-reading-guide p{font-size:12px;color:#607384;line-height:2.2;margin:5px 0 0}
+.article-plain-section{margin:38px 0}
+.article-plain-section>h2,.article-terms>h2,.article-sources>h2{font-size:25px;line-height:1.8;color:#123853;margin:8px 0 15px}
+.article-plain-section>p,.article-terms>p{font-size:15px;line-height:2.5;color:#435968}
+.article-example{padding:21px 23px;background:#f7f8f6;border-right:4px solid #b69a67;border-radius:9px;margin:22px 0}
+.article-example>span{display:flex;align-items:center;gap:8px;color:#8b7044;font-weight:800;font-size:13px}
+.article-example p{font-size:14px;line-height:2.4;color:#435968;margin:8px 0 0}
+.article-plain-section h3{font-size:17px;color:#143b58;margin:25px 0 6px}
+.article-terms{margin:40px 0}
+.article-term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.article-term-grid>div{border:1px solid #e4eaee;border-radius:11px;padding:17px;background:#fff}
+.article-term-grid b{font-size:13px;color:#075b91}
+.article-term-grid p{font-size:12px;color:#667783;line-height:2.2;margin:7px 0 0}
+.article-section-lead{font-size:13px!important;color:#6b7b86!important}
+.article-body-paragraph{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:start;margin:15px 0}
+.article-body-paragraph>span{font-size:11px;color:#a38b5d;padding-top:6px;font-weight:800}
+.article-body-paragraph p{font-size:14px;line-height:2.5;color:#3e5667;margin:0}
+.article-caution{display:flex;gap:13px;align-items:flex-start;padding:19px 22px;background:#fff8ee;border:1px solid #f1e4ce;border-radius:11px;margin:35px 0}
+.article-caution>svg{color:#a67d3e;flex:none;margin-top:3px}
+.article-caution b{font-size:13px;color:#775c30}
+.article-caution p{font-size:12px;line-height:2.2;color:#74664f;margin:5px 0 0}
+.manager-takeaway{padding:20px 22px;background:#edf5f9;border-radius:10px;margin-top:22px}
+.manager-takeaway b{font-size:13px;color:#075b91}
+.manager-takeaway p{font-size:13px;line-height:2.3;color:#526979;margin:7px 0 0}
+.article-sources{margin:40px 0}
+.article-sources>p{font-size:12px;line-height:2.2;color:#667783}
+.article-sources>a{display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid #e4eaee;border-radius:10px;margin:10px 0;color:#075b91}
+.article-sources>a span{flex:1;display:grid;gap:4px;min-width:0}
+.article-sources>a b{font-size:12px}
+.article-sources>a small{font-size:10px;color:#82919b;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.copyright-note{border-top:1px solid #e4eaee;padding:22px 0;margin:35px 0;color:#75838c}
+.copyright-note b{font-size:12px;color:#425b6c}
+.copyright-note p{font-size:11px;line-height:2.3;margin:7px 0}
+@media(max-width:700px){.article-term-grid{grid-template-columns:1fr}.article-plain-section>h2,.article-terms>h2,.article-sources>h2{font-size:21px}.article-body-paragraph p,.article-plain-section>p{font-size:13px}.article-reading-guide{padding:16px}.article-sources>a{align-items:flex-start}}
