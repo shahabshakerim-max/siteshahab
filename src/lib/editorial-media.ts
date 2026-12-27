@@ -44,9 +44,9 @@ export const sectorBrandNames:Record<string,string[]>={
 
 export const projectMedia:Record<string,{src:string;alt:string}>={
 "guest-answer-assistant":{src:"https://images.unsplash.com/photo-1758448500688-3ababa93fd67?auto=format&fit=crop&w=2000&q=90",alt:"پذیرش و ارتباط با مهمان"},
-"guest-review-analysis":{src:"https://images.unsplash.com/photo-1748609160056-7b95f30041f0?auto=format&fit=crop&w=2000&q=90",alt:"تحلیل بازخورد و جلسه کیفیت خدمات"},
+"guest-review-analysis":{src:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=90",alt:"تحلیل بازخورد و جلسه کیفیت خدمات"},
 "hotel-demand-pricing":{src:"https://images.unsplash.com/photo-1748609160056-7b95f30041f0?auto=format&fit=crop&w=2000&q=90",alt:"تحلیل داده و مدیریت درآمد هتل"},
-"housekeeping-workload":{src:"https://images.unsplash.com/photo-1748609160056-7b95f30041f0?auto=format&fit=crop&w=2000&q=90",alt:"اتاق هتل و عملیات خانه‌داری"},
+"housekeeping-workload":{src:"https://images.unsplash.com/photo-1790419683322-b08a7050c424?auto=format&fit=crop&w=2000&q=90",alt:"اتاق هتل و عملیات خانه‌داری"},
 "restaurant-waste-forecast":{src:"https://images.unsplash.com/photo-1761416376088-d6456fcd76fd?auto=format&fit=crop&w=2000&q=90",alt:"رستوران و مدیریت غذا"}
 };
 
