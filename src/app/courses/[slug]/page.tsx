@@ -4,12 +4,39 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Clock3, ExternalLink } from "lucide-react";
 import { courses } from "@/lib/data";
 import { enrollInCourse } from "@/app/auth/actions";
+import CourseLearningKit from "@/components/CourseLearningKit";
+
 type Props = { params: Promise<{slug:string}> };
+const siteUrl = "https://siteshahab.vercel.app";
 export function generateStaticParams() { return courses.map(c=>({slug:c.slug})); }
-export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const c=courses.find(x=>x.slug===slug);return {title:c?.title??"دوره"};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+  const {slug}=await params;
+  const c=courses.find(x=>x.slug===slug);
+  if(!c) return {title:"دوره پیدا نشد", robots:{index:false,follow:false}};
+  return {
+    title:`${c.title}؛ آموزش پروژه‌محور`,
+    description:`${c.description} شامل ${c.syllabus.length} سرفصل، تمرین عملی، خودسنجی و منابع رسمی برای یادگیری ${c.title}.`,
+    keywords:[c.title,c.category,"آموزش هوش مصنوعی","دوره رایگان هوش مصنوعی","فرداچی"],
+    alternates:{canonical:`/courses/${c.slug}`},
+    openGraph:{title:`${c.title} | فرداچی`,description:c.description,url:`${siteUrl}/courses/${c.slug}`,siteName:"فرداچی",locale:"fa_IR",type:"article"}
+  };
+}
 export default async function CoursePage({params}:Props){
-  const {slug}=await params;const course=courses.find(x=>x.slug===slug);if(!course)notFound();
+  const {slug}=await params;
+  const course=courses.find(x=>x.slug===slug);
+  if(!course)notFound();
+  const courseJsonLd = {
+    "@context":"https://schema.org",
+    "@type":"Course",
+    name:course.title,
+    description:course.description,
+    inLanguage:"fa",
+    provider:{"@type":"Organization",name:"فرداچی",sameAs:siteUrl},
+    educationalLevel:course.level,
+    teaches:course.syllabus
+  };
   return <section className="section container page-section">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(courseJsonLd).replace(/</g,"\\u003c")}}/>
     <Link href="/courses" className="back-link"><ArrowRight size={17}/> بازگشت به دوره‌ها</Link>
     <div className="detail-layout">
       <div>
@@ -29,5 +56,6 @@ export default async function CoursePage({params}:Props){
         <p className="lesson-note">بازبینی پیوندها: {course.updatedAt} · محتوای این مسیر تألیفی و آموزشی است؛ منابع بیرونی برای مطالعه تکمیلی پیوند شده‌اند.</p>
       </aside>
     </div>
+    <CourseLearningKit slug={course.slug} title={course.title} syllabus={course.syllabus}/>
   </section>;
 }
