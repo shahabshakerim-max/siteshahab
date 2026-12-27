@@ -53,14 +53,14 @@ drop policy if exists "Users can mark enrolled lessons complete" on public.lesso
 create policy "Users can mark enrolled lessons complete"
 on public.lesson_progress for insert
 with check (
-  auth.uid() = user_id
+  (select auth.uid()) = user_id
   and exists (
     select 1
     from public.lessons l
     join public.enrollments e on e.course_id = l.course_id
     where l.id = lesson_id
       and l.published = true
-      and e.user_id = auth.uid()
+      and e.user_id = (select auth.uid())
   )
 );
 create policy "Users can remove own progress" on public.lesson_progress for delete using(auth.uid()=user_id);
