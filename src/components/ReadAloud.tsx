@@ -12,7 +12,9 @@ export default function ReadAloud({targetId,label="خواندن متن"}:Props){
     if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){setState("unsupported");setMessage("مرورگر یا دستگاه شما قابلیت خواندن متن را پشتیبانی نمی‌کند.");return}
     if(state==="paused"){window.speechSynthesis.resume();setState("playing");return}
     const root=document.getElementById(targetId);
-    const text=root?.innerText?.replace(/\s+/g," ").trim();
+    const clone=root?.cloneNode(true) as HTMLElement|null;
+    clone?.querySelectorAll("[data-speech-ignore],script,style").forEach(el=>el.remove());
+    const text=clone?.innerText?.replace(/\s+/g," ").trim();
     if(!text){setMessage("متنی برای خواندن پیدا نشد.");return}
     window.speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
