@@ -543,3 +543,7 @@ a{transition:color .18s ease}
 .news-thumb{height:135px;position:relative;overflow:hidden;border-radius:11px;background:#edf3f7}
 .news-thumb img{object-fit:cover}
 @media(max-width:700px){.sector-brand-context{align-items:flex-start;flex-direction:column}.sector-brand-logos{justify-content:flex-start;gap:14px}.news-row-visual{grid-template-columns:1fr;gap:12px}.news-thumb{height:190px}.project-guide-image{height:165px}}
+
+.article-brand-mark{display:flex;align-items:center;gap:12px;margin:12px 0 8px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #e3eaf0;border-radius:10px;background:#fff}
+.article-brand-mark img{width:32px;height:32px;object-fit:contain}
+.article-brand-mark span{font-size:11px;color:#6b7e8d}
