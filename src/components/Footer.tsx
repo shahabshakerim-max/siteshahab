@@ -1,6 +1,1 @@
-import Link from "next/link";
-export default function Footer() { return <footer className="footer"><div className="container footer-inner">
-  <div><Link href="/" className="brand"><span className="brand-mark">ف</span><span>فرداچی</span></Link><p>یادگیری هوش مصنوعی، ساده و قدم‌به‌قدم.</p></div>
-  <div className="footer-links"><Link href="/courses">همه دوره‌ها</Link><Link href="/login">ورود و ثبت‌نام</Link><a href="mailto:hello@example.com">ارتباط با ما</a></div>
-  <small>© ۱۴۰۵ فرداچی. تمام حقوق محفوظ است.</small>
-</div></footer>; }
+import Link from "next/link";export default function Footer(){return <footer className="footer"><div className="container footer-inner"><div><Link href="/" className="brand"><span className="brand-mark">ف</span><span>فرداچی</span></Link><p>دانش و اجرای هوش مصنوعی در هتلداری و گردشگری.</p></div><div className="footer-links"><Link href="/industry">کاربردهای صنعت</Link><Link href="/knowledge">مقاله‌ها</Link><Link href="/news">اخبار</Link><Link href="/projects">پروژه‌ها</Link><Link href="/courses">آموزش</Link><Link href="/newsletter">خبرنامه</Link></div><small>© ۱۴۰۵ فرداچی. محتوا با ذکر منبع و تفکیک شواهد منتشر می‌شود.</small></div></footer>;}
