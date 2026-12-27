@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, BookOpen, Clock3, PlayCircle } from "lucide-react";
+import { courses, lessons } from "@/lib/data";
+type Props = { params: Promise<{slug:string}> };
+export function generateStaticParams() { return courses.map(c=>({slug:c.slug})); }
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const c=courses.find(x=>x.slug===slug);return {title:c?.title??"دوره"};}
+export default async function CoursePage({params}:Props){const {slug}=await params;const course=courses.find(x=>x.slug===slug);if(!course)notFound();return <section className="section container page-section"><Link href="/courses" className="back-link"><ArrowRight size={17}/> بازگشت به دوره‌ها</Link><div className="detail-layout"><div><div className={`detail-art ${course.color}`}><span>{course.icon}</span><small>LEARN • PRACTICE • BUILD</small></div><div className="detail-copy"><span className="eyebrow">{course.category}</span><h1>{course.title}</h1><p>{course.description}</p><div className="detail-facts"><span><BookOpen size={17}/>{course.lessons} درس</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div><h2>در این دوره چه یاد می‌گیری؟</h2><p>در این مسیر، مفاهیم را مرحله‌به‌مرحله می‌آموزی و با مثال‌های کاربردی، درک خودت را عمیق‌تر می‌کنی.</p><Link href="/login" className="button button-dark">ثبت‌نام در دوره <ArrowRight size={18}/></Link></div></div><aside className="lesson-panel"><h3>سرفصل‌های دوره</h3>{lessons.map((lesson,i)=><div className="lesson-row" key={lesson}><span>{String(i+1).padStart(2,"0")}</span><p>{lesson}</p><PlayCircle size={17}/></div>)}<p className="lesson-note">نمونه سرفصل‌ها برای نمایش ساختار دوره</p></aside></div></section>;}
