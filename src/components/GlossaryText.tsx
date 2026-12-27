@@ -1,0 +1,2 @@
+import Link from "next/link";import {terms} from "@/lib/glossary";
+export default function GlossaryText({text}:{text:string}){const sorted=[...terms].sort((a,b)=>b.fa.length-a.fa.length);const pattern=new RegExp("("+sorted.map(t=>t.fa.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","g");return <>{text.split(pattern).map((part,i)=>{const term=sorted.find(t=>t.fa===part);return term?<Link className="inline-glossary-link" href={"/glossary/"+term.slug} key={i} title={"تعریف "+term.fa+" ("+term.en+")"}>{part}</Link>:part})}</>}
