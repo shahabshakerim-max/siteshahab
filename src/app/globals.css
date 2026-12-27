@@ -523,3 +523,23 @@ a{transition:color .18s ease}
 .article-practice-list li{font-size:13px;line-height:2.4;color:#40596b;padding:5px 0}
 .article-global-sources{padding:25px;background:#edf5f9;border-radius:14px}
 @media(max-width:700px){.knowledge-cover,.sector-cover{height:230px}.sector-learning,.article-deep-learning{padding:21px}.sector-learning>h2,.article-deep-learning>h2{font-size:20px}.sector-learning>p,.sector-learning-intro,.sector-learning-steps li,.sector-requirements li,.sector-mistakes li{font-size:13px}.sector-metric-grid{grid-template-columns:1fr}.article-list-image{height:170px}.sector-card-image{height:170px}.brand-track{gap:26px}.brand-logo{min-width:88px}.brand-logo small{font-size:10px}}
+
+.sector-brand-context{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:20px 22px;border:1px solid #e1e9ef;border-radius:13px;background:#f8fafc;margin:24px 0 34px}
+.sector-brand-context>div:first-child{display:grid;gap:4px;flex:none}
+.sector-brand-context b{font-size:12px;color:#23455f}
+.sector-brand-context small{font-size:10px;color:#80909b}
+.sector-brand-logos{display:flex;align-items:center;justify-content:flex-end;gap:22px;flex-wrap:wrap}
+.sector-brand-logos span{display:flex;align-items:center;gap:7px;opacity:.78;filter:grayscale(1)}
+.sector-brand-logos img{width:26px;height:26px;object-fit:contain}
+.sector-brand-logos small{font-size:10px;font-weight:800;color:#38556c}
+.project-guide-card-visual{overflow:hidden;padding:0!important}
+.project-guide-image{height:180px;position:relative;overflow:hidden;background:#edf3f7}
+.project-guide-image img{object-fit:cover;transition:transform .45s ease}
+.project-guide-card-visual:hover .project-guide-image img{transform:scale(1.04)}
+.project-guide-card-visual .project-guide-top,.project-guide-card-visual h2,.project-guide-card-visual>p,.project-guide-card-visual .project-guide-facts,.project-guide-card-visual .project-guide-tags,.project-guide-card-visual .project-guide-link{margin-inline:21px}
+.project-guide-card-visual .project-guide-top{margin-top:17px}
+.project-guide-card-visual .project-guide-link{margin-bottom:20px}
+.news-row-visual{display:grid;grid-template-columns:190px 38px 1fr;gap:20px;align-items:start}
+.news-thumb{height:135px;position:relative;overflow:hidden;border-radius:11px;background:#edf3f7}
+.news-thumb img{object-fit:cover}
+@media(max-width:700px){.sector-brand-context{align-items:flex-start;flex-direction:column}.sector-brand-logos{justify-content:flex-start;gap:14px}.news-row-visual{grid-template-columns:1fr;gap:12px}.news-thumb{height:190px}.project-guide-image{height:165px}}
