@@ -25,6 +25,8 @@ export default async function CoursePage({params}:Props){
   const {slug}=await params;
   const course=courses.find(x=>x.slug===slug);
   if(!course)notFound();
+  const courseLessonsForPage=courseLessons[slug]??[];
+  const courseCover=courseMedia[slug]??{src:"/fardachi-hotel-hero.webp",alt:"آموزش هوش مصنوعی"};
   const courseJsonLd = {
     "@context":"https://schema.org",
     "@type":"Course",
