@@ -1,5 +1,5 @@
 "use client";
-import {useMemo,useState} from "react";import Link from "next/link";import {Calculator,ArrowLeft} from "lucide-react";
+import {useState} from "react";import Link from "next/link";import {Calculator,ArrowLeft} from "lucide-react";
 const fmt=(n:number)=>new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2}).format(n);
 function Field({label,value,onChange,unit}:{label:string;value:string;onChange:(v:string)=>void;unit:string}){return <label className="calc-field"><span>{label}</span><div><input inputMode="decimal" value={value} onChange={e=>onChange(e.target.value.replace(/[^0-9.]/g,""))}/><small>{unit}</small></div></label>}
 export default function CalculationsPage(){const [available,setAvailable]=useState("100");const [sold,setSold]=useState("75");const [roomRevenue,setRoomRevenue]=useState("150000000");const [totalRevenue,setTotalRevenue]=useState("210000000");const [foodCost,setFoodCost]=useState("30000000");const [foodSales,setFoodSales]=useState("100000000");const [projectCost,setProjectCost]=useState("10000000");const [benefit,setBenefit]=useState("13000000");const [commissionBase,setCommissionBase]=useState("5000000");const [commissionRate,setCommissionRate]=useState("15");
