@@ -57,3 +57,47 @@ begin
 end; $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
+
+-- ثبت درخواست‌های پشتیبانی و خبرنامه؛ دسترسی عمومی فقط برای ثبت اطلاعات است.
+create table if not exists public.support_inquiries (
+  id uuid primary key default gen_random_uuid(),
+  visitor_name text not null,
+  visitor_email text not null,
+  question text not null,
+  status text not null default 'pending' check (status in ('pending','email_failed','answered')),
+  answer text,
+  created_at timestamptz not null default now(),
+  answered_at timestamptz,
+  admin_notified_at timestamptz
+);
+create index if not exists support_inquiries_status_created_idx
+  on public.support_inquiries(status, created_at desc);
+alter table public.support_inquiries enable row level security;
+drop policy if exists "Visitors can submit support inquiries" on public.support_inquiries;
+create policy "Visitors can submit support inquiries"
+  on public.support_inquiries for insert
+  with check (
+    char_length(visitor_name) between 2 and 120
+    and visitor_email like '%@%.%'
+    and char_length(question) between 5 and 5000
+    and status = 'pending'
+  );
+
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  name text,
+  consent_at timestamptz not null,
+  status text not null default 'pending' check (status in ('pending','active','unsubscribed')),
+  created_at timestamptz not null default now()
+);
+alter table public.newsletter_subscribers enable row level security;
+drop policy if exists "Visitors can subscribe to newsletter" on public.newsletter_subscribers;
+create policy "Visitors can subscribe to newsletter"
+  on public.newsletter_subscribers for insert
+  with check (
+    email like '%@%.%'
+    and consent_at is not null
+    and status = 'pending'
+    and (name is null or char_length(name) <= 80)
+  );
