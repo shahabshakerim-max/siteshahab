@@ -1,6 +1,8 @@
 import type {MetadataRoute} from "next";
 import {courses} from "@/lib/data";
 import {industryArticles,sectorGuides} from "@/lib/industry-data";
+import {projectGuides} from "@/lib/project-guides";
+import {terms} from "@/lib/glossary";
 const siteUrl="https://siteshahab.vercel.app";
 const heroImage=siteUrl+"/fardachi-hotel-hero.webp";
 export default function sitemap():MetadataRoute.Sitemap{
@@ -12,6 +14,10 @@ export default function sitemap():MetadataRoute.Sitemap{
   {url:siteUrl+"/knowledge",lastModified:now,changeFrequency:"weekly",priority:.9,images:[heroImage]},
   {url:siteUrl+"/news",lastModified:now,changeFrequency:"daily",priority:.85},
   {url:siteUrl+"/projects",lastModified:now,changeFrequency:"monthly",priority:.85},
+  ...projectGuides.map(p=>({url:siteUrl+"/projects/"+p.slug,lastModified:now,changeFrequency:"monthly" as const,priority:.8})),
+  {url:siteUrl+"/glossary",lastModified:now,changeFrequency:"monthly",priority:.8},
+  ...terms.map(t=>({url:siteUrl+"/glossary/"+t.slug,lastModified:now,changeFrequency:"monthly" as const,priority:.65})),
+  {url:siteUrl+"/calculations",lastModified:now,changeFrequency:"monthly",priority:.8},
   {url:siteUrl+"/newsletter",lastModified:now,changeFrequency:"monthly",priority:.5},
   {url:siteUrl+"/assistant",lastModified:now,changeFrequency:"monthly",priority:.5},
   {url:siteUrl+"/courses",lastModified:now,changeFrequency:"weekly",priority:.8},
