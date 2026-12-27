@@ -1,67 +1,11 @@
 "use client";
-import { useState, FormEvent } from "react";
-type Message = { role: "user" | "assistant"; content: string };
-export default function AssistantChat() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [needsContact, setNeedsContact] = useState(false);
-  const [pendingQuestion, setPendingQuestion] = useState("");
-  const [visitorName, setVisitorName] = useState("");
-  const [visitorEmail, setVisitorEmail] = useState("");
-  const [website, setWebsite] = useState("");
-  const [supportBusy, setSupportBusy] = useState(false);
-  async function send(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const text = input.trim();
-    if (!text || busy) return;
-    const next = [...messages, { role: "user" as const, content: text }];
-    setMessages(next); setInput(""); setBusy(true); setError(""); setNeedsContact(false);
-    try {
-      const response = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, history: messages }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "پاسخی دریافت نشد.");
-      setMessages([...next, { role: "assistant", content: data.answer }]);
-      if (data.needsContact) { setNeedsContact(true); setPendingQuestion(text); }
-    } catch (err) { setError(err instanceof Error ? err.message : "خطای ارتباط"); }
-    finally { setBusy(false); }
-  }
-  async function submitQuestion(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (supportBusy) return;
-    setSupportBusy(true); setError("");
-    try {
-      const response = await fetch("/api/support", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: visitorName, email: visitorEmail, question: pendingQuestion, website }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "ثبت درخواست انجام نشد.");
-      const note = data.emailSent
-        ? "درخواست شما برای مدیر سایت ارسال شد. پس از بررسی و پاسخ، نتیجه به نشانی ایمیلتان فرستاده می‌شود."
-        : "درخواست شما در صف بررسی ثبت شد؛ اما ارسال ایمیل مدیر هنوز به تنظیم فرستنده ایمیل نیاز دارد. پاسخ در این سامانه نگهداری می‌شود.";
-      setMessages((current) => [...current, { role: "assistant", content: note }]);
-      setNeedsContact(false); setVisitorName(""); setVisitorEmail(""); setWebsite("");
-    } catch (err) { setError(err instanceof Error ? err.message : "خطای ثبت درخواست"); }
-    finally { setSupportBusy(false); }
-  }
-  return <div className="assistant-shell">
-    <div className="assistant-messages">
-      {messages.length === 0 ? <div className="assistant-empty"><span>✳</span><h2>برای کسب‌وکار گردشگری‌ات چه مسئله‌ای داری؟</h2><p>پرسش‌ها با جست‌وجو در مقاله‌ها، پژوهش‌ها، خبرها، پروژه‌ها و دوره‌های سایت پاسخ داده می‌شوند.</p><div className="assistant-suggestions">
-        <button onClick={() => setInput("برای یک هتل کوچک ایرانی، سه کاربرد کم‌هزینه AI پیشنهاد بده و مراحل اجرای هرکدام را بنویس.")}>پروژه کم‌هزینه برای هتل</button>
-        <button onClick={() => setInput("برای پیش‌بینی تقاضا و قیمت‌گذاری اتاق چه داده‌هایی لازم است؟")}>مدیریت درآمد و قیمت‌گذاری</button>
-        <button onClick={() => setInput("چطور نظرات مهمانان را با هوش مصنوعی تحلیل کنم؟")}>تحلیل نظرات مهمانان</button>
-      </div></div> : messages.map((m, i) => <div className={m.role === "user" ? "chat-message user-message" : "chat-message ai-message"} key={i}><b>{m.role === "user" ? "شما" : "دستیار فرداچی"}</b><p>{m.content}</p></div>)}
-      {busy && <div className="chat-message ai-message"><b>دستیار فرداچی</b><p>در حال جست‌وجو در منابع سایت…</p></div>}
-    </div>
-    {error && <p className="form-message" role="alert">{error}</p>}
-    {needsContact && <form className="support-escalation" onSubmit={submitQuestion}>
-      <div><b>ارجاع پرسش به مدیر علمی</b><p>این پرسش در محتوای فعلی سایت پاسخ مستند ندارد. نام و ایمیل را وارد کنید تا پس از بررسی، پاسخ برایتان ارسال شود.</p></div>
-      <label>نام و نام خانوادگی<input required minLength={2} maxLength={120} value={visitorName} onChange={(e) => setVisitorName(e.target.value)} autoComplete="name" /></label>
-      <label>نشانی ایمیل<input required type="email" maxLength={254} value={visitorEmail} onChange={(e) => setVisitorEmail(e.target.value)} autoComplete="email" dir="ltr" /></label>
-      <div className="support-honeypot" aria-hidden="true"><label>وب‌سایت<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label></div>
-      <button className="button button-dark" disabled={supportBusy}>{supportBusy ? "در حال ثبت…" : "ارسال پرسش برای بررسی"}</button>
-      <small>اطلاعات تماس فقط برای پیگیری همین پرسش استفاده می‌شود.</small>
-    </form>}
-    <form className="assistant-form" onSubmit={send}><textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="سؤال یا مسئله کسب‌وکارت را بنویس…" maxLength={4000} rows={2} /><button className="button button-dark" disabled={busy || !input.trim()}>ارسال</button></form>
-    <small className="auth-note">پاسخ‌ها بر پایه محتوای موجود و منابع پیوندشده‌اند. برای موضوعات خارج از پایگاه دانش، امکان ارجاع به مدیر فراهم شده است. تصمیم‌های مالی، حقوقی، ایمنی و داده مهمان باید توسط متخصص بررسی شوند.</small>
-  </div>;
-}
+import {useState,FormEvent} from "react";import Link from "next/link";import {ArrowUpLeft,Send,LoaderCircle,BookOpen} from "lucide-react";
+type Message={role:"user"|"assistant";content:string;links?:{title:string;url:string;kind?:string}[]};
+function AnswerText({value}:{value:string}){const parts=value.split(/(https?:\/\/[^\s)]+|\[[^\]]+\]\(https?:\/\/[^)]+\))/g);return <>{parts.map((part,i)=>{const md=part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);if(md)return <a key={i} href={md[2]} target="_blank" rel="noreferrer">{md[1]}</a>;if(/^https?:\/\//.test(part))return <a key={i} href={part} target="_blank" rel="noreferrer">{part}</a>;return <span key={i}>{part}</span>})}</>}
+export default function AssistantChat(){const[messages,setMessages]=useState<Message[]>([]);const[input,setInput]=useState("");const[busy,setBusy]=useState(false);const[error,setError]=useState("");const[needsContact,setNeedsContact]=useState(false);const[pendingQuestion,setPendingQuestion]=useState("");const[visitorName,setVisitorName]=useState("");const[visitorEmail,setVisitorEmail]=useState("");const[website,setWebsite]=useState("");const[supportBusy,setSupportBusy]=useState(false);
+async function send(e:FormEvent<HTMLFormElement>){e.preventDefault();const text=input.trim();if(!text||busy)return;const next=[...messages,{role:"user" as const,content:text}];setMessages(next);setInput("");setBusy(true);setError("");setNeedsContact(false);try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history:messages})});const data=await response.json();if(!response.ok)throw new Error(data.error||"پاسخی دریافت نشد.");setMessages([...next,{role:"assistant",content:data.answer,links:Array.isArray(data.links)?data.links:[]}]);if(data.needsContact){setNeedsContact(true);setPendingQuestion(text)}}catch(err){setError(err instanceof Error?err.message:"ارتباط برقرار نشد؛ دوباره تلاش کنید.")}finally{setBusy(false)}}
+async function submitQuestion(e:FormEvent<HTMLFormElement>){e.preventDefault();if(supportBusy)return;setSupportBusy(true);setError("");try{const response=await fetch("/api/support",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:visitorName,email:visitorEmail,question:pendingQuestion,website})});const data=await response.json();if(!response.ok)throw new Error(data.error||"ثبت درخواست انجام نشد.");setMessages(current=>[...current,{role:"assistant",content:data.emailSent?"درخواستت برای مدیر سایت ارسال شد. بعد از بررسی، پاسخ به ایمیلت فرستاده می‌شود.":"درخواستت در سامانه ثبت شد؛ اما ارسال ایمیل مدیر هنوز به تنظیم فرستنده ایمیل نیاز دارد."}]);setNeedsContact(false);setVisitorName("");setVisitorEmail("");setWebsite("")}catch(err){setError(err instanceof Error?err.message:"خطای ثبت درخواست")}finally{setSupportBusy(false)}}
+return <div className="assistant-shell"><div className="assistant-messages">{messages.length===0?<div className="assistant-empty"><span>✳</span><h2>سلام! از کجای کار هتل شروع کنیم؟</h2><p>مسئله‌ات را همان‌طور که برای همکارت تعریف می‌کنی بنویس. قدم‌به‌قدم راهنمایی‌ات می‌کنم و صفحه‌های مرتبط را هم نشان می‌دهم.</p><div className="assistant-suggestions"><button onClick={()=>setInput("من یک هتل ۳۰ اتاقه دارم؛ از کدام پروژه هوش مصنوعی شروع کنم؟")}>برای هتل کوچک از کجا شروع کنم؟</button><button onClick={()=>setInput("درصد اشغال و RevPAR را با یک مثال ساده توضیح بده.")}>محاسبات هتل را یادم بده</button><button onClick={()=>setInput("چطور نظرهای مهمانان را دسته‌بندی و تحلیل کنم؟")}>تحلیل نظر مهمانان</button></div></div>:messages.map((m,i)=><div className={m.role==="user"?"chat-message user-message":"chat-message ai-message"} key={i}><b>{m.role==="user"?"شما":"فرداچی"}</b><p><AnswerText value={m.content}/></p>{m.links&&m.links.length>0&&<div className="assistant-result-links"><b><BookOpen size={13}/> صفحه‌های مرتبط در فرداچی</b>{m.links.map((l,j)=><Link key={j} href={l.url}>{l.title}<small>{l.kind||"مطالعه بیشتر"}</small><ArrowUpLeft size={13}/></Link>)}</div>}</div>)}{busy&&<div className="chat-message ai-message"><b>فرداچی</b><p><LoaderCircle size={14} className="spin"/> دارم مطالب مرتبط را پیدا می‌کنم…</p></div>}</div>
+{error&&<p className="form-message" role="alert">{error}</p>}
+{needsContact&&<form className="support-escalation" onSubmit={submitQuestion}><div><b>این سؤال جواب مستند در سایت ندارد</b><p>اگر بخواهی، نام و ایمیلت را بگذار تا پرسش برای بررسی مدیر ارسال شود.</p></div><label>نام<input required minLength={2} maxLength={120} value={visitorName} onChange={e=>setVisitorName(e.target.value)}/></label><label>ایمیل<input required type="email" maxLength={254} value={visitorEmail} onChange={e=>setVisitorEmail(e.target.value)} dir="ltr"/></label><div className="support-honeypot" aria-hidden="true"><label>وب‌سایت<input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label></div><button className="button button-dark" disabled={supportBusy}>{supportBusy?"در حال ثبت…":"ارسال برای بررسی"}</button></form>}
+<form className="assistant-form" onSubmit={send}><textarea value={input} onChange={e=>setInput(e.target.value)} placeholder="مثلاً: برای هتل ۴۰ اتاقه من چه کاری پیشنهاد می‌کنی؟" maxLength={4000} rows={2}/><button className="button button-dark" disabled={busy||!input.trim()} aria-label="ارسال"><Send size={17}/></button></form><small className="auth-note">پاسخ‌ها بر اساس محتوای سایت و منابع پیوندشده‌اند. اطلاعات رزرو، قیمت و مسائل حساس باید از سامانه معتبر یا نیروی انسانی تأیید شوند.</small></div>}
