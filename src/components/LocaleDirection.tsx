@@ -1,0 +1,1 @@
+"use client";import {usePathname} from "next/navigation";import {useEffect} from "react";export default function LocaleDirection(){const path=usePathname()??"/";useEffect(()=>{const en=path==="/en"||path.startsWith("/en/");document.documentElement.lang=en?"en":"fa";document.documentElement.dir=en?"ltr":"rtl";},[path]);return null;}
