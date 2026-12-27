@@ -32,3 +32,12 @@ export const hotelBrands=[
 {name:"Expedia",logo:"https://cdn.simpleicons.org/expedia/082C4E"},
 {name:"Amadeus",logo:"https://cdn.simpleicons.org/amadeus/082C4E"}
 ];
+
+export const sectorBrandNames:Record<string,string[]>={
+"destination-marketing":["Booking.com","Expedia","Amadeus"],
+"revenue-management":["Hilton","Marriott","Accor","IHG","Radisson"],
+"guest-experience":["Hilton","Marriott","Hyatt","Accor"],
+"hotel-operations":["Hilton","Marriott","IHG","Radisson"],
+"restaurant-fnb":["Hilton","Marriott","Hyatt","Accor"],
+"smart-destination":["Booking.com","Expedia","Amadeus"]
+};
