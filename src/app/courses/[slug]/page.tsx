@@ -43,7 +43,7 @@ export default async function CoursePage({params}:Props){
         <div className={`detail-art ${course.color}`}><span>{course.icon}</span><small>LEARN • PRACTICE • BUILD</small></div>
         <div className="detail-copy">
           <span className="eyebrow">{course.category}</span><h1>{course.title}</h1><p>{course.description}</p>
-          <div className="detail-facts"><span><BookOpen size={17}/>{course.lessons} درس پیشنهادی</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div>
+          <div className="detail-facts"><span><BookOpen size={17}/>{course.syllabus.length} سرفصل</span><span><Clock3 size={17}/>{course.duration}</span><span>{course.level}</span></div>
           <h2>سرفصل‌های مسیر یادگیری</h2>
           <ol className="syllabus-list">{course.syllabus.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,"0")}</span>{item}</li>)}</ol>
           <form action={enrollInCourse}><input type="hidden" name="slug" value={course.slug}/><button type="submit" className="button button-dark">ثبت‌نام در مسیر <ArrowRight size={18}/></button></form>
