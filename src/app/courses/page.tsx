@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { courses } from "@/lib/data";
 import CourseCatalog from "@/components/CourseCatalog";
 
