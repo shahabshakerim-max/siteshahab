@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type {Metadata} from "next";
-import {ArrowLeft,Clock,Coins,BookOpen,CheckCircle2} from "lucide-react";
+import {ArrowLeft,Clock,Coins,CheckCircle2} from "lucide-react";
 import {projectGuides} from "@/lib/project-guides";
 export const metadata:Metadata={title:"پروژه‌های اجرایی هوش مصنوعی در هتل و گردشگری",description:"راهنمای ساده و مرحله‌به‌مرحله پروژه‌های هوش مصنوعی برای پذیرش، خانه‌داری، درآمد، رستوران و گردشگری."};
 export default function ProjectsPage(){return <section className="container section page-section">
