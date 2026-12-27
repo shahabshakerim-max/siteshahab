@@ -583,3 +583,14 @@ a{transition:color .18s ease}
 .lesson-progress-form{margin-top:14px}
 .lesson-progress-form .button{min-height:40px;padding:9px 16px}
 .lesson-progress-link{display:inline-flex;margin-top:14px;color:#075b91;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+.enrolled-courses{margin:28px 0;padding:24px;border:1px solid var(--line,#dbe5ec);border-radius:20px;background:#fff}
+.enrolled-courses .section-heading{margin-bottom:18px}
+.enrolled-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.enrolled-course-card{padding:18px;border:1px solid var(--line,#dbe5ec);border-radius:15px;background:#f8fbfd}
+.enrolled-course-card h3{margin:0 0 10px;font-size:1.05rem}
+.enrolled-course-card p{margin:0 0 12px;color:#526677;font-size:.9rem}
+.progress-track{height:8px;overflow:hidden;border-radius:99px;background:#e4edf3;margin:10px 0 14px}
+.progress-track span{display:block;height:100%;border-radius:99px;background:#075b91}
+.enrolled-course-card .text-link{display:inline-flex;align-items:center;gap:6px}
+.enrolled-empty{color:#526677}
