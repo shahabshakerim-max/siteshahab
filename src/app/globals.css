@@ -547,3 +547,27 @@ a{transition:color .18s ease}
 .article-brand-mark{display:flex;align-items:center;gap:12px;margin:12px 0 8px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #e3eaf0;border-radius:10px;background:#fff}
 .article-brand-mark img{width:32px;height:32px;object-fit:contain}
 .article-brand-mark span{font-size:11px;color:#6b7e8d}
+
+.course-art-photo{position:relative;overflow:hidden}
+.course-art-photo img{object-fit:cover;opacity:.82;transition:transform .45s ease}
+.course-card:hover .course-art-photo img{transform:scale(1.05)}
+.course-art-photo:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#082c4e35)}
+.course-art-photo .course-symbol,.course-art-photo .course-number,.course-art-photo .art-ring{position:relative;z-index:1}
+.course-art-photo .course-symbol{color:#fff;text-shadow:0 2px 12px #082c4e80}
+.detail-art-photo{position:relative;overflow:hidden}
+.detail-art-photo img{object-fit:cover;opacity:.88}
+.detail-art-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#082c4e44,#082c4e08)}
+.detail-art-photo>span,.detail-art-photo>small{position:relative;z-index:1;color:white;text-shadow:0 2px 12px #082c4e80}
+.course-deep-lessons{margin:38px 0;padding:28px;border:1px solid #e1e9ef;border-radius:16px;background:#f8fafc}
+.course-deep-lessons>h2{font-size:23px;color:#123853;margin:10px 0}
+.course-deep-intro{font-size:13px;line-height:2.4;color:#607587;margin:8px 0 25px}
+.course-deep-lesson{padding:22px 0;border-top:1px solid #e2eaf0}
+.course-lesson-heading{display:flex;align-items:center;gap:12px}
+.course-lesson-heading>span{padding:6px 10px;border-radius:7px;background:#e6f0f6;color:#075b91;font-size:10px;font-weight:800;white-space:nowrap}
+.course-lesson-heading h3{font-size:17px;color:#153a56;margin:0}
+.course-deep-lesson>p{font-size:14px;line-height:2.5;color:#435c6e;margin:13px 0}
+.course-hotel-example,.course-exercise{padding:16px 18px;border-radius:10px;margin:12px 0;background:white;border-right:3px solid #b79a62}
+.course-exercise{background:#edf5f9;border-color:#075b91}
+.course-hotel-example b,.course-exercise b{font-size:12px;color:#075b91}
+.course-hotel-example p,.course-exercise p{font-size:12px;line-height:2.3;color:#4e6576;margin:6px 0 0}
+@media(max-width:700px){.course-deep-lessons{padding:18px}.course-lesson-heading{align-items:flex-start;flex-direction:column;gap:7px}.course-deep-lesson>p{font-size:13px}}
