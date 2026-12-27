@@ -589,4 +589,11 @@ AI می‌تواند شکایت مهمان را دسته‌بندی کند، ا�
 برای یک پروژه، سه شاخص اثر بر مهمان و سه شاخص اثر بر کارکنان تعریف کنید.')
 ) as v(slug, position, title, body) on v.slug=c.slug
 on conflict (course_id, position) do update set title=excluded.title, body=excluded.body, published=true;
+-- Also unpublish lessons belonging to hidden legacy courses, without deleting their history.
+update public.lessons l
+set published = false
+from public.courses c
+where l.course_id = c.id
+  and c.published = false;
+
 commit;
