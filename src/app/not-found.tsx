@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="empty-state container page-section"><span className="eyebrow">خطای ۴۰۴</span><h1>این صفحه پیدا نشد.</h1><p>ممکن است آدرس اشتباه باشد یا صفحه جابه‌جا شده باشد.</p><Link href="/" className="button button-dark">بازگشت به خانه</Link></section>;}
