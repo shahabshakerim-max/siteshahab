@@ -578,3 +578,8 @@ a{transition:color .18s ease}
 .industry-visual-editorial:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#082c4e65,#082c4e15)}
 .industry-visual-editorial .visual-main,.industry-visual-editorial .visual-chip{z-index:1;position:relative}
 @media(max-width:700px){.project-detail-cover{height:210px}}
+
+.lesson-progress-done{margin:14px 0 0;padding:10px 13px;border:1px solid #b8d8c8;border-radius:12px;color:#176044;background:#f0f8f4;font-size:.92rem;font-weight:700}
+.lesson-progress-form{margin-top:14px}
+.lesson-progress-form .button{min-height:40px;padding:9px 16px}
+.lesson-progress-link{display:inline-flex;margin-top:14px;color:#075b91;font-weight:700;text-decoration:underline;text-underline-offset:3px}
