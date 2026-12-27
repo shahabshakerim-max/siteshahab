@@ -80,3 +80,48 @@
 @media(max-width:540px){.industry-hero h1{font-size:36px}.industry-visual{height:250px}.visual-main{width:185px;height:185px;border-radius:40px}.visual-chip{font-size:9px;padding:8px 10px}.chip-a{top:15px}.chip-b{bottom:40px}.chip-c{bottom:5px}.sector-grid,.article-grid,.evidence-grid,.pros-cons{grid-template-columns:1fr}.industry-cta>.container{align-items:flex-start;flex-direction:column}.industry-cta h2{font-size:22px}.knowledge-detail h1{font-size:27px}.project-card{padding:18px}.newsletter-card{padding:25px}.newsletter-card h1{font-size:25px}.news-row{grid-template-columns:40px 1fr;gap:12px}.news-row h2{font-size:14px}}
 
 .interest-fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.interest-fieldset legend{font-size:11px;color:#68766b;padding:0 6px}.interest-fieldset label{display:flex;align-items:center;gap:7px;font-size:10px;color:#657168}.profile-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px;margin:25px 0}.profile-card h2{font-size:18px;margin:0 0 15px}.profile-card .auth-form{max-width:560px}.profile-card .interest-fieldset{margin:10px 0 15px}
+
+
+/* Brand system and image-led hospitality layout */
+:root{--ink:#17231f;--muted:#75817b;--paper:#fbfcf9;--green:#c7f36b;--line:#e7ebe4;--dark:#17231f;--brand-sage:#eff5e7}
+body{font-family:Vazirmatn,Tahoma,Arial,sans-serif}
+.industry-visual{position:relative;min-height:440px;border-radius:22px;overflow:hidden;isolation:isolate;box-shadow:0 24px 70px #17231f22}
+.industry-visual .hero-photo{object-fit:cover;z-index:-2}
+.industry-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#17231f20 15%,#17231f9c 100%);z-index:-1}
+.industry-visual .visual-main{position:absolute;inset:auto 50% 50% auto;transform:translate(50%,50%);width:190px;height:190px;border-radius:46px;background:#c7f36be8;color:#17231f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 20px 55px #0003}
+.industry-visual .visual-main b{font-size:14px;letter-spacing:1px}
+.industry-visual .visual-main small{font-size:10px;direction:ltr}
+.industry-visual .visual-chip{z-index:2;background:#fff;color:#17231f;border:1px solid #ffffff99;box-shadow:0 8px 30px #0002}
+.hero-photo-credit{position:absolute;bottom:12px;left:14px;color:#fff;background:#17231f9c;padding:4px 9px;border-radius:6px;font-size:9px;z-index:3}
+.article-card{overflow:hidden;padding:0!important}
+.article-card-link{display:block;color:inherit}
+.article-image{height:190px;overflow:hidden;position:relative;background:#eff5e7}
+.article-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.article-card:hover .article-image img{transform:scale(1.035)}
+.article-card-content{padding:18px 20px 14px}
+.article-card-content h3{margin:12px 0 6px}
+.photo-credit{padding:0 20px 16px;font-size:10px;color:#839087}
+.photo-credit a{color:#718b4b;text-decoration:underline;text-underline-offset:3px}
+.knowledge-cover{position:relative;overflow:hidden;border-radius:18px;margin:22px 0 28px;background:#eff5e7}
+.knowledge-cover img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+.knowledge-cover>a{position:absolute;bottom:12px;left:12px;color:#fff;background:#17231fbb;padding:5px 10px;border-radius:6px;font-size:10px}
+.support-escalation{display:grid;gap:12px;margin:18px 0;padding:18px;border:1px solid #dfe8d5;border-radius:13px;background:#f8fbf4}
+.support-escalation b{font-size:14px}
+.support-escalation p{font-size:11px;color:#68756b;margin:5px 0}
+.support-escalation label,.admin-auth label,.admin-ticket label{display:grid;gap:6px;font-size:11px;font-weight:700}
+.support-escalation input,.admin-auth input,.admin-ticket textarea{width:100%;border:1px solid #dfe6dc;border-radius:8px;padding:11px;background:#fff;font:inherit;font-size:12px;outline:none}
+.support-escalation input:focus,.admin-auth input:focus,.admin-ticket textarea:focus{border-color:#9bbd65}
+.support-escalation small{font-size:10px;color:#89958b}
+.support-honeypot{position:absolute;right:-10000px;width:1px;height:1px;overflow:hidden}
+.admin-inbox{display:grid;gap:18px}
+.admin-auth{display:flex;align-items:end;gap:12px;flex-wrap:wrap;background:#f7faf4;border:1px solid var(--line);border-radius:12px;padding:18px}
+.admin-auth label{flex:1;min-width:220px}
+.admin-ticket{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.admin-ticket-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px}
+.admin-ticket-meta a{color:#638a35;text-decoration:underline}
+.admin-ticket-meta span{color:#879187}
+.admin-ticket-meta small{background:#f1f5ed;border-radius:20px;padding:3px 9px}
+.admin-question{white-space:pre-wrap;background:#f8faf6;border-radius:9px;padding:14px;font-size:13px;line-height:2}
+.admin-ticket textarea{resize:vertical;min-height:120px}
+.admin-notice{background:#eff7e8;border:1px solid #d6e8c8;border-radius:9px;padding:12px;color:#42662d;font-size:12px}
+@media(max-width:700px){.industry-visual{min-height:300px}.industry-visual .visual-main{width:150px;height:150px;border-radius:35px}.article-image{height:180px}.admin-auth{align-items:stretch;flex-direction:column}}
