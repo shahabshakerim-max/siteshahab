@@ -217,3 +217,114 @@ h1,h2,h3{letter-spacing:-.55px}
 
 .industry-visual{background:linear-gradient(90deg,#101b1740,#101b1770),url('/fardachi-hotel-hero.webp') center/cover no-repeat}
 .generated-image-credit{position:absolute;bottom:12px;left:12px;color:#fff;background:#17231fbb;padding:5px 10px;border-radius:3px;font-size:10px}
+
+/* Practical learning pages */
+.project-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+.project-guide-card{background:#fff;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;min-height:300px}
+.project-guide-top,.project-guide-facts,.project-guide-tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.project-guide-top{justify-content:space-between;color:#9a8668;font-size:10px}
+.project-guide-top small{background:#f1eee6;padding:5px 9px}
+.project-guide-card h2{font-size:20px;line-height:1.8;margin:18px 0 7px}
+.project-guide-card>p{font-size:12px;line-height:2.2;color:#657168;margin:0}
+.project-guide-facts{border-block:1px solid var(--line);padding:12px 0;margin-top:16px;color:#778279;font-size:10px}
+.project-guide-facts span{display:flex;align-items:center;gap:6px}
+.project-guide-tags{margin-top:12px}
+.project-guide-tags span{font-size:10px;color:#657b46;background:#f1f5ed;padding:4px 8px}
+.project-guide-link{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px;color:#806544;font-size:12px;font-weight:700}
+.project-guide-note,.calc-intro{display:flex;gap:12px;align-items:flex-start;background:#f1eee6;border-right:3px solid #b89a70;padding:16px 18px;margin:24px 0}
+.project-guide-note p,.calc-intro p{margin:0;color:#58645b;font-size:12px;line-height:2.1}
+.project-detail-hero{background:#17251e;color:#f8f5ed;padding:38px;margin:22px 0 35px}
+.project-detail-hero h1{font-size:34px;line-height:1.8;margin:10px 0}
+.project-detail-hero>p{color:#d0d6ce;line-height:2.3;font-size:14px;max-width:850px}
+.project-detail-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.project-detail-facts span{background:#ffffff12;border:1px solid #ffffff25;padding:7px 12px;font-size:10px}
+.project-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
+.project-explain{background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px}
+.project-explain h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 16px}
+.project-explain h2 svg{color:#9a805d;flex:none}
+.project-explain h3{font-size:14px;margin:22px 0 8px}
+.project-explain p,.project-explain li{font-size:12px;line-height:2.35;color:#59665d}
+.project-explain ul{padding-right:22px}
+.project-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.project-check-grid>div{display:flex;gap:8px;align-items:flex-start;background:#f5f5f0;padding:11px;font-size:11px;line-height:1.9}
+.project-check-grid svg{color:#7d9f3c;flex:none;margin-top:3px}
+.project-simple-note{background:#f1eee6;padding:12px 14px}
+.project-steps{display:grid;gap:14px}
+.project-steps article{display:grid;grid-template-columns:34px 1fr;gap:13px;border-bottom:1px solid var(--line);padding-bottom:15px}
+.project-step-number{width:30px;height:30px;background:#17251e;color:#f8f5ed;display:grid;place-items:center;font-size:12px}
+.project-steps h3{margin:0 0 6px}
+.project-steps p{margin:0 0 8px}
+.project-example{background:#f5f2eb;border-right:2px solid #b89a70;padding:10px 12px;font-size:11px;line-height:2;color:#58645b}
+.project-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.project-metric-grid article{background:#f4f5ef;padding:14px}
+.project-metric-grid b{font-size:12px}
+.project-metric-grid p{margin:5px 0 0}
+.project-risk-box{background:#fffaf1}
+.project-budget-box{background:#f4f7ef}
+.project-detail-aside{position:sticky;top:100px;background:#f1eee6;padding:20px}
+.project-detail-aside>b{font-size:13px}
+.project-detail-aside p{font-size:11px;line-height:2;color:#647067}
+.project-detail-aside hr{border:0;border-top:1px solid #ddd5c8;margin:16px 0}
+.project-detail-aside a,.project-next a{display:flex;align-items:center;justify-content:space-between;color:#806544;font-size:11px;padding:10px 0;border-top:1px solid #ddd5c8}
+.project-next{margin:25px 0}
+.glossary-tools{background:#fff;border:1px solid var(--line);padding:18px;margin:20px 0}
+.glossary-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:0 12px;color:#8b9b66}
+.glossary-search input{border:0;outline:0;flex:1;min-width:0;padding:13px;background:transparent;font:inherit;font-size:12px}
+.glossary-cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.glossary-cats button{border:1px solid var(--line);background:#faf9f6;padding:7px 11px;font:inherit;font-size:10px;cursor:pointer}
+.glossary-cats button.active{background:#17251e;color:#fff;border-color:#17251e}
+.glossary-count{font-size:11px;color:#879187}
+.glossary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.glossary-card{background:#fff;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;min-height:220px}
+.glossary-card>small{font-size:9px;color:#967c58}
+.glossary-card h2{font-size:16px;margin:8px 0 2px}
+.glossary-card>b{font-size:11px;color:#829078;direction:ltr;text-align:right}
+.glossary-card p{font-size:11px;line-height:2;color:#66736a}
+.glossary-card>span{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:#806544;font-size:10px}
+.glossary-detail{max-width:900px}
+.glossary-detail h1{font-size:36px;margin:12px 0}
+.glossary-english{direction:ltr;text-align:right;color:#9b805b;font-size:18px;margin-bottom:25px}
+.glossary-detail article{background:#fff;border:1px solid var(--line);padding:28px;margin-bottom:25px}
+.glossary-detail article h2{font-size:16px;margin:18px 0 7px}
+.glossary-detail article p{font-size:13px;line-height:2.5;color:#59665d}
+.glossary-related{margin:25px 0}
+.glossary-related h2{font-size:17px}
+.glossary-related a{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:12px 0;font-size:12px}
+.glossary-related a svg{margin-right:auto;color:#967c58}
+.glossary-related small{color:#8b968b;direction:ltr}
+.calc-section{background:#fff;border:1px solid var(--line);padding:25px;margin:20px 0}
+.calc-section h2{font-size:19px;margin:0 0 8px}
+.calc-section>p{font-size:12px;line-height:2.2;color:#657168}
+.calc-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin:18px 0}
+.calc-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.calc-field{display:grid;gap:7px;font-size:11px;color:#657168}
+.calc-field>div{display:flex;align-items:center;border:1px solid var(--line);background:#fbfaf7}
+.calc-field input{width:100%;min-width:0;border:0;outline:0;padding:11px;background:transparent;font:inherit;font-size:12px;direction:ltr;text-align:left}
+.calc-field small{padding:0 9px;color:#9a8668;font-size:10px}
+.calc-results{display:grid;grid-template-columns:1fr;gap:8px}
+.calc-results>div{background:#f1f5ed;padding:12px 15px}
+.calc-results small{display:block;color:#71816e;font-size:10px}
+.calc-results strong{display:block;font-size:19px;margin:5px 0;color:#293d2d}
+.calc-results p{margin:0;color:#778279;font-size:10px}
+.calc-formula{background:#f7f4ed;padding:14px 17px;margin-top:15px;font-size:11px;line-height:2}
+.calc-formula p{margin:5px 0;color:#58645b}
+.calc-warning{background:#fff7e9;padding:12px 15px}
+.calc-highlight{background:#17251e;color:#f8f5ed;padding:16px;margin:15px 0;font-size:17px}
+.calc-next{display:flex;gap:22px;flex-wrap:wrap;margin:25px 0}
+.calc-next a{display:flex;align-items:center;gap:8px;color:#806544;font-size:12px}
+.assistant-result-links{display:grid;gap:5px;border-top:1px solid #e6e3da;margin-top:10px;padding-top:9px}
+.assistant-result-links>b{display:flex;align-items:center;gap:5px;font-size:10px;color:#8c7657}
+.assistant-result-links a{display:flex;align-items:center;gap:8px;background:#f3f1ea;padding:7px 9px;font-size:10px;color:#39483e}
+.assistant-result-links a small{margin-right:auto;color:#8c7657;font-size:9px}
+.chat-popup{width:min(370px,calc(100vw - 28px));max-height:min(570px,calc(100dvh - 100px))}
+.chat-popup .assistant-messages{min-height:140px;max-height:230px}
+.chat-popup .assistant-empty{padding:8px 4px}
+.chat-popup .assistant-empty h2{font-size:12px}
+.chat-popup .assistant-empty p{font-size:9px}
+.chat-popup .assistant-suggestions button{font-size:9px;padding:6px 8px}
+.chat-launch-button{padding:11px 14px;font-size:11px}
+.chat-launcher{bottom:18px;right:18px}
+.spin{animation:spin 1s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.project-detail-layout{grid-template-columns:1fr}.project-detail-aside{position:static}.glossary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.project-guide-grid,.glossary-grid,.project-check-grid,.project-metric-grid,.calc-layout,.calc-inputs{grid-template-columns:1fr}.project-detail-hero{padding:22px}.project-detail-hero h1{font-size:25px}.project-explain{padding:18px}.project-explain h2{font-size:16px}.glossary-detail h1{font-size:27px}.calc-section{padding:17px}.calc-section h2{font-size:16px}.chat-popup{width:calc(100vw - 24px);max-height:calc(100dvh - 90px)}}
