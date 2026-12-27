@@ -885,3 +885,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .domestic-software-grid a{display:inline-flex;align-items:center;gap:7px;color:#075b91;font-size:11px;font-weight:700;margin-top:auto}
 @media(max-width:900px){.domestic-software-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.domestic-software-grid{grid-template-columns:1fr}}
+
+.english-home-hero .home-slider-content{direction:ltr;text-align:left;margin-inline-start:0;margin-inline-end:auto}
+.english-home-hero .home-slider-content h1,.english-home-hero .home-slider-content>p{margin-left:0;margin-right:auto}
+.english-home-hero .industry-tags{justify-content:flex-start}
+.english-home-hero .hero-actions{justify-content:flex-start}
