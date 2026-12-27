@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link";import Image from "next/image";import {projectMedia} from "@/lib/editorial-media";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {ArrowRight,ArrowLeft,CheckCircle2,AlertTriangle,Users,Database,Wrench,Target,Wallet} from "lucide-react";
@@ -6,9 +6,9 @@ import {projectGuides} from "@/lib/project-guides";
 type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return projectGuides.map(p=>({slug:p.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;const p=projectGuides.find(x=>x.slug===slug);return {title:p?.title||"پروژه",description:p?.summary||"راهنمای اجرای پروژه هتلداری"};}
-export default async function ProjectDetail({params}:Props){const {slug}=await params;const p=projectGuides.find(x=>x.slug===slug);if(!p)notFound();return <section className="container section page-section project-detail-page">
+export default async function ProjectDetail({params}:Props){const {slug}=await params;const p=projectGuides.find(x=>x.slug===slug);if(!p)notFound();const cover=projectMedia[slug]??{src:"/fardachi-hotel-hero.webp",alt:p.title};return <section className="container section page-section project-detail-page">
 <Link href="/projects" className="back-link"><ArrowRight size={15}/>بازگشت به همه پروژه‌ها</Link>
-<div className="project-detail-hero"><span className="eyebrow">{p.category} · راهنمای قدم‌به‌قدم</span><h1>{p.title}</h1><p>{p.summary}</p><div className="project-detail-facts"><span>{p.level}</span><span>{p.duration}</span><span>{p.cost}</span></div></div>
+<div className="project-detail-cover"><Image src={cover.src} alt={cover.alt} fill priority sizes="(max-width: 800px) 100vw, 1100px"/></div><div className="project-detail-hero"><span className="eyebrow">{p.category} · راهنمای قدم‌به‌قدم</span><h1>{p.title}</h1><p>{p.summary}</p><div className="project-detail-facts"><span>{p.level}</span><span>{p.duration}</span><span>{p.cost}</span></div></div>
 <div className="project-detail-layout"><main>
 <section className="project-explain"><h2>۱. این پروژه چه مشکلی را حل می‌کند؟</h2><p>{p.problem}</p><h3>در پایان چه چیزی به دست می‌آورید؟</h3><p>{p.outcome}</p><h3>این پروژه برای چه هتل‌هایی مناسب است؟</h3><ul>{p.suitableFor.map(x=><li key={x}>{x}</li>)}</ul></section>
 <section className="project-explain"><h2><Database size={20}/>۲. قبل از شروع چه چیزهایی لازم دارید؟</h2><div className="project-check-grid">{p.prerequisites.map(x=><div key={x}><CheckCircle2 size={16}/>{x}</div>)}</div><h3>چه اطلاعاتی باید جمع کنید؟</h3><ul>{p.data.map(x=><li key={x}>{x}</li>)}</ul></section>
