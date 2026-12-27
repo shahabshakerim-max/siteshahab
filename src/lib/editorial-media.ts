@@ -41,3 +41,11 @@ export const sectorBrandNames:Record<string,string[]>={
 "restaurant-fnb":["Hilton","Marriott","Hyatt","Accor"],
 "smart-destination":["Booking.com","Expedia","Amadeus"]
 };
+
+export const projectMedia:Record<string,{src:string;alt:string}>={
+"guest-answer-assistant":{src:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=88",alt:"پذیرش و ارتباط با مهمان"},
+"guest-review-analysis":{src:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=88",alt:"تحلیل بازخورد و جلسه کیفیت خدمات"},
+"hotel-demand-pricing":{src:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=88",alt:"تحلیل داده و مدیریت درآمد هتل"},
+"housekeeping-workload":{src:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=88",alt:"اتاق هتل و عملیات خانه‌داری"},
+"restaurant-waste-forecast":{src:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=88",alt:"رستوران و مدیریت غذا"}
+};
