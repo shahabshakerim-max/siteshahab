@@ -49,3 +49,19 @@ export const projectMedia:Record<string,{src:string;alt:string}>={
 "housekeeping-workload":{src:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=88",alt:"اتاق هتل و عملیات خانه‌داری"},
 "restaurant-waste-forecast":{src:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=88",alt:"رستوران و مدیریت غذا"}
 };
+
+export const courseMedia:Record<string,{src:string;alt:string}>={
+"ai-basics":{src:"https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=88",alt:"هوش مصنوعی و فناوری دیجیتال"},
+"ai-productivity":{src:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=88",alt:"محیط کار و بهره‌وری"},
+"prompt-engineering":{src:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1600&q=88",alt:"نوشتن و طراحی دستور"},
+"chatgpt":{src:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=88",alt:"کار با دستیار هوشمند"},
+"claude-gemini":{src:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=88",alt:"فناوری و ابزارهای دیجیتال"},
+"ai-image-video":{src:"https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1600&q=88",alt:"تولید تصویر و ویدئو"},
+"python-ai":{src:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=88",alt:"برنامه‌نویسی پایتون"},
+"machine-learning":{src:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=88",alt:"تحلیل داده و یادگیری ماشین"},
+"deep-learning":{src:"https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1600&q=88",alt:"شبکه عصبی و یادگیری عمیق"},
+"llm-apps":{src:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=88",alt:"ساخت نرم‌افزار و برنامه هوشمند"},
+"ai-agents":{src:"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=88",alt:"عامل هوشمند و رباتیک"},
+"mcp-context":{src:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=88",alt:"زیرساخت داده و اتصال سامانه‌ها"},
+"ai-ethics":{src:"https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=88",alt:"امنیت اطلاعات و حریم خصوصی"}
+};
