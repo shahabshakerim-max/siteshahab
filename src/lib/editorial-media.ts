@@ -21,6 +21,8 @@ export const articleMedia:Record<string,{src:string;alt:string}>={
 "tourism-business-ai-systematic-review-2025":{src:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2400&q=90",alt:"محیط کار کسب‌وکار گردشگری"},
 "genai-consumer-effects-hospitality-2026":{src:"https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=2400&q=90",alt:"اقامتگاه و تصمیم‌گیری مسافر"}
 };
+"hotel-ai-from-use-cases-to-ai-booking":{src:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=2400&q=90",alt:"لابی هتل و خدمات هوشمند مهمان"},
+};
 export const hotelBrands=[
 {name:"Hilton",logo:"https://cdn.simpleicons.org/hilton/102B5C"},
 {name:"Marriott",logo:"https://cdn.simpleicons.org/marriott/A50034"},
