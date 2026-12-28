@@ -1,4 +1,4 @@
-import Link from "next/link";import Image from "next/image";import {projectMedia} from "@/lib/editorial-media";
+import Link from "next/link";import ArticleCommentsIsland from "@/components/ArticleCommentsIsland";import Image from "next/image";import {projectMedia} from "@/lib/editorial-media";
 import {notFound} from "next/navigation";
 import type {Metadata} from "next";
 import {ArrowRight,ArrowLeft,CheckCircle2,AlertTriangle,Users,Database,Wrench,Target,Wallet} from "lucide-react";
@@ -20,4 +20,4 @@ export default async function ProjectDetail({params}:Props){const {slug}=await p
 <section className="project-explain project-risk-box"><h2><AlertTriangle size={20}/>۷. خطرها و اشتباه‌های رایج</h2><ul>{p.risks.map(x=><li key={x}>{x}</li>)}</ul></section>
 <section className="project-explain project-budget-box"><h2><Wallet size={20}/>۸. چطور بدون هزینه زیاد شروع کنیم؟</h2><p>{p.budgetStart}</p></section>
 </div><aside className="project-detail-aside"><b>خلاصه پروژه</b><p>سطح: {p.level}</p><p>زمان: {p.duration}</p><p>هزینه: {p.cost}</p><p>وضعیت: {p.status}</p><hr/><b>پیشنهاد شروع</b><p>یک هفته فقط اطلاعات پایه را جمع کنید و وضعیت فعلی را اندازه بگیرید. بعد سراغ ابزار بروید.</p><Link href="/glossary">اصطلاحات این حوزه را یاد بگیر <ArrowLeft size={14}/></Link><Link href="/calculations">محاسبات هتلداری را ببین <ArrowLeft size={14}/></Link></aside></div>
-<div className="project-next"><Link href="/projects">دیدن پروژه‌های دیگر <ArrowLeft size={16}/></Link></div></section>}
+<div className="project-next"><Link href="/projects">دیدن پروژه‌های دیگر <ArrowLeft size={16}/></Link></div><ArticleCommentsIsland path={"/projects/"+p.slug}/></section>}
