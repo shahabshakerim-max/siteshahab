@@ -10,6 +10,8 @@ export default function sitemap():MetadataRoute.Sitemap{
  return [
   {url:siteUrl,lastModified:now,changeFrequency:"weekly",priority:1,images:[heroImage]},
   {url:siteUrl+"/industry",lastModified:now,changeFrequency:"weekly",priority:.95,images:[heroImage]},
+  {url:siteUrl+"/digital-marketing",lastModified:now,changeFrequency:"weekly",priority:.96,images:[heroImage]},
+  {url:siteUrl+"/crm",lastModified:now,changeFrequency:"weekly",priority:.93,images:[heroImage]},
   ...sectorGuides.map(s=>({url:siteUrl+"/industry/"+s.slug,lastModified:now,changeFrequency:"monthly" as const,priority:.85,images:[heroImage]})),
   {url:siteUrl+"/knowledge",lastModified:now,changeFrequency:"weekly",priority:.9,images:[heroImage]},
   {url:siteUrl+"/news",lastModified:now,changeFrequency:"daily",priority:.85},

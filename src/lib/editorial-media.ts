@@ -7,6 +7,9 @@ export const sectorMedia:Record<string,{src:string;alt:string}>={
 "smart-destination":{src:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=90",alt:"نمای شهری و مقصد گردشگری"}
 };
 export const articleMedia:Record<string,{src:string;alt:string}>={
+"hotel-digital-marketing-ai-playbook":{src:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2400&q=90",alt:"داشبورد تحلیل کمپین و بازاریابی دیجیتال"},
+"hotel-crm-ai-customer-lifecycle":{src:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2400&q=90",alt:"تیم خدمات مشتری و مدیریت ارتباط با مهمان"},
+"ai-marketing-models-hotel-tourism":{src:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2400&q=90",alt:"تحلیل داده و مدل‌های هوش مصنوعی در بازاریابی"},
 "iran-ai-adoption-study":{src:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2400&q=90",alt:"جلسه کاری و آمادگی سازمان برای فناوری"},
 "radisson-commercial-ai":{src:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2400&q=90",alt:"تحلیل داده و بازاریابی هتل"},
 "hotel-guest-messaging":{src:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2400&q=90",alt:"ارتباط دیجیتال و خدمات مهمان"},
