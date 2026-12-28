@@ -58,8 +58,9 @@ async function synthesize(text: string, apiKey: string, voiceId: string) {
     headers: { "Content-Type": "application/json", "xi-api-key": apiKey, Accept: "audio/mpeg" },
     body: JSON.stringify({
       text,
-      model_id: "eleven_multilingual_v2",
-      voice_settings: { stability: 0.52, similarity_boost: 0.78, style: 0.18, use_speaker_boost: true }
+      model_id: "eleven_v4",
+      language_code: "fa",
+      voice_settings: { stability: 0.52, similarity_boost: 0.78 }
     }),
     signal: AbortSignal.timeout(90000),
     cache: "no-store"
