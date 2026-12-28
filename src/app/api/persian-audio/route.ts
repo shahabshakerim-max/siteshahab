@@ -84,6 +84,16 @@ async function ensureBucket(url: string, key: string) {
 }
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== new URL(request.url).host) {
+        return NextResponse.json({ error: "درخواست از مبدأ مجاز ارسال نشده است." }, { status: 403 });
+      }
+    } catch {
+      return NextResponse.json({ error: "مبدأ درخواست معتبر نیست." }, { status: 403 });
+    }
+  }
   let body: { text?: unknown; path?: unknown; title?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 }); }
 
