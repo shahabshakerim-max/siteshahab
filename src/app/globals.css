@@ -969,3 +969,5 @@ body{background:#fbfaf7;color:#102b3c;font-family:"Vazirmatn",Tahoma,Arial,sans-
 .sector-detail .learning-flow{margin-block:38px}
 @media(max-width:850px){.learning-flow-track{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-flow-arrow{display:none}}
 @media(max-width:540px){.learning-flow{padding:18px 14px}.learning-flow-track{grid-template-columns:1fr;gap:9px}.learning-flow-step{flex-direction:row;align-items:flex-start;padding:14px}.learning-flow-index{flex:0 0 34px;width:34px;height:34px}.learning-flow-heading h2{font-size:20px}.learning-flow-step h3{font-size:14px}}
+
+.article-comments-loading{margin:28px 0;padding:18px 20px;border:1px solid #dfe7ec;background:#f7fafb;color:#607384;font-size:12px;line-height:2}
