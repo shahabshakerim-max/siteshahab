@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type {Metadata} from "next";
-import {ArrowLeft,BookOpen,CheckCircle2,ExternalLink,GraduationCap,Plug,Zap,ShieldCheck} from "lucide-react";import ReadAloud from "@/components/ReadAloud";
+import {ArrowLeft,BookOpen,CheckCircle2,ExternalLink,GraduationCap,Plug,Zap,ShieldCheck} from "lucide-react";import ReadAloud from "@/components/ReadAloud";import ShareBar from "@/components/ShareBar";
 export const metadata:Metadata={title:"نرم‌افزارهای هتلداری و آموزش کاربرد هوش مصنوعی",description:"معرفی PMS، ابزارهای ارتباط با مهمان، مدیریت درآمد و افزونه‌های هوش مصنوعی هتل همراه با مسیرهای آموزشی مستقل."};
 const tools=[
 {name:"Oracle Hospitality OPERA Cloud",type:"سامانه مدیریت هتل (PMS)",color:"#C74634",logo:"https://www.google.com/s2/favicons?domain=oracle.com&sz=128",url:"https://www.oracle.com/hospitality/hotel-property-management/",desc:"سامانه‌ای برای ثبت رزرو، مدیریت اتاق‌ها، ورود و خروج مهمان، صورت‌حساب، خانه‌داری و گزارش‌های عملیاتی. برای هتل‌هایی مناسب است که به فرایندهای استاندارد و یکپارچه نیاز دارند.",ai:"از طریق اکوسیستم و اتصال‌های OPERA Cloud می‌توان داده‌های مجاز را به ابزارهای تحلیلی و هوشمند متصل کرد؛ هر قابلیت AI باید جداگانه از نظر محصول، مجوز و اتصال بررسی شود.",learn:["ساختار رزرو، پروفایل مهمان و نوع اتاق را بشناسید.","فرایند ورود، خروج، تغییر رزرو و ثبت هزینه را در محیط آموزشی تمرین کنید.","وضعیت اتاق و کارهای خانه‌داری را با پذیرش هماهنگ کنید.","گزارش روزانه را بخوانید و خطاهای رایج ثبت داده را پیدا کنید."]},
