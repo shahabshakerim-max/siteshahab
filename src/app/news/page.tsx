@@ -4,7 +4,7 @@ import {articleMedia} from "@/lib/editorial-media";
 import type {Metadata} from "next";
 import {newsItems} from "@/lib/industry-data";
 import {ExternalLink} from "lucide-react";
-import ArchiveList from "@/components/ArchiveList";
+import ArchiveList from "@/components/ArchiveList";import ShareBar from "@/components/ShareBar";
 
 const newsPhotosByUrl:Record<string,{src:string;alt:string}|undefined>={
   "https://www.sciencedirect.com/org/science/article/abs/pii/S2040874926000176":articleMedia["iran-generative-ai-tourist-intention"],
@@ -20,7 +20,7 @@ function getArchiveMonth(date:string){const months=["فروردین","اردیب
 export const metadata:Metadata={title:"اخبار هوش مصنوعی در هتلداری و گردشگری",description:"اخبار و گزارش‌های هوش مصنوعی در صنعت گردشگری و هتلداری؛ ایران در اولویت و سپس منابع بین‌المللی."};
 export default function NewsPage(){return <section className="container section page-section">
   <div className="page-intro"><span className="eyebrow">رصد صنعت</span><h1>اخبار AI در <span>گردشگری.</span></h1><p>ابتدا ایران، سپس تحولات بین‌المللی. تاریخ و منبع هر خبر درج شده است.</p></div>
-  <div className="filter-note">این نسخه شامل منابع منتخب و پیوند مستقیم است؛ هنوز گردآورنده خودکار خبر و ارسال روزانه فعال نیست. پیش از بازنشر، اصل خبر را در منبع بررسی کنید.</div>
+  <ShareBar title="اخبار هوش مصنوعی در هتلداری و گردشگری"/><div className="filter-note">این نسخه شامل منابع منتخب و پیوند مستقیم است؛ هنوز گردآورنده خودکار خبر و ارسال روزانه فعال نیست. پیش از بازنشر، اصل خبر را در منبع بررسی کنید.</div>
   <ArchiveList className="news-list" entries={orderedNewsItems.map(n=>({year:getArchiveYear(n.date),month:getArchiveMonth(n.date),category:n.region}))}>
     {orderedNewsItems.map((n,i)=>{const photo=newsPhotosByUrl[n.url];return <article className="news-row news-row-visual" key={n.url}>
       <div className="news-thumb">{photo&&<Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 240px"/>}</div>
