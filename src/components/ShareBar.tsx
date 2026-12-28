@@ -1,0 +1,10 @@
+"use client";
+import {useState} from "react";
+import {Share2,Copy,Check,MessageCircle,Send,Linkedin,Facebook,Mail} from "lucide-react";
+export default function ShareBar({title="فرداچی | هوش مصنوعی در هتلداری و گردشگری"}:{title?:string}){
+ const[copied,setCopied]=useState(false);const currentUrl=()=>typeof window==="undefined"?"https://siteshahab.vercel.app":window.location.href;const enc=(s:string)=>encodeURIComponent(s);
+ async function copy(){try{await navigator.clipboard.writeText(currentUrl());setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{window.prompt("پیوند صفحه را کپی کنید:",currentUrl())}}
+ async function nativeShare(){if(navigator.share){try{await navigator.share({title,text:title,url:currentUrl()})}catch{return}}else await copy()}
+ const u=encodeURIComponent(typeof window==="undefined"?"https://siteshahab.vercel.app":window.location.href);const t=enc(title);
+ return <div className="content-share" aria-label="اشتراک‌گذاری این مطلب"><span><Share2 size={16}/> اشتراک‌گذاری مطلب</span><div className="content-share-actions"><button type="button" onClick={nativeShare}><Share2 size={15}/> اشتراک</button><button type="button" onClick={copy}>{copied?<Check size={15}/>:<Copy size={15}/>} {copied?"کپی شد":"کپی لینک"}</button><a href={"https://wa.me/?text="+t+"%20"+u} target="_blank" rel="noreferrer"><MessageCircle size={16}/> واتساپ</a><a href={"https://t.me/share/url?url="+u+"&text="+t} target="_blank" rel="noreferrer"><Send size={16}/> تلگرام</a><a href={"https://www.linkedin.com/sharing/share-offsite/?url="+u} target="_blank" rel="noreferrer"><Linkedin size={16}/> لینکدین</a><a href={"https://www.facebook.com/sharer/sharer.php?u="+u} target="_blank" rel="noreferrer"><Facebook size={16}/> فیسبوک</a><a href={"mailto:?subject="+t+"&body="+u}><Mail size={16}/> ایمیل</a></div></div>;
+}
