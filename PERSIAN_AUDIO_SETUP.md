@@ -8,7 +8,7 @@
 
 - `OPENAI_API_KEY`: کلید API برای ترجمه متن به فارسی. کلید فقط در سمت سرور خوانده می‌شود.
 - `ELEVENLABS_API_KEY`: کلید API برای تبدیل ترجمه فارسی به گفتار.
-- `ELEVENLABS_VOICE_ID`: شناسه یک صدای مجاز و چندزبانه ElevenLabs که فارسی را پشتیبانی کند.
+- `ELEVENLABS_VOICE_ID`: شناسه یک صدای مجاز که با داده فارسی آموزش دیده باشد؛ مدل Eleven v4 با کد زبان fa برای فارسی استفاده می‌شود.
 - `NEXT_PUBLIC_SUPABASE_URL`: نشانی پروژه Supabase (در پروژه فعلی هم استفاده می‌شود).
 - `SUPABASE_SERVICE_ROLE_KEY`: کلید Service Role پروژه Supabase؛ هرگز آن را در کد مرورگر یا مخزن Git قرار ندهید.
 
