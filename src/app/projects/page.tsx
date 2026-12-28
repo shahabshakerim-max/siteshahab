@@ -6,7 +6,7 @@ import {ArrowLeft,Clock,Coins,CheckCircle2} from "lucide-react";
 import {projectGuides} from "@/lib/project-guides";
 import ArchiveList from "@/components/ArchiveList";
 
-export const metadata:Metadata={title:"پروژه‌های اجرایی هوش مصنوعی در هتل و گردشگری",description:"راهنمای ساده و مرحله‌به‌مرحله پروژه‌های هوش مصنوعی برای پذیرش، خانه‌داری، درآمد، رستوران و گردشگری."};
+export const metadata:Metadata={title:"پروژه‌های اجرایی هوش مصنوعی در هتل و گردشگری",description:"راهنمای ساده و مرحله‌به‌مرحله پروژه‌های هوش مصنوعی برای پذیرش، خانه‌داری، درآمد، رستوران و گردشگری.",alternates:{canonical:"/projects"}};
 export default function ProjectsPage(){return <section className="container section page-section">
   <div className="page-intro"><span className="eyebrow">کارگاه اجرای پروژه</span><h1>از مسئله هتل تا <span>راه‌حل قابل اجرا</span></h1><p>این پروژه‌ها برای مدیر و کارکنان هتل نوشته شده‌اند؛ لازم نیست برنامه‌نویس باشید. هر صفحه می‌گوید از کجا شروع کنید، چه اطلاعاتی جمع کنید، چه کسی مسئول است و نتیجه را چطور بسنجید.</p></div>
   <ArchiveList className="project-guide-grid" showDateFilters={false} entries={projectGuides.map(p=>({year:"نامشخص",month:"نامشخص",category:p.category}))}>
