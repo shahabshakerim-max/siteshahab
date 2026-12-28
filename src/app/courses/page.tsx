@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { courses } from "@/lib/data";
-import CourseCatalog from "@/components/CourseCatalog";
+import CourseCatalog from "@/components/CourseCatalog";import ShareBar from "@/components/ShareBar";
 
 export const metadata: Metadata = {
   title: "مسیرها و دوره‌های آموزش هوش مصنوعی",
@@ -13,7 +13,7 @@ export default function CoursesPage() {
   const listJsonLd = {"@context":"https://schema.org","@type":"ItemList","name":"مسیرهای آموزش هوش مصنوعی فرداچی","numberOfItems":courses.length,"itemListElement":courses.map((course,index)=>({"@type":"ListItem","position":index+1,"url":`https://siteshahab.vercel.app/courses/${course.slug}`,"name":course.title}))};
   return <section className="section container page-section">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(listJsonLd).replace(/</g,"\\u003c")}}/>
-    <div className="page-intro"><span className="eyebrow">کتابخانه یادگیری</span><h1>دوره‌ای برای <span>قدم بعدی تو.</span></h1><p>از آشنایی با مفاهیم پایه تا مهارت‌های تخصصی؛ هر مسیر با سرفصل روشن، تمرین، خودسنجی و منابع معتبر طراحی شده است.</p></div>
+    <ShareBar title="دوره‌های آموزشی هوش مصنوعی در هتلداری"/><div className="page-intro"><span className="eyebrow">کتابخانه یادگیری</span><h1>دوره‌ای برای <span>قدم بعدی تو.</span></h1><p>از آشنایی با مفاهیم پایه تا مهارت‌های تخصصی؛ هر مسیر با سرفصل روشن، تمرین، خودسنجی و منابع معتبر طراحی شده است.</p></div>
     <CourseCatalog courses={courses}/>
   </section>;
 }
