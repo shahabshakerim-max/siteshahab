@@ -946,3 +946,45 @@ body{background:#fbfaf7;color:#102b3c;font-family:"Vazirmatn",Tahoma,Arial,sans-
 .comments-form button{justify-self:start;border:0;border-radius:9px;background:var(--dark);color:white;padding:11px 18px;font:inherit;font-size:12px;cursor:pointer}
 .comments-form button:disabled{opacity:.55;cursor:wait}.comments-form [role=status]{font-size:11px;color:#52733f;margin:0}
 .comments-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+
+
+/* Project detail visibility recovery: prevent route-level inherited hiding from blanking the entire guide. */
+html:has(.project-detail-page),
+body:has(.project-detail-page),
+body:has(.project-detail-page) main,
+body:has(.project-detail-page) main > .project-detail-page {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.project-detail-page {
+  display: block !important;
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 65vh !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: var(--ink, #172b3b) !important;
+  background: var(--paper, #fff) !important;
+}
+.project-detail-page > .back-link,
+.project-detail-page > .project-detail-cover,
+.project-detail-page > .project-detail-hero,
+.project-detail-page > .read-aloud,
+.project-detail-page > .project-detail-layout,
+.project-detail-page > .article-comments,
+.project-detail-page > .project-next {
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.project-detail-page .project-detail-layout {
+  display: grid !important;
+}
+.project-detail-page .project-explain,
+.project-detail-page .project-detail-aside {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+@media (max-width: 850px) {
+  .project-detail-page .project-detail-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}
