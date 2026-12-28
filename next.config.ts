@@ -10,6 +10,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Prevent stale HTML from one deployment requesting static assets from another.
+  deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }]
   },
