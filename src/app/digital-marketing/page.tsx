@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {ArrowLeft,ArrowUpRight,Target,Search,PenTool,Share2,Mail,ChartNoAxesCombined,Sparkles,Users,Workflow,Hotel,MousePointerClick,BrainCircuit} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Target,Search,PenTool,Share2,Mail,ChartNoAxesCombined,Sparkles,Users,MousePointerClick,BrainCircuit} from "lucide-react";
 import ShareBar from "@/components/ShareBar";
 export const metadata:Metadata={title:"آموزش دیجیتال مارکتینگ و هوش مصنوعی در بازاریابی",description:"آموزش گام‌به‌گام دیجیتال مارکتینگ، SEO، تبلیغات، شبکه‌های اجتماعی، بازاریابی محتوا، اتوماسیون و AI با نمونه‌های واقعی هتل و گردشگری."};
 const pillars=[
