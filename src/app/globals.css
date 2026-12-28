@@ -946,3 +946,26 @@ body{background:#fbfaf7;color:#102b3c;font-family:"Vazirmatn",Tahoma,Arial,sans-
 .comments-form button{justify-self:start;border:0;border-radius:9px;background:var(--dark);color:white;padding:11px 18px;font:inherit;font-size:12px;cursor:pointer}
 .comments-form button:disabled{opacity:.55;cursor:wait}.comments-form [role=status]{font-size:11px;color:#52733f;margin:0}
 .comments-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+
+
+/* Visual learning system: diagrams that turn long-form content into guided steps */
+.learning-flow{margin:34px 0 46px;padding:26px 26px 22px;background:linear-gradient(145deg,#f3f0e8 0%,#fbfaf7 70%);border:1px solid #e6dfd1;border-top:3px solid #c4a56b}
+.learning-flow-heading{max-width:760px;margin-bottom:22px}
+.learning-flow-heading h2{font-size:clamp(20px,2.4vw,28px);line-height:1.55;margin:7px 0;color:#092b43}
+.learning-flow-heading>p{margin:0;color:#617481;font-size:13px;line-height:2}
+.learning-flow-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.learning-flow-step{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px 16px 17px;background:#fff;border:1px solid #e5dfd4;box-shadow:0 7px 20px rgba(9,38,57,.045)}
+.learning-flow-index{display:grid;place-items:center;width:37px;height:37px;background:#092b43;color:#e5ca93;font-size:12px;font-weight:800;letter-spacing:.5px}
+.learning-flow-step h3{margin:0 0 7px;color:#0b314b;font-size:15px;line-height:1.7}
+.learning-flow-step p{margin:0;color:#627480;font-size:12px;line-height:2}
+.learning-flow-arrow{position:absolute;z-index:1;top:24px;left:-15px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c4a56b;color:#082338;font-size:17px;font-weight:900}
+.learning-flow-footer{margin-top:14px;padding:12px 15px;border-inline-start:3px solid #c4a56b;background:#fff;color:#526775;font-size:12px;line-height:2}
+.learning-flow-footer span{display:block}
+.knowledge-detail{max-width:1020px}
+.knowledge-detail .article-plain-section,.knowledge-detail .article-deep-learning{max-width:900px;margin-inline:auto}
+.knowledge-detail .article-body-paragraph{padding-block:15px}
+.knowledge-detail .article-body-paragraph p{line-height:2.25;font-size:14px}
+.project-detail-page .learning-flow{margin-top:12px}
+.sector-detail .learning-flow{margin-block:38px}
+@media(max-width:850px){.learning-flow-track{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-flow-arrow{display:none}}
+@media(max-width:540px){.learning-flow{padding:18px 14px}.learning-flow-track{grid-template-columns:1fr;gap:9px}.learning-flow-step{flex-direction:row;align-items:flex-start;padding:14px}.learning-flow-index{flex:0 0 34px;width:34px;height:34px}.learning-flow-heading h2{font-size:20px}.learning-flow-step h3{font-size:14px}}
