@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {ArrowLeft,ArrowUpRight,Database,Users,Mail,Workflow,ShieldCheck,BrainCircuit,Hotel,ChartNoAxesCombined,MessageCircleHeart} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Database,Users,Workflow,Hotel,MessageCircle} from "lucide-react";
 import ShareBar from "@/components/ShareBar";
 export const metadata:Metadata={title:"آموزش CRM و هوش مصنوعی در مدیریت ارتباط با مشتری",description:"CRM چیست و چطور کار می‌کند؟ آموزش چرخه عمر مشتری، داده و بخش‌بندی، اتوماسیون، مدل‌های AI و نمونه‌های واقعی در هتل و گردشگری."};
 const stages=[["جذب سرنخ","ثبت منبع آشنایی، درخواست قیمت، فرم، تماس یا رزرو نیمه‌کاره."],["شناخت و یکپارچه‌سازی","ساخت پروفایل یکتا و اتصال داده‌های مجاز از وب‌سایت، PMS، رزرو، تماس و کمپین."],["بخش‌بندی","تفکیک مشتری بر اساس نیاز، رفتار، ارزش، رضایت و مرحله سفر؛ نه صرفاً سن و جنسیت."],["ارتباط شخصی‌سازی‌شده","ارسال پیام مرتبط در کانال و زمان مناسب، با رعایت رضایت و ترجیحات ارتباطی."],["خدمت و وفاداری","رسیدگی به درخواست و شکایت، پیشنهاد خدمات مکمل، نظرسنجی و برنامه وفاداری."],["تحلیل و بهبود","سنجش رزرو مجدد، ارزش طول عمر، نرخ تبدیل، رضایت، لغو عضویت و سود افزایشی."]];
