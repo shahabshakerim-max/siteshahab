@@ -4,11 +4,11 @@ import {projectMedia} from "@/lib/editorial-media";
 import type {Metadata} from "next";
 import {ArrowLeft,Clock,Coins,CheckCircle2} from "lucide-react";
 import {projectGuides} from "@/lib/project-guides";
-import ArchiveList from "@/components/ArchiveList";import LearningFlow from "@/components/LearningFlow";
+import ArchiveList from "@/components/ArchiveList";import ShareBar from "@/components/ShareBar";import LearningFlow from "@/components/LearningFlow";
 
 export const metadata:Metadata={title:"پروژه‌های اجرایی هوش مصنوعی در هتل و گردشگری",description:"راهنمای ساده و مرحله‌به‌مرحله پروژه‌های هوش مصنوعی برای پذیرش، خانه‌داری، درآمد، رستوران و گردشگری.",alternates:{canonical:"/projects"}};
 export default function ProjectsPage(){return <section className="container section page-section">
-  <div className="page-intro"><span className="eyebrow">کارگاه اجرای پروژه</span><h1>از مسئله هتل تا <span>راه‌حل قابل اجرا</span></h1><p>این پروژه‌ها برای مدیر و کارکنان هتل نوشته شده‌اند؛ لازم نیست برنامه‌نویس باشید. هر صفحه می‌گوید از کجا شروع کنید، چه اطلاعاتی جمع کنید، چه کسی مسئول است و نتیجه را چطور بسنجید.</p></div>
+  <ShareBar title="پروژه‌های اجرایی هوش مصنوعی در هتل"/><div className="page-intro"><span className="eyebrow">کارگاه اجرای پروژه</span><h1>از مسئله هتل تا <span>راه‌حل قابل اجرا</span></h1><p>این پروژه‌ها برای مدیر و کارکنان هتل نوشته شده‌اند؛ لازم نیست برنامه‌نویس باشید. هر صفحه می‌گوید از کجا شروع کنید، چه اطلاعاتی جمع کنید، چه کسی مسئول است و نتیجه را چطور بسنجید.</p></div>
   <LearningFlow title="قبل از انتخاب پروژه، این مسیر را طی کنید" description="این پنج مرحله کمک می‌کند پروژه‌ای انتخاب کنید که مسئله واقعی را حل کند و هزینه و ریسک آن قابل‌کنترل باشد." items={[{title:"مسئله را انتخاب کن",detail:"یک مشکل پرتکرار و اثرگذار در پذیرش، خانه‌داری، درآمد، رستوران یا بازاریابی مشخص کنید."},{title:"وضعیت فعلی را بسنج",detail:"زمان انجام کار، خطا، هزینه یا رضایت فعلی را ثبت کنید تا خط مبنا داشته باشید."},{title:"داده و ابزار را بررسی کن",detail:"ببینید چه اطلاعاتی دارید و آیا با ابزار ساده یا نرم‌افزار فعلی می‌توان نمونه ساخت."},{title:"پایلوت محدود اجرا کن",detail:"ابتدا در یک واحد، یک شیفت یا یک نوع درخواست آزمایش کنید؛ انسان بر خروجی نظارت کند."},{title:"تصمیم مبتنی بر نتیجه",detail:"اگر شاخص‌ها بهتر شد و ریسک کنترل شد توسعه دهید؛ در غیر این صورت اصلاح یا متوقف کنید."}]}/>
   <ArchiveList className="project-guide-grid" showDateFilters={false} entries={projectGuides.map(p=>({year:"نامشخص",month:"نامشخص",category:p.category}))}>
     {projectGuides.map((p,i)=><article className="project-guide-card project-guide-card-visual" key={p.slug}>
