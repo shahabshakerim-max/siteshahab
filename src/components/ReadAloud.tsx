@@ -12,7 +12,7 @@ type Props = {
 type PlaybackState = "idle" | "playing" | "paused" | "unsupported";
 
 function splitForSpeech(value: string, limit = 220): string[] {
-  const normalized = value.replace(/[\\t\\f\\v]+/g, " ").replace(/\\s+/g, " ").trim();
+  const normalized = value.replace(/[\t\f\v]+/g, " ").replace(/\s+/g, " ").trim();
   if (!normalized) return [];
 
   const sentences = normalized.match(/[^.!؟?]+[.!؟?]*\\s*/g) ?? [normalized];
@@ -61,7 +61,7 @@ function getReadableText(targetId: string): string {
   ).forEach((element) => element.remove());
 
   return (clone.innerText || clone.textContent || "")
-    .replace(/https?:\\/\\/\\S+/g, "")
+    .replace(/https?:\/\/\S+/g, "")
     .replace(/\\s+/g, " ")
     .trim();
 }
