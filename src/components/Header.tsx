@@ -21,7 +21,7 @@ export default function Header(){
  <nav className={open?"nav-links is-open":"nav-links"} aria-label={en?"Main navigation":"منوی اصلی"}>
  <Link className="nav-home" href={en?"/en":"/"} onClick={close}><House size={15}/>{en?"Home":"خانه"}</Link>
  {groups.map((g,i)=><div className="nav-group" key={g.label} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(-1)}>
- <Link href={g.href} onClick={close} aria-haspopup="true">{g.label}<ChevronDown size={14}/></Link>
+ <div className="nav-group-heading"><Link href={g.href} onClick={close}>{g.label}</Link><button type="button" className="nav-group-toggle" aria-label={"نمایش زیرمنوی "+g.label} aria-expanded={active===i} onClick={()=>setActive(active===i?-1:i)}><ChevronDown size={14}/></button></div>
  <div className={active===i?"nav-dropdown show":"nav-dropdown"}>{g.items.map(([label,href])=><Link key={href+label} href={href} onClick={close}>{label}</Link>)}</div></div>)}
  <Link href={en?"/en/about":"/about"} onClick={close}><Info size={15}/>{en?"About":"درباره ما"}</Link>
  <Link href={en?"/en/contact":"/contact"} onClick={close}><Mail size={15}/>{en?"Contact":"ارتباط با ما"}</Link>
