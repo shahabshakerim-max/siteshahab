@@ -1,5 +1,6 @@
 "use client";
-import Image from "next/image";import Link from "next/link";import {useEffect,useState} from "react";import {ArrowLeft,ArrowRight,Pause,Play} from "lucide-react";\nimport SearchAutocomplete from "@/components/SearchAutocomplete";
+import Image from "next/image";import Link from "next/link";import {useEffect,useState} from "react";import {ArrowLeft,ArrowRight,Pause,Play} from "lucide-react";
+import SearchAutocomplete from "@/components/SearchAutocomplete";
 const slides=[
 {tag:"ویژه مدیران هتل",title:"هوش مصنوعی را از ابزار جذاب به نتیجه عملیاتی تبدیل کن.",desc:"از انتخاب مسئله و آماده‌سازی داده تا پایلوت، سنجش بازده و تصمیم برای توسعه در هتل و کسب‌وکار گردشگری.",cta:"نقشه راه پیاده‌سازی",href:"/industry",image:"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=2800&q=90",alt:"لابی و پذیرش یک هتل مدرن"},
 {tag:"مدیریت درآمد هتل",title:"قیمت‌گذاری را با داده بهتر تصمیم بگیر.",desc:"تقاضا، سرعت رزرو، نرخ لغو و ظرفیت را کنار هم ببین؛ پیش‌بینی را با تجربه مدیر درآمد و داده واقعی مقایسه کن.",cta:"آموزش مدیریت درآمد",href:"/industry/revenue-management",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2800&q=90",alt:"تحلیل داده و داشبورد مدیریتی"},
