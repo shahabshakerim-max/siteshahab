@@ -15,7 +15,7 @@ function splitForSpeech(value: string, limit = 220): string[] {
   const normalized = value.replace(/[\t\f\v]+/g, " ").replace(/\s+/g, " ").trim();
   if (!normalized) return [];
 
-  const sentences = normalized.match(/[^.!؟?]+[.!؟?]*\\s*/g) ?? [normalized];
+  const sentences = normalized.match(/[^.!؟?]+[.!؟?]*\s*/g) ?? [normalized];
   const chunks: string[] = [];
   let current = "";
 
@@ -62,7 +62,7 @@ function getReadableText(targetId: string): string {
 
   return (clone.innerText || clone.textContent || "")
     .replace(/https?:\/\/\S+/g, "")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
