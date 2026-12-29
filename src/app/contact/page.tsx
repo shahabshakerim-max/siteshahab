@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { Mail, Send, CheckCircle2, Building2, Handshake, Phone, ShieldCheck } from "lucide-react";
-import ShareBar from "@/components/ShareBar";
 
 const topics = [
   ["general", "تماس و پرسش عمومی"],
@@ -71,7 +70,6 @@ export default function ContactPage() {
 
   return (
     <section className="container section page-section contact-page">
-      <ShareBar title="تماس و همکاری با فرداچی" />
       <div className="page-intro">
         <span className="eyebrow">تماس · همکاری · اجرای پروژه</span>
         <h1>تماس و <span>همکاری</span> با فرداچی</h1>
