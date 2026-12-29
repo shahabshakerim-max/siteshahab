@@ -27,7 +27,7 @@ const toolLinks=[
 ];
 
 export default function Home(){
- return <div className="developer-home active-home">
+ return <div className="developer-home">
   <IndustryHeroSlider/>
   <section className="container developer-discover" aria-labelledby="discover-title">
    <div className="developer-section-heading"><div><span className="eyebrow">شروع از اینجا</span><h2 id="discover-title">چه چیزی می‌خواهید یاد بگیرید؟</h2><p>محتوای فرداچی بر اساس نیاز شما مرتب شده است؛ آموزش ببینید، شواهد را بررسی کنید و راهکار را در صنعت اجرا کنید.</p></div><Link href="/search" className="developer-text-link">جست‌وجوی همه محتواها <ArrowLeft size={17}/></Link></div>
