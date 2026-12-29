@@ -25,8 +25,7 @@ export default function Header(){
  {groups.map((g,i)=><div className="nav-group" key={g.label} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(-1)}>
  <div className="nav-group-heading"><Link href={g.href} onClick={close}>{g.label}</Link><button type="button" className="nav-group-toggle" aria-label={"نمایش زیرمنوی "+g.label} aria-expanded={active===i} onClick={()=>setActive(active===i?-1:i)}><ChevronDown size={14}/></button></div>
  <div className={active===i?"nav-dropdown show":"nav-dropdown"}>{g.items.map(([label,href])=><Link key={href+label} href={href} onClick={close}>{label}</Link>)}</div></div>)}
- <Link href={en?"/en/about":"/about"} onClick={close}><Info size={15}/>{en?"About":"درباره ما"}</Link>
- <Link href={en?"/en/contact":"/contact"} onClick={close}><Mail size={15}/>{en?"Contact":"ارتباط با ما"}</Link>
+ 
  </nav>
  <div className="nav-actions"><Link href={langHref} className="language-switch" aria-label={en?"Switch to Persian":"Switch to English"}><Languages size={16}/>{en?"فارسی":"EN"}</Link><Link href={en?"/en/knowledge":"/search"} className="nav-search" aria-label="جست‌وجو"><Search size={18}/></Link><Link href={en?"/en/login":"/login"} className="login-link"><UserRound size={15}/>{en?"Sign in":"ورود"}</Link><Link href={en?"/en/newsletter":"/newsletter"} className="button button-dark button-small">{en?"Newsletter":"خبرنامه"}</Link></div>
  </div></header></>;
