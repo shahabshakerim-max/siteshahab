@@ -70,3 +70,16 @@
 - Build/Deploy نهایی: commit شاخه `mail` برابر `f3b25bbcb32c7b04cd901b70d4bf0932f7a7a03c` در deployment `dpl_FPt7aCP4sjz73nUmDgSBc6dsYpgx` با وضعیت `READY` منتشر شد؛ alias شامل `siteshahab.vercel.app` و `aliasError=null`؛ Build موفق و ۳۲۱/۳۲۱ صفحه استاتیک تولید شد. Commit کد Footer `ce30d4c7e9634857b972868a8215d73667fb2be6` نیز در همین Build قرار دارد. Commit دفتر ثبت فعلی `f3b25bb...` فقط مستندات را به‌روز می‌کند و نیازی به انتشار مجدد ندارد.
 - اصلاحات پس از Build: اثر hook دیدگاه به داخل `useEffect` منتقل شد، رفتار اسکرول کاهش حرکت رعایت شد، مسیر بازگشت ورود امن‌تر شد. هشدار import بلااستفاده Footer نیز در commit بعدی حذف شد و نیازمند Build نهایی همان commit است.
 - QA: Build و تنظیمات RLS تأیید شده‌اند؛ تست دیداری/تعاملی مرورگر انجام نشده است، چون مرورگر وب در این نشست نتوانست سایت را بارگذاری کند. بنابراین چرخش ظاهری لوگوها و تعامل واقعی فرم‌ها را تأیید بصری‌شده اعلام نکن.
+
+
+### ۲۰۲۶-۱۲-۲۹ — تثبیت امنیت، کیفیت و پنل مدیریت دیدگاه‌ها
+- شاخه: `mail`؛ مبنای تغییرات: `f3b25bbcb32c7b04cd901b70d4bf0932f7a7a03c` و commitهای بعدی همین شاخه؛ هیچ تغییری روی `main` یا merge انجام نشد.
+- امنیت وابستگی‌ها: Next.js روی نسخه پشتیبانی‌شده و patch شده `15.5.31`، React و React DOM روی `19.2.4` و `eslint-config-next` روی `15.5.31` تثبیت شدند. وابستگی داخلی PostCSS مربوط به Next.js با override محدود `next.postcss=8.5.23` اصلاح شد. فایل `package-lock.json` نسخه ۳ تولید و به شاخه اضافه شد.
+- گزارش واقعی `npm audit` پس از اصلاح: `0 info, 0 low, 0 moderate, 0 high, 0 critical` در ۴۲۲ وابستگی؛ artifact گزارش از GitHub Actions دریافت و محتویات JSON بررسی شد.
+- دیدگاه‌ها: محدودیت ۵ ارسال در ساعت برای هر حساب، honeypot ضدربات و پنل بررسی/تأیید/رد در مسیر `/admin/comments` اضافه شد. کاربران واردشده فقط دیدگاه‌های خودشان را (از جمله pending) می‌توانند از API دیتابیس بخوانند؛ کاربران ناشناس فقط approved را می‌بینند. سیاست‌های SELECT در یک policy واحد ادغام شد تا هشدار multiple permissive policies ایجاد نشود. RLS و Supabase linter پس از تغییر بررسی شد و issues خالی بود.
+- مهاجرت‌های Supabase: `20261229191452_allow_users_to_read_own_moderated_comments` و `20261229191501_consolidate_article_comment_read_policy`.
+- کیفیت کد: SearchAutocomplete دیگر `aria-expanded` نامعتبر روی textbox ندارد؛ BrandLogo از `next/image` استفاده می‌کند؛ importهای بلااستفاده در News، Knowledge Detail و Hotel Management حذف شدند.
+- CI/CD: workflowهای Build و Quality فقط روی branch `mail` اجرا می‌شوند. workflow مستقل lockfile، npm ci، npm audit، lint، build و Playwright را اجرا می‌کند. اجرای هم‌زمان قدیمی CI لغو می‌شود تا رقابت روی lockfile کاهش یابد.
+- تست‌های Playwright افزوده‌شده: بارگذاری مسیر مقاله، صفحه مدیریت دیدگاه‌ها، پیام ورود اجباری در بخش گفت‌وگو و فیلد کلید محرمانه پنل مدیر.
+- Commit کد فعلی: `3f9aa1e43290e4e53199e77b7671537b52f4dad0`؛ در انتظار پایان Build و Playwright برای همین commit و انتشار Production.
+- محدودیت: تست واقعی فرم ارسال دیدگاه با حساب Supabase واقعی انجام نشده است؛ E2E مسیر عمومی و الزام ورود را می‌آزماید، اما برای ارسال واقعی باید نشست کاربر و حساب آزمایشی معتبر وجود داشته باشد. تست مرورگر Production پس از انتشار نیز جداگانه بررسی می‌شود.
