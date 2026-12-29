@@ -32,7 +32,7 @@ export default function IndustryLogoMarquee(){
       const setWidth=firstSet()?.getBoundingClientRect().width||0;
       if(!dragging&&now>pausedUntil&&setWidth>0){
         el.scrollLeft+=dt*0.032;
-        if(el.scrollLeft>=setWidth)el.scrollLeft-=setWidth;
+        if(el.scrollLeft>=setWidth)el.scrollLeft=el.scrollLeft%setWidth;
       }
       frame=requestAnimationFrame(tick);
     };
