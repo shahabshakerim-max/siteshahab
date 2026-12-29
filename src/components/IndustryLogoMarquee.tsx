@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
@@ -33,11 +33,11 @@ const brands: Brand[] = [
   { name: "Firecrawl", domain: "firecrawl.dev", kind: "استخراج داده وب", logo: "https://cdn.simpleicons.org/firecrawl" },
 ];
 
-function BrandCard({ brand }: { brand: Brand }) {
+function BrandCard({ brand, decorative = false }: { brand: Brand; decorative?: boolean }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
   return (
-    <a className="brand-marquee-item" href={`https://${brand.domain}`} target="_blank" rel="noopener noreferrer" title={`وب‌سایت رسمی ${brand.name}`} dir="rtl" draggable={false}>
+    <a className="brand-marquee-item" href={`https://${brand.domain}`} target="_blank" rel="noopener noreferrer" title={`وب‌سایت رسمی ${brand.name}`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
       <span className="brand-marquee-logo">
         <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />
       </span>
@@ -69,7 +69,7 @@ export default function IndustryLogoMarquee() {
     return () => window.clearInterval(timer);
   }, [interacting]);
 
-  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return;
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -123,7 +123,7 @@ export default function IndustryLogoMarquee() {
         <div className="brand-marquee-track">
           {[0, 1].map((set) => (
             <div className="brand-marquee-set" key={set} aria-hidden={set === 1}>
-              {brands.map((brand) => <BrandCard brand={brand} key={brand.name} />)}
+              {brands.map((brand) => <BrandCard brand={brand} key={brand.name} decorative={set === 1} />)}
             </div>
           ))}
         </div>
