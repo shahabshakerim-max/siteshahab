@@ -50,7 +50,7 @@ function BrandCard({ brand, decorative = false }: { brand: Brand; decorative?: b
   return (
     <a className="brand-marquee-item" href={brand.href} title={`مشاهده معرفی ${brand.name} در فرداچی`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
       <span className="brand-marquee-logo">
-        {failed ? <span className="brand-marquee-fallback" aria-label={`نشان متنی ${brand.name}`}>{brand.name === "سیکاس مسافر" ? "مسافر" : brand.name.slice(0, 2)}</span> : <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />}
+        {failed ? <span className="brand-marquee-fallback" aria-label={`نشان متنی ${brand.name}`}>{brand.name.includes("سیکاس") || brand.name.includes("مسافر") ? "مسافر" : brand.name.slice(0, 2)}</span> : <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />}
       </span>
       <span>{brand.name}</span>
       <small>{brand.kind}</small>
