@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "playwright:cli": "playwright cli"
+    "playwright": "playwright"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
