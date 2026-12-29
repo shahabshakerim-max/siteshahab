@@ -1274,3 +1274,15 @@ main img{-webkit-user-drag:none;user-drag:none}
 .news-editorial-expansion p,.news-editorial-expansion li{font-size:12px;line-height:2.2;color:#526b7a}
 .news-editorial-expansion p{margin:8px 0}
 .news-editorial-expansion ul{margin:5px 0;padding-right:20px}
+
+
+/* Editorial news coverage: readable long-form report blocks and restrained source actions */
+.news-editorial-expansion{display:grid;gap:12px;margin:18px 0;padding:22px;border:1px solid #dfe8ee;border-right:4px solid #b79a62;border-radius:14px;background:#f8fafc}
+.news-editorial-expansion h3{margin:0 0 2px;color:#123e5b;font-size:17px}
+.news-editorial-expansion section{padding-top:10px;border-top:1px solid #e6edf1}
+.news-editorial-expansion h4{margin:0 0 5px;color:#1b526d;font-size:13px}
+.news-editorial-expansion p{margin:0;color:#465f70;font-size:13px;line-height:2.25}
+.news-row-visual>div:last-child{min-width:0}
+.news-source-link{margin-top:14px;padding:7px 11px;border:1px solid #dce6ec;border-radius:8px;background:#fff}
+.knowledge-detail>.content-share{margin:15px 0 25px}
+@media(max-width:700px){.news-editorial-expansion{padding:16px}.news-editorial-expansion p{font-size:12px}.news-row-visual{align-items:start}}
