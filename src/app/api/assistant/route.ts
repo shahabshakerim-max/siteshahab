@@ -50,11 +50,6 @@ function retrieve(question: string) {
 function greeting(question: string) {
   return /^(سلام|درود|وقت بخیر|hi|hello|خسته نباشید)[!.؟\s]*$/i.test(question.trim());
 }
-function sourceLines(items: { doc: KnowledgeDoc; score: number }[]) {
-  const unique = new Map<string, Source>();
-  for (const item of items) for (const source of item.doc.sources) if (source.url && !unique.has(source.url)) unique.set(source.url, source);
-  return Array.from(unique.values()).slice(0, 10).map((s) => "- [" + s.label + "](" + s.url + ")").join("\n");
-}
 export async function POST(request: Request) {
   let body: { message?: unknown; history?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 }); }
