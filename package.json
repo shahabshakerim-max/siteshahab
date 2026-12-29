@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "playwright:cli": "playwright cli"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
@@ -25,7 +28,8 @@
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.3.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "@playwright/test": "^1.66.1"
   },
   "overrides": {
     "@typescript-eslint/scope-manager": "8.56.1"
