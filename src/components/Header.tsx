@@ -9,7 +9,7 @@ const faGroups=[
  {label:"پژوهش و بینش",href:"/knowledge",items:[["کتابخانه مقاله‌ها و پژوهش‌ها","/knowledge"],["پروژه‌ها و مطالعات موردی","/projects"],["واژه‌نامه تخصصی","/glossary"],["نقشه دانش هتلداری","/hotel-management"]]},
  {label:"اخبار و رسانه",href:"/news",items:[["اخبار و گزارش‌های جهانی","/news"],["تحلیل فناوری و روندهای صنعت","/knowledge"],["خبرنامه تخصصی","/newsletter"]]},
  {label:"فناوری و ابزارها",href:"/software",items:[["نرم‌افزارهای هتلداری و PMS","/software"],["پلاگین‌ها و اتصال‌های هوشمند","/software#plugins"],["CRM و ابزارهای بازاریابی","/crm"],["ماشین‌حساب‌های هتل","/calculations"],["دستیار هوشمند","/assistant"]]}
-]
+ ];
 const enGroups=[{label:"Industry",href:"/en/industry",items:[["All applications","/en/industry"],["Guest experience","/en/industry#guest-experience"],["Hotel operations","/en/industry#hotel-operations"],["Revenue management","/en/industry#revenue-management"],["Food & beverage","/en/industry#restaurant-fnb"]]},{label:"Knowledge & News",href:"/en/knowledge",items:[["Articles & research","/en/knowledge"],["News","/en/news"],["Projects","/en/projects"],["Glossary","/en/glossary"]]},{label:"Learn & Tools",href:"/en/software",items:[["Hotel software and tools","/en/software"],["Plugins and integrations","/en/software#plugins"],["AI workflows","/en/software#hotel-ai-workflows"],["Courses","/en/courses"],["AI assistant","/en/assistant"]]}];
 export default function Header(){
  const path=usePathname()??"/";const en=path==="/en"||path.startsWith("/en/");const groups=en?enGroups:faGroups;
