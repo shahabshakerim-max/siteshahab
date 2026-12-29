@@ -21,7 +21,11 @@ jobs:
         with:
           node-version: 22
       - name: Generate lockfile
-        run: npm install --package-lock-only --ignore-scripts
+        run: |
+          npm config get package-lock
+          npm install --package-lock-only --package-lock=true --ignore-scripts
+          test -s package-lock.json
+          ls -lh package-lock.json
       - name: Commit lockfile
         run: |
           git add package-lock.json
