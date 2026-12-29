@@ -1385,3 +1385,6 @@ main img{-webkit-user-drag:none;user-drag:none}
 .hotel-map-index>a span{color:#aa8a52;font-size:10px;font-weight:900}
 .hotel-map-index>a svg{margin-right:auto;color:#8b9da5}
 @media(max-width:600px){.hotel-map-index{grid-template-columns:1fr}.hotel-related-learning>a{padding:9px 10px}}
+
+
+.hotel-related-learning>.hotel-related-subtitle{margin-top:7px;padding-top:10px;border-top:1px dashed #e2e9ed;color:#17445f;font-size:11px}
