@@ -175,3 +175,10 @@
 - `src/app/globals.css`: استایل پیام خطا و فاصله anchorها برای ناوبری داخلی.
 - بررسی Supabase: پروژه `lqzyclhoagkpezftgqyn` فعال است؛ جدول `support_inquiries` وجود دارد و policy درج برای هر دو نقش `anon` و `authenticated` با اعتبارسنجی ورودی فعال است. این بررسی ساختار و مجوز را تأیید می‌کند، نه ارسال end-to-end با داده واقعی.
 - Build/Deploy و تست مرورگر این نوبت در انتظارند. تا پایان CI و بررسی alias، انتشار Production تأیید نشده است.
+
+
+### اصلاح Build فرم تماس — ۲۰۲۶-۱۲-۲۹
+- Build نخست روی commit قبلی به‌دلیل نوع‌دهی select موضوع فرم متوقف شد: TS2345 در src/app/contact/page.tsx.
+- مقدار select به union نوعی گزینه‌های تعریف‌شده محدود شد؛ اصلاح در commit dbaea2c242db7d4fe160670ebdca8d920fa2529b روی شاخه mail.
+- نسخه قبلی Build با خطا منتشر نشد؛ انتشار اصلاح‌شده باید از head جدید انجام شود.
+- head زمان ثبت این یادداشت: dbaea2c242db7d4fe160670ebdca8d920fa2529b.
