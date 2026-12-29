@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type {Metadata} from "next";
-import {ArrowLeft,Building2,DoorOpen,Sparkles,Utensils,ChartNoAxesCombined,Wallet,Users, Wrench,ShieldCheck,MonitorCog,CalendarDays,Leaf,MapPinned,BookOpen} from "lucide-react";
+import {ArrowLeft,Building2,DoorOpen,Sparkles,Utensils,ChartNoAxesCombined,Wallet,Users, Wrench,ShieldCheck,MonitorCog,CalendarDays,Leaf,MapPinned} from "lucide-react";
 import {industryArticles,sectorGuides} from "@/lib/industry-data";
 
 export const metadata:Metadata={title:"نقشه جامع مدیریت هتلداری | ساختار آکادمیک و عملیاتی هتل",description:"دسته‌بندی جامع دانش هتلداری بر اساس تقسیم‌بندی رایج دانشگاهی و سازمانی: مدیریت، فرانت‌آفیس، خانه‌داری، غذا و نوشیدنی، فروش و بازاریابی، درآمد، مالی، منابع انسانی، مهندسی، امنیت و فناوری.",alternates:{canonical:"/hotel-management"}};
