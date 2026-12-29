@@ -4,40 +4,40 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
-type Brand = { name: string; domain: string; kind: string; logo: string };
+type Brand = { name: string; domain: string; kind: string; logo: string; href: string };
 const brands: Brand[] = [
-  { name: "Marriott International", domain: "marriott.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/marriott" },
-  { name: "Hilton", domain: "hilton.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/hilton" },
-  { name: "Accor", domain: "group.accor.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/accor" },
-  { name: "Hyatt", domain: "hyatt.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/hyatt" },
-  { name: "IHG Hotels & Resorts", domain: "ihg.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/ihg" },
-  { name: "Radisson Hotel Group", domain: "radissonhotels.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/radissonhotels" },
-  { name: "Four Seasons", domain: "fourseasons.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/fourseasons" },
-  { name: "Jumeirah", domain: "jumeirah.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/jumeirah" },
-  { name: "Wyndham Hotels", domain: "wyndhamhotels.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/wyndhamhotels" },
-  { name: "آسا سیستم", domain: "aacir.com", kind: "نرم‌افزار هتلداری ایران", logo: "https://aacir.com/favicon.ico" },
-  { name: "سیکاس مسافر", domain: "cycass.com", kind: "نرم‌افزار هتلداری ایران", logo: "https://cycass.com/favicon.ico" },
-  { name: "Oracle Hospitality", domain: "oracle.com/hospitality", kind: "PMS و فناوری هتل", logo: "https://cdn.simpleicons.org/oracle" },
-  { name: "Mews", domain: "mews.com", kind: "PMS ابری", logo: "https://cdn.simpleicons.org/mews" },
-  { name: "Cloudbeds", domain: "cloudbeds.com", kind: "PMS و مدیریت توزیع", logo: "https://cdn.simpleicons.org/cloudbeds" },
-  { name: "SiteMinder", domain: "siteminder.com", kind: "توزیع و درآمد هتل", logo: "https://cdn.simpleicons.org/siteminder" },
-  { name: "Duetto", domain: "duettocloud.com", kind: "مدیریت درآمد هتل", logo: "https://cdn.simpleicons.org/duetto" },
-  { name: "IDeaS", domain: "ideas.com", kind: "مدیریت درآمد هتل", logo: "https://cdn.simpleicons.org/ideas" },
-  { name: "OpenTable", domain: "opentable.com", kind: "رزرو رستوران", logo: "https://cdn.simpleicons.org/opentable" },
-  { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", logo: "https://cdn.simpleicons.org/hubspot" },
-  { name: "Notion", domain: "notion.so", kind: "مدیریت دانش", logo: "https://cdn.simpleicons.org/notion" },
-  { name: "Slack", domain: "slack.com", kind: "همکاری تیمی", logo: "https://cdn.simpleicons.org/slack" },
-  { name: "Canva", domain: "canva.com", kind: "تولید محتوای بصری", logo: "https://cdn.simpleicons.org/canva" },
-  { name: "Make", domain: "make.com", kind: "اتوماسیون", logo: "https://cdn.simpleicons.org/make" },
-  { name: "n8n", domain: "n8n.io", kind: "اتوماسیون و اتصال", logo: "https://cdn.simpleicons.org/n8n" },
-  { name: "Firecrawl", domain: "firecrawl.dev", kind: "استخراج داده وب", logo: "https://cdn.simpleicons.org/firecrawl" },
+  { name: "آسا سیستم (AAC)", domain: "aacir.com", kind: "PMS بومی هتلداری", logo: "https://aacir.com/favicon.ico", href: "/software#domestic-aac" },
+  { name: "سیکاس مسافر", domain: "cycass.com", kind: "PMS بومی هتلداری", logo: "https://cycass.com/favicon.ico", href: "/software#domestic-cycass" },
+  { name: "NPZ", domain: "npz.co", kind: "PMS بومی هتلداری", logo: "https://npz.co/favicon.ico", href: "/software#domestic-npz" },
+  { name: "رومکسا", domain: "roomexa.ir", kind: "PMS بومی هتلداری", logo: "https://roomexa.ir/favicon.ico", href: "/software#domestic-roomexa" },
+  { name: "میدا", domain: "mida-co.ir", kind: "سامانه رزرو و مدیریت اقامت", logo: "https://mida-co.ir/favicon.ico", href: "/software#domestic-mida" },
+  { name: "نکسورا", domain: "nexoura.ir", kind: "سامانه مدیریت و رزرو", logo: "https://nexoura.ir/favicon.ico", href: "/software#domestic-nexoura" },
+  { name: "Oracle Hospitality OPERA Cloud", domain: "oracle.com", kind: "PMS و فناوری هتل", logo: "https://cdn.simpleicons.org/oracle", href: "/software#software-oracle-hospitality-opera-cloud" },
+  { name: "Mews", domain: "mews.com", kind: "PMS ابری", logo: "https://cdn.simpleicons.org/mews", href: "/software#software-mews" },
+  { name: "Cloudbeds", domain: "cloudbeds.com", kind: "PMS و مدیریت توزیع", logo: "https://cdn.simpleicons.org/cloudbeds", href: "/software#software-cloudbeds" },
+  { name: "HiJiffy", domain: "hijiffy.com", kind: "هوش مصنوعی ارتباط با مهمان", logo: "https://hijiffy.com/favicon.ico", href: "/software#software-hijiffy" },
+  { name: "Canary Technologies", domain: "canarytechnologies.com", kind: "تجربه دیجیتال مهمان", logo: "https://canarytechnologies.com/favicon.ico", href: "/software#software-canary-technologies" },
+  { name: "ALL Accor", domain: "all.accor.com", kind: "وفاداری و خدمات سفر", logo: "https://cdn.simpleicons.org/accor", href: "/software#plugin-all-accor" },
+  { name: "Tripsy", domain: "tripsy.app", kind: "برنامه‌ریزی سفر", logo: "https://tripsy.app/favicon.ico", href: "/software#plugin-tripsy" },
+  { name: "OpenTable", domain: "opentable.com", kind: "رزرو رستوران", logo: "https://cdn.simpleicons.org/opentable", href: "/software#plugin-opentable" },
+  { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", logo: "https://cdn.simpleicons.org/hubspot", href: "/software#plugin-hubspot" },
+  { name: "Notion", domain: "notion.so", kind: "مدیریت دانش", logo: "https://cdn.simpleicons.org/notion", href: "/software#plugin-notion" },
+  { name: "Slack", domain: "slack.com", kind: "همکاری تیمی", logo: "https://cdn.simpleicons.org/slack", href: "/software#plugin-slack" },
+  { name: "Supermetrics", domain: "supermetrics.com", kind: "گزارش‌گیری بازاریابی", logo: "https://cdn.simpleicons.org/supermetrics", href: "/software#plugin-supermetrics" },
+  { name: "Canva", domain: "canva.com", kind: "طراحی محتوای بازاریابی", logo: "https://cdn.simpleicons.org/canva", href: "/software#plugin-canva" },
+  { name: "Make", domain: "make.com", kind: "اتوماسیون", logo: "https://cdn.simpleicons.org/make", href: "/software#plugin-make" },
+  { name: "n8n", domain: "n8n.io", kind: "اتوماسیون و اتصال API", logo: "https://cdn.simpleicons.org/n8n", href: "/software#plugin-n8n" },
+  { name: "Firecrawl", domain: "firecrawl.dev", kind: "پژوهش و داده وب", logo: "https://cdn.simpleicons.org/firecrawl", href: "/software#plugin-firecrawl" },
+  { name: "Claude", domain: "claude.ai", kind: "دستیار هوش مصنوعی", logo: "https://cdn.simpleicons.org/claude", href: "/software#ai-claude" },
+  { name: "ChatGPT", domain: "chatgpt.com", kind: "دستیار هوش مصنوعی", logo: "https://cdn.simpleicons.org/openai", href: "/software#ai-chatgpt" },
+  { name: "Gemini", domain: "gemini.google.com", kind: "دستیار هوش مصنوعی", logo: "https://cdn.simpleicons.org/googlegemini", href: "/software#ai-gemini" },
 ];
 
 function BrandCard({ brand, decorative = false }: { brand: Brand; decorative?: boolean }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
   return (
-    <a className="brand-marquee-item" href={`https://${brand.domain}`} target="_blank" rel="noopener noreferrer" title={`وب‌سایت رسمی ${brand.name}`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
+    <a className="brand-marquee-item" href={brand.href} title={`مشاهده معرفی ${brand.name} در فرداچی`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
       <span className="brand-marquee-logo">
         <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />
       </span>
