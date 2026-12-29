@@ -135,3 +135,12 @@
 - منابع رسمی بررسی‌شده برای تطبیق نام/دامنه و هویت بصری: صفحات Press Kit هایت و کتابخانه رسانه‌ای هیلتون، پورتفولیوی رسمی Accor، وب‌سایت‌های رسمی Oracle Hospitality، Cloudbeds و SiteMinder، و کانال رسمی آسا سیستم که دامنه `aacir.com` را اعلام می‌کند.
 - آخرین commitهای کد و migration روی شاخه `mail` پیش از به‌روزرسانی دفتر ثبت: `196efabd550c764a4e04b990fd9ce15acfa86d30`. وضعیت انتشار و QA در ادامه ثبت می‌شود.
 - محدودیت QA: تست واقعی ارسال فرم با یک پیام آزمایشی در Production انجام نشده تا داده آزمایشی وارد صندوق مدیر نشود؛ تست build/CI و Deploy باید جداگانه تأیید شوند. رفتار اسکرول و بارگذاری نشان‌های خارجی نیز تا زمان مشاهده مرورگری، تأیید بصری‌شده محسوب نمی‌شود.
+
+
+### تأیید انتشار فرم و نوار برندها — ۲۰۲۶-۱۲-۲۹
+- آخرین commit شاخه `mail`: `60df7f2abb0b7535c4db799cfb0f51bd583080bd`.
+- Vercel Production deployment: `dpl_29TvTo4F4hUXh6RHi6JzMk33PgHo`؛ وضعیت نهایی `READY`؛ alias اصلی `siteshahab.vercel.app` به همین deployment متصل شد؛ `aliasError=null`.
+- Build در Vercel: کامپایل موفق در ۲.۴ ثانیه؛ TypeScript موفق در ۶.۲ ثانیه؛ ۳۲۰ صفحه تولید شد؛ خروجی `Build Completed` در ۴۰ ثانیه. هشدارهای شناخته‌شده peer range سه افزونه ESLint 10 همچنان وجود دارد و مانع Build نشد.
+- Supabase Production: دو migration جدید اعمال شدند؛ بررسی `pg_policies` تأیید کرد دقیقاً یک سیاست INSERT برای `anon, authenticated` روی `support_inquiries` فعال است.
+- QA انجام‌شده: بازبینی سورس فرم/API/CSS و سیاست RLS؛ بررسی لاگ Build و TypeScript؛ تأیید deployment READY و alias Production.
+- QA انجام‌نشده: مرورگر تعاملی روی viewport دسکتاپ/موبایل و ارسال آزمایشی واقعی فرم. Web reader نتوانست URL را بارگذاری کند و اعتبار TinyFish فقط ۰٫۲۰ دلار است؛ از مصرف آن برای تست چندمرحله‌ای استفاده نشد. بنابراین نمایش نهایی و کلیک چپ/راست در مرورگر واقعی هنوز تأیید بصری/تعاملی نشده است.
