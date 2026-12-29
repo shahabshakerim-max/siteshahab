@@ -1,0 +1,43 @@
+# Repository UI Engineering Standards
+
+Use the project skill at `.agents/skills/design-taste-frontend/SKILL.md` for every substantial UI change. Treat the rules below as acceptance criteria, not optional inspiration.
+
+## Accessibility and interaction
+- Full keyboard support; visible, unobscured `:focus-visible` indicators; preserve logical focus order.
+- Use semantic links, buttons, labels, headings and landmarks. Never use clickable divs for navigation.
+- Icon-only controls require descriptive accessible names. Decorative icons must be hidden from assistive technology.
+- Touch targets should be at least 44×44 CSS px on mobile. Inputs must use a font size of at least 16px on mobile.
+- Forms need associated labels, meaningful autocomplete/name/type attributes, inline errors and clear loading/success/failure states. Never block paste.
+- Respect `prefers-reduced-motion`; avoid layout animation and unnecessary autoplay.
+
+## Responsive layout
+- Check 390px mobile, tablet, laptop and wide desktop. Prevent horizontal overflow and respect safe-area insets.
+- Use CSS grid/flexbox instead of JavaScript layout measurement where possible.
+- Keep readable line lengths, consistent spacing tokens and clear typographic hierarchy.
+- Provide explicit image dimensions/aspect ratios to prevent layout shift; lazy-load below-the-fold media.
+
+## Content and visual quality
+- Keep the visual system coherent: consistent spacing, radii, typography, color roles and component states.
+- Prefer restrained, purposeful composition over generic card grids, decorative gradients and gratuitous animation.
+- Use accurate Persian copy, right-to-left layout and correct locale formatting wherever the interface is Persian.
+- Do not invent product capabilities, statistics, testimonials, customer logos or outcomes.
+- Preserve real brand marks and credit third-party imagery. Verify licensing before production use.
+
+## Performance and robustness
+- Avoid unnecessary dependencies and client-side JavaScript.
+- Handle loading, empty, error and long-content states.
+- Avoid cumulative layout shift; optimize images and fonts; keep interactions responsive.
+- Do not hide defects with arbitrary overflow clipping.
+
+## Required verification
+- Run lint and production build after code changes.
+- Run Playwright E2E smoke tests for the homepage and critical routes.
+- Check desktop and mobile layouts; investigate console errors, failed requests, broken links and overflow.
+- Do not claim production success until the deployment is READY and the live domain has been checked.
+- All production changes go directly to `main`, as directed by the project owner.
+
+## Reference sources
+- Vercel Web Interface Guidelines: https://github.com/vercel-labs/web-interface-guidelines
+- Taste Skill: https://github.com/Leonxlnx/taste-skill
+- Awesome Design: https://github.com/gztchan/awesome-design
+- Playwright: https://playwright.dev/
