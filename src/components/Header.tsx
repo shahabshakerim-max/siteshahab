@@ -26,7 +26,7 @@ export default function Header(){
  const close=()=>{setMenuOpen(false);setActive(-1)};
  const langHref=en?(path.slice(3)||"/"):path.startsWith("/industry")?"/en/industry":path.startsWith("/knowledge")?"/en/knowledge":path.startsWith("/projects")?"/en/projects":path.startsWith("/software")?"/en/software":path.startsWith("/courses")?"/en/courses":"/en";
  return <>
-  <div className="topline"><div className="container topline-inner"><span>{en?"Practical AI for Hospitality, Hotels & Tourism":"مرجع فارسی هوش مصنوعی در هتلداری و گردشگری"}</span><div><Link href={en?"/en/about":"/about"}>{en?"About":"درباره ما"}</Link><Link href={en?"/en/contact":"/contact"}>{en?"Contact":"ارتباط با ما"}</Link></div></div></div>
+  <div className="topline"><div className="container topline-inner"><span>{en?"Practical AI for Hospitality, Hotels & Tourism":"مرجع فارسی هوش مصنوعی در هتلداری و گردشگری"}</span><div><Link href={en?"/en/about":"/about"}>{en?"About":"درباره ما"}</Link><Link href={en?"/en/contact":"/contact"}>{en?"Contact & partnerships":"تماس و همکاری"}</Link></div></div></div>
   <header className="site-header">
    <div className="container nav-wrap">
     <Link href={en?"/en":"/"} className="brand" aria-label="Fardachi home" onClick={close}><span className="brand-mark">ف</span><span>فرداچی</span></Link>
@@ -37,7 +37,7 @@ export default function Header(){
       <div className="nav-group-heading"><Link href={g.href} onClick={close}>{g.label}</Link><button type="button" className="nav-group-toggle" aria-label={(active===i?"بستن زیرمنوی ":"باز کردن زیرمنوی ")+g.label} aria-expanded={active===i} aria-controls={"nav-submenu-"+i} onClick={()=>setActive(active===i?-1:i)}><ChevronDown size={16}/></button></div>
       <div id={"nav-submenu-"+i} className={active===i?"nav-dropdown show":"nav-dropdown"}>{g.items.map(([label,href])=><Link key={href+label} href={href} onClick={close}>{label}</Link>)}</div>
      </div>)}
-     <div className="nav-utility-links"><Link href={en?"/en/about":"/about"} onClick={close}>{en?"About":"درباره ما"}</Link><Link href={en?"/en/contact":"/contact"} onClick={close}>{en?"Contact":"ارتباط با ما"}</Link></div>
+     <div className="nav-utility-links"><Link href={en?"/en/about":"/about"} onClick={close}>{en?"About":"درباره ما"}</Link><Link href={en?"/en/contact":"/contact"} onClick={close}>{en?"Contact & partnerships":"تماس و همکاری"}</Link></div>
     </nav>
     <div className="nav-actions"><Link href={langHref} className="language-switch" aria-label={en?"Switch to Persian":"Switch to English"}><Languages size={16}/>{en?"فارسی":"EN"}</Link><Link href={en?"/en/knowledge":"/search"} className="nav-search" aria-label="جست‌وجو"><Search size={18}/></Link><Link href={en?"/en/login":"/login"} className="login-link"><UserRound size={15}/>{en?"Sign in":"ورود"}</Link><Link href={en?"/en/newsletter":"/newsletter"} className="button button-dark button-small">{en?"Newsletter":"خبرنامه"}</Link></div>
    </div>
