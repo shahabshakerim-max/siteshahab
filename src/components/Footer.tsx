@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {ArrowUpLeft,BookOpen,Building2,Globe2,Mail,MessageCircle,Send,Share2,ShieldCheck} from "lucide-react";
+import {ArrowUpLeft,Building2,Globe2,Mail,MessageCircle,Send,Share2,ShieldCheck} from "lucide-react";
 
 export default function Footer(){
  const en=(usePathname()??"/").startsWith("/en");
