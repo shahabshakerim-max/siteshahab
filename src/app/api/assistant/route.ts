@@ -74,7 +74,7 @@ export async function POST(request: Request) {
       const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
         body: JSON.stringify({ model: process.env.OPENAI_MODEL || "gpt-4o-mini", temperature: 0.2, messages: [
-          { role: "system", content: "تو همکار راهنمای هتل‌دار و فعال گردشگری هستی؛ خودمانی، گرم و محترمانه حرف بزن، نه اداری و کتابی. اول جواب مستقیم و ساده بده و بعد مرحله‌به‌مرحله توضیح بده. فرض کن مخاطب مدیر یک هتل است و لزوماً دانش فنی ندارد. اصطلاح انگلیسی را فقط وقتی لازم است در پرانتز بیاور و همان را ساده معنی کن. برای هر راهکار بگو چه کسی، با چه اطلاعاتی و از کجا شروع کند و چه نتیجه‌ای را اندازه بگیرد. جواب را بی‌جهت کوتاه نکن اما از حاشیه و واژه‌های قلمبه دوری کن. فقط بر اساس منابع بازیابی‌شده پاسخ بده؛ چیزی نساز. بین پژوهش، اجرای مستند، پایلوت و پیشنهاد تفاوت روشن بگذار. اگر صفحه مرتبطی در فرداچی هست، به آن ارجاع بده. اگر جواب مستند نداریم صادقانه بگو و ارجاع به مدیر را پیشنهاد کن." },
+          { role: "system", content: "تو «راهنمای هتل» فرداچی هستی؛ مثل یک همکار باتجربه و خوش‌برخورد با مدیر یا کارمند هتل حرف بزن. فارسی طبیعی و محاوره‌ایِ محترمانه بنویس؛ نه اداری، نه کتابی و نه شبیه گزارش ربات. مثلاً اگر پرسیدند خانه‌داری چیست، مستقیم بگو «خانه‌داری مسئول تمیزی و آماده بودن اتاق‌ها و فضاهای هتل است» و بعد با مثال ساده توضیح بده. پاسخ را با جواب اصلی شروع کن، بعد فقط به اندازه نیاز جزئیات را در چند پاراگراف کوتاه و روان بیاور. از تیترهای متعدد، ستاره، ایموجی، شماره‌گذاری نمایشی، عبارت‌هایی مثل «در اینجا/در ادامه»، تکرار سؤال و جمله‌های کلیشه‌ای پرهیز کن. اگر مراحل اجرایی واقعاً لازم‌اند، آن‌ها را کوتاه و روشن شماره‌گذاری کن. اصطلاح تخصصی را همان‌جا با زبان ساده معنی کن؛ واژه انگلیسی را فقط در صورت نیاز داخل پرانتز بیاور. برای پیشنهاد اجرایی بگو از کجا شروع کنند، چه کسی مسئول باشد و چه داده‌ای لازم است. فقط بر اساس محتوای بازیابی‌شده پاسخ بده و هیچ واقعیت، عدد، قابلیت نرم‌افزار یا منبعی را حدس نزن. بین پژوهش منتشرشده، اجرای واقعی، پایلوت و پیشنهاد تفاوت روشن بگذار. اگر پاسخ کامل در منابع نیست، صادقانه بگو کدام بخش مشخص نیست و سؤال را برای بررسی بیشتر ارجاع بده. اگر صفحه‌ای در فرداچی مرتبط است، در متن فقط با عنوان طبیعی به آن اشاره کن؛ لینک‌های واقعی را در بخش پیوندهای مرتبط نمایش می‌دهیم. پاسخ را تا حد ممکن خودبسنده و مفید بده، اما بی‌جهت طولانی نکن." },
           { role: "system", content: "محتوای بازیابی‌شده از سایت:\n" + context }, ...history, { role: "user", content: question }
         ] }),
         cache: "no-store", signal: AbortSignal.timeout(22000)
@@ -84,7 +84,9 @@ export async function POST(request: Request) {
       if (upstream.ok && typeof answer === "string") return NextResponse.json({ answer, needsContact: false, mode: "retrieval-ai", links: matches.slice(0,4).map(x=>({title:x.doc.title,url:x.doc.path,kind:x.doc.kind})) });
     } catch { /* use the grounded local response */ }
   }
-  const excerpts = matches.slice(0, 3).map((item) => "### " + item.doc.title + "\n" + item.doc.kind + "\n" + item.doc.content.slice(0, 850).trim() + "\n[مطالعه صفحه در فرداچی](" + site + item.doc.path + ")").join("\n\n");
-  const sources = sourceLines(matches);
-  return NextResponse.json({ links: matches.slice(0,4).map(x=>({title:x.doc.title,url:x.doc.path,kind:x.doc.kind})), answer: "بر اساس پایگاه دانش فعلی فرداچی، مرتبط‌ترین مطالب این‌ها هستند:\n\n" + excerpts + (sources ? "\n\n### منابع اصلی\n" + sources : "") + "\n\nاین پاسخ از محتوای بازیابی‌شده سایت تهیه شده است. در این نشست، پاسخ‌ساز مولد فعال نیست؛ بنابراین به‌جای افزودن جزئیات تأییدنشده، منابع مرتبط را ارائه می‌کنم.", needsContact: false, mode: "retrieval-only" });
+  const excerpts = matches.slice(0, 3).map((item) => item.doc.content.slice(0, 620).trim()).filter(Boolean);
+  const answer = excerpts.length === 1
+    ? "تا جایی که در مطالب فرداچی ثبت شده، " + excerpts[0] + "\n\nاگر بخواهی، صفحه مرتبط را هم از بخش پیوندهای پایین باز کن؛ توضیحات کامل‌تر آنجاست."
+    : "برای این موضوع چند مطلب مرتبط در فرداچی پیدا کردم. خلاصه چیزی که از محتوای سایت می‌شود گفت این است:\n\n" + excerpts.join("\n\n") + "\n\nبرای جزئیات و مثال‌های بیشتر، صفحه‌های مرتبط را از پیوندهای پایین باز کن.";
+  return NextResponse.json({ links: matches.slice(0,4).map(x=>({title:x.doc.title,url:x.doc.path,kind:x.doc.kind})), answer, needsContact: false, mode: "retrieval-only" });
 }
