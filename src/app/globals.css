@@ -1196,3 +1196,9 @@ main img{-webkit-user-drag:none;user-drag:none}
 .brand-marquee-item span:not(.brand-marquee-logo){white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis}
 .brand-marquee-item small{color:#667d89}
 @media(prefers-reduced-motion:reduce){.brand-marquee-window{scroll-behavior:auto}}
+
+/* Continuous ecosystem marquee: preserve the seamless loop and clear drag feedback */
+.brand-marquee-window{scroll-snap-type:none;scroll-behavior:auto;}
+.brand-marquee-window.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none;}
+.brand-marquee-window.is-dragging .brand-marquee-item{pointer-events:none;}
+.brand-marquee-set{flex-shrink:0;}
