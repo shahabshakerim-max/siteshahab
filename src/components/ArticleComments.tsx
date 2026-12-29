@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useState,type FormEvent} from "react";
+import {useEffect,useState,type FormEvent,type ReactNode} from "react";
 
 type Comment = {id:string;parent_id:string|null;author_name:string;body:string;created_at:string};
 export default function ArticleComments({path}:{path:string}) {
@@ -40,7 +40,7 @@ export default function ArticleComments({path}:{path:string}) {
     finally{setBusy(false);}
   }
 
-  function renderComment(item:Comment,depth=0):React.ReactNode{
+  function renderComment(item:Comment,depth=0):ReactNode{
     const children=comments.filter(child=>child.parent_id===item.id);
     return <article className={depth?"comment-reply":"comment-thread"} key={item.id}>
       <div className="comment-author-line"><b>{item.author_name}</b><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleDateString("fa-IR")}</time></div>
