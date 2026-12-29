@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowLeft,ArrowUpRight,Target,Search,PenTool,Share2,Mail,ChartNoAxesCombined,Sparkles,Users,MousePointerClick,BrainCircuit} from "lucide-react";
 import ShareBar from "@/components/ShareBar";
-export const metadata:Metadata={title:"آموزش دیجیتال مارکتینگ و هوش مصنوعی در بازاریابی",description:"آموزش گام‌به‌گام دیجیتال مارکتینگ، SEO، تبلیغات، شبکه‌های اجتماعی، بازاریابی محتوا، اتوماسیون و AI با نمونه‌های واقعی هتل و گردشگری."};
+export const metadata:Metadata={title:"آموزش دیجیتال مارکتینگ و هوش مصنوعی در بازاریابی",description:"آموزش گام‌به‌گام دیجیتال مارکتینگ، SEO، تبلیغات، شبکه‌های اجتماعی، بازاریابی محتوا، اتوماسیون و AI با نمونه‌های واقعی هتل و گردشگری.",alternates:{canonical:"/digital-marketing"}};
 const pillars=[
 {icon:Search,slug:"seo",title:"SEO و بازاریابی در موتورهای جست‌وجو",desc:"تحقیق کلمه کلیدی، نیت جست‌وجو، سئوی فنی و داخلی، لینک‌سازی، سئوی محلی و آماده‌سازی محتوای قابل استناد برای موتورهای پاسخ‌گو.",ai:"AI برای خوشه‌بندی کلمات، تحلیل شکاف محتوا، پیشنهاد ساختار مقاله و پایش تغییرات؛ نه تولید انبوه متن بی‌منبع."},
 {icon:PenTool,slug:"content-marketing",title:"بازاریابی محتوا و تولید خلاقه",desc:"تقویم محتوا، مقاله، راهنمای مقصد، صفحه فرود، ویدئو، عکس، داستان برند و محتوای چندزبانه.",ai:"مدل مولد برای پیش‌نویس و ایده؛ بازبینی انسانی برای واقعیت، لحن برند، حق نشر و اطلاعات قیمت."},
