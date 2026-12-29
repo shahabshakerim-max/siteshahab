@@ -1,6 +1,6 @@
 # Repository UI Engineering Standards
 
-Use the project skill at `.agents/skills/design-taste-frontend/SKILL.md` for every substantial UI change. Treat the rules below as acceptance criteria, not optional inspiration.
+Use `.agents/skills/design-taste-frontend/SKILL.md` and `.agents/skills/web-interface-guidelines/SKILL.md` for every substantial UI change and review. Treat the rules below as acceptance criteria, not optional inspiration.
 
 ## Accessibility and interaction
 - Full keyboard support; visible, unobscured `:focus-visible` indicators; preserve logical focus order.
