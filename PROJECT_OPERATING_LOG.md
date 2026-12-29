@@ -66,4 +66,7 @@
 - رابط دیدگاه: نمایش نام حساب، ورود اجباری، پاسخ به دیدگاه‌ها، وضعیت بررسی و لینک بازگشت به همان مطلب پس از ورود.
 - پابرگ: ساختار چندستونه واکنش‌گرا، مسیرهای مهم، فرم تماس، نشانی اینترنتی، شفاف‌سازی نبود نشانی دفتر حضوری، و پیوندهای اشتراک‌گذاری WhatsApp/Telegram/LinkedIn (این‌ها لینک اشتراک‌اند، نه ادعای وجود حساب رسمی فرداچی).
 - فایل‌های کد: `src/app/api/comments/route.ts`, `src/components/ArticleComments.tsx`, `src/app/login/page.tsx`, `src/app/auth/actions.ts`, `src/app/auth/callback/route.ts`, `src/components/Footer.tsx`, `src/app/globals.css`.
-- وضعیت Build/Deploy/QA: در انتظار اجرای بررسی و انتشار؛ تا پیش از تأیید، این تغییرات را در سایت زنده‌شده تلقی نکن.
+- مهاجرت Supabase: `20261229190025` (`require_authenticated_nested_article_comments`)؛ کنترل SQL تأیید کرد `anon_can_insert=false`، `authenticated_can_insert=true` و `user_id_required=true`؛ تعداد دیدگاه‌های تأییدشده هنگام بررسی صفر بود.
+- Build/Deploy: commit کد `23739d2a65e6bc0bb904983178979cccb7767211` در deployment `dpl_G9C5nwvn3aYws89vquhak3uV9p9b` با وضعیت `READY` منتشر شد؛ alias شامل `siteshahab.vercel.app` و `aliasError=null`؛ Build موفق و ۳۲۱/۳۲۱ صفحه استاتیک تولید شد.
+- اصلاحات پس از Build: اثر hook دیدگاه به داخل `useEffect` منتقل شد، رفتار اسکرول کاهش حرکت رعایت شد، مسیر بازگشت ورود امن‌تر شد. هشدار import بلااستفاده Footer نیز در commit بعدی حذف شد و نیازمند Build نهایی همان commit است.
+- QA: Build و تنظیمات RLS تأیید شده‌اند؛ تست دیداری/تعاملی مرورگر انجام نشده است، چون مرورگر وب در این نشست نتوانست سایت را بارگذاری کند. بنابراین چرخش ظاهری لوگوها و تعامل واقعی فرم‌ها را تأیید بصری‌شده اعلام نکن.
