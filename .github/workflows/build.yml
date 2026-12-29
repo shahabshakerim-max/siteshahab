@@ -4,6 +4,9 @@ on:
     branches: [mail]
   pull_request:
     branches: [mail]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
