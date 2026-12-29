@@ -1,7 +1,5 @@
 name: Build check
 on:
-  push:
-    branches: [mail]
   pull_request:
     branches: [mail]
 concurrency:
@@ -9,7 +7,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: ${{ github.event_name != 'push' || github.event.head_commit.message != 'chore: refresh npm lockfile' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -17,4 +14,5 @@ jobs:
         with:
           node-version: 22
       - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run lint
       - run: npm run build

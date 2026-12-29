@@ -96,3 +96,16 @@
 - QA محدودیت: web fetch مستقیم دامنه Production در این نشست قابل دسترسی نبود؛ تست مرورگر Playwright در CI روی همان کد موفق شد. تست ارسال واقعی با حساب کاربری حقیقی و تست دیداری Production انجام نشده است.
 - هشدار غیرمسدودکننده باقی‌مانده: `eslint@9.39.5` به پایان پشتیبانی رسیده است. ارتقای آن به ESLint 10 به مهاجرت Next.js 16 و بررسی تغییرات async APIs/Turbopack نیاز دارد؛ عمداً بدون آزمون سازگاری آن را به‌صورت اجباری وارد Production نکردم. Next.js 15.5.31 و وابستگی‌های فعلی بدون آسیب‌پذیری npm audit هستند.
 - Commitهای بعدی که صرفاً این دفتر ثبت را به‌روز می‌کنند نیاز به انتشار مجدد ندارند.
+
+
+### مهاجرت زیرساختی Next.js 16 و ESLint 10 — ۲۰۲۶-۱۲-۲۹
+- تمام تغییرات فقط روی شاخه `mail` انجام شد؛ `main` دست‌نخورده ماند و PR موجود merge نشد.
+- Next.js و `eslint-config-next` به `16.5.3` ارتقا یافتند؛ ESLint به `10.17.0` ارتقا یافت. React و React DOM روی `19.2.4` باقی ماندند.
+- `eslint.config.mjs` به Flat Config رسمی ESLint 10 منتقل شد؛ وابستگی قدیمی `@eslint/eslintrc` از مجموعه مستقیم حذف شد.
+- middleware به الگوی جدید `src/proxy.ts` منتقل شد. Codemod رسمی `next-async-request-api` اجرا شد؛ همه APIهای درخواست پویا از قبل Promise/await سازگار بودند و transform نیاز به تغییر اضافی گزارش نکرد.
+- قانون جدید React Hooks در ESLint 10 یک reset هم‌زمان state در effect مربوط به پخش صوتی فارسی را شناسایی کرد. اصلاح شد: state پلیر با key مسیر صفحه بازسازی می‌شود و effect reset حذف شد.
+- Node.js حداقل `22.13.0` لازم است؛ نسخه CI در تست‌ها `22.24.0` بود. در Vercel دامنه Production روی deployment `dpl_6bdJfvm5RQ7YABewNEkGNjZ7gmX8` با commit `9866f72b3804a1e5145bcc58ec699d1c34d2291f` به وضعیت READY رسید و alias اصلی `siteshahab.vercel.app` به آن متصل شد.
+- CI نهایی: run `52599065741` شامل تولید lockfile، `npm ci`، audit، lint، build و Playwright با موفقیت تمام شد؛ Playwright: ۱۷ passed و ۱ skipped از ۱۸ تست. Build Next.js 16 در Vercel نیز ۳۲۰/۳۲۰ صفحه را تولید کرد.
+- npm audit در Vercel: `found 0 vulnerabilities`.
+- هشدار سازگاری باقی‌مانده: نسخه‌های فعلی `eslint-plugin-import@2.32.0`, `eslint-plugin-jsx-a11y@6.10.2` و `eslint-plugin-react@7.37.5` که از طریق `eslint-config-next` نصب می‌شوند، هنوز در peerDependencies خود ESLint 10 را اعلام نکرده‌اند. npm در نصب هشدار peer می‌دهد؛ اما `npm ci`، ESLint 10، Build و تست‌های مرورگری در CI همگی موفق بوده‌اند. این مورد باید تا انتشار نسخه‌های upstream با peer range رسمی ESLint 10 رصد شود؛ از fork یا override اجباری و تأییدنشده استفاده نشد.
+- Node engine در این commit به `^22.13.0` محدود شد تا Vercel هشدار ارتقای خودکار به majorهای آتی را ندهد. lockfile و CI باید برای همین اصلاح دوباره اجرا شوند؛ سپس Production deployment از آخرین commit شاخه `mail` انجام و alias بررسی شود.
