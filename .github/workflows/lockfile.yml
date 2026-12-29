@@ -4,6 +4,9 @@ on:
     branches: [mail]
 permissions:
   contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lockfile-and-quality:
     if: github.actor != 'github-actions[bot]'
