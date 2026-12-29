@@ -1960,3 +1960,30 @@ main img{-webkit-user-drag:none;user-drag:none}
 
 /* Contact honeypot must not expand the RTL document's scrollable canvas. */
 .contact-honeypot{position:fixed!important;top:0!important;left:0!important;right:auto!important;inset-inline-start:0!important;width:1px!important;height:1px!important;min-width:1px!important;max-width:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important}
+
+
+/* Unified software and plugins directory */
+.software-directory{min-height:60vh;background:#f7f9fb;color:#172b3b}
+.software-directory-hero{padding:64px 0 46px;background:#eef3f6;border-bottom:1px solid #dfe7ed}
+.software-directory-hero .container{max-width:1160px}
+.software-directory-hero .eyebrow{display:inline-block;color:#987b4e;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.software-directory-hero h1{margin:12px 0 10px;color:#082c4e;font-size:clamp(28px,4vw,42px);line-height:1.5}
+.software-directory-hero p{max-width:760px;margin:0;color:#586d7d;font-size:15px;line-height:2}
+.software-directory-count{margin-top:18px;color:#075b91;font-size:13px;font-weight:800}
+.software-directory-section{padding-top:38px}
+.software-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.software-directory-card{display:flex;flex-direction:column;min-width:0;min-height:270px;padding:20px;background:#fff;border:1px solid #e1e8ed;border-radius:14px;box-shadow:0 5px 18px rgba(8,44,78,.045);transition:border-color .18s ease,box-shadow .18s ease}
+.software-directory-card:hover{border-color:#b9cbd8;box-shadow:0 10px 24px rgba(8,44,78,.08)}
+.software-directory-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.software-directory-logo{display:grid;place-items:center;flex:none;width:58px;height:58px;padding:8px;background:#f7f9fa;border:1px solid #e7edf1;border-radius:12px}
+.software-directory-logo img{display:block;width:40px;height:40px;object-fit:contain}
+.software-directory-kind{padding:5px 9px;border-radius:20px;background:#edf3f7;color:#49677d;font-size:10px;font-weight:700;white-space:nowrap}
+.software-directory-copy{flex:1;min-width:0}
+.software-directory-type{display:block;margin-top:16px;color:#92774f;font-size:11px;font-weight:700;line-height:1.8}
+.software-directory-copy h2{margin:4px 0 7px;color:#102f49;font-size:17px;line-height:1.7;overflow-wrap:anywhere}
+.software-directory-copy p{margin:0;color:#617383;font-size:12px;line-height:2}
+.software-directory-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;margin-top:18px;padding:8px 12px;border:1px solid #dbe5eb;border-radius:9px;color:#075b91;font-size:12px;font-weight:800;text-decoration:none}
+.software-directory-link:hover{background:#edf4f8;border-color:#c3d4df}
+.software-directory-note{margin-top:24px;color:#6b7c88;font-size:11px;line-height:2}
+@media(max-width:900px){.software-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.software-directory-hero{padding:42px 0 32px}.software-directory-grid{grid-template-columns:1fr;gap:12px}.software-directory-card{min-height:0;padding:17px}.software-directory-section{padding-top:26px}}
