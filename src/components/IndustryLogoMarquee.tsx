@@ -2,78 +2,98 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
-type Brand = { name: string; domain: string; kind: string; slug?: string; mark: string };
+type Brand = { name: string; domain: string; kind: string; logo: string };
 const brands: Brand[] = [
-  { name: "Marriott International", domain: "marriott.com", kind: "گروه هتل", slug: "marriott", mark: "M" },
-  { name: "Hilton", domain: "hilton.com", kind: "گروه هتل", slug: "hilton", mark: "H" },
-  { name: "Accor", domain: "group.accor.com", kind: "گروه هتل", slug: "accor", mark: "A" },
-  { name: "Hyatt", domain: "hyatt.com", kind: "گروه هتل", slug: "hyatt", mark: "H" },
-  { name: "IHG Hotels & Resorts", domain: "ihg.com", kind: "گروه هتل", slug: "ihg", mark: "IHG" },
-  { name: "Radisson Hotel Group", domain: "radissonhotels.com", kind: "گروه هتل", slug: "radissonhotels", mark: "R" },
-  { name: "Four Seasons", domain: "fourseasons.com", kind: "گروه هتل", mark: "FS" },
-  { name: "Jumeirah", domain: "jumeirah.com", kind: "گروه هتل", mark: "J" },
-  { name: "Wyndham Hotels", domain: "wyndhamhotels.com", kind: "گروه هتل", mark: "W" },
-  { name: "آسا سیستم (نرم‌افزار آس)", domain: "aacir.com", kind: "فناوری هتلداری ایران", mark: "آس" },
-  { name: "Oracle Hospitality", domain: "oracle.com/hospitality", kind: "PMS و فناوری هتل", slug: "oracle", mark: "O" },
-  { name: "Mews", domain: "mews.com", kind: "PMS ابری", mark: "M" },
-  { name: "Cloudbeds", domain: "cloudbeds.com", kind: "PMS و مدیریت توزیع", slug: "cloudbeds", mark: "C" },
-  { name: "SiteMinder", domain: "siteminder.com", kind: "توزیع و درآمد هتل", slug: "siteminder", mark: "S" },
-  { name: "Duetto", domain: "duettocloud.com", kind: "مدیریت درآمد هتل", mark: "D" },
-  { name: "IDeaS", domain: "ideas.com", kind: "مدیریت درآمد هتل", mark: "ID" },
-  { name: "OpenTable", domain: "opentable.com", kind: "رزرو رستوران", mark: "OT" },
-  { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", slug: "hubspot", mark: "H" },
-  { name: "Notion", domain: "notion.so", kind: "مدیریت دانش", slug: "notion", mark: "N" },
-  { name: "Slack", domain: "slack.com", kind: "همکاری تیمی", slug: "slack", mark: "S" },
-  { name: "Canva", domain: "canva.com", kind: "تولید محتوای بصری", slug: "canva", mark: "C" },
-  { name: "Make", domain: "make.com", kind: "اتوماسیون", slug: "make", mark: "M" },
-  { name: "n8n", domain: "n8n.io", kind: "اتوماسیون و اتصال", slug: "n8n", mark: "n8n" },
-  { name: "Firecrawl", domain: "firecrawl.dev", kind: "استخراج داده وب", slug: "firecrawl", mark: "F" },
+  { name: "Marriott International", domain: "marriott.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/marriott" },
+  { name: "Hilton", domain: "hilton.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/hilton" },
+  { name: "Accor", domain: "group.accor.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/accor" },
+  { name: "Hyatt", domain: "hyatt.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/hyatt" },
+  { name: "IHG Hotels & Resorts", domain: "ihg.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/ihg" },
+  { name: "Radisson Hotel Group", domain: "radissonhotels.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/radissonhotels" },
+  { name: "Four Seasons", domain: "fourseasons.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/fourseasons" },
+  { name: "Jumeirah", domain: "jumeirah.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/jumeirah" },
+  { name: "Wyndham Hotels", domain: "wyndhamhotels.com", kind: "گروه هتل", logo: "https://cdn.simpleicons.org/wyndhamhotels" },
+  { name: "آسا سیستم", domain: "aacir.com", kind: "نرم‌افزار هتلداری ایران", logo: "https://aacir.com/favicon.ico" },
+  { name: "سیکاس مسافر", domain: "cycass.com", kind: "نرم‌افزار هتلداری ایران", logo: "https://cycass.com/favicon.ico" },
+  { name: "Oracle Hospitality", domain: "oracle.com/hospitality", kind: "PMS و فناوری هتل", logo: "https://cdn.simpleicons.org/oracle" },
+  { name: "Mews", domain: "mews.com", kind: "PMS ابری", logo: "https://cdn.simpleicons.org/mews" },
+  { name: "Cloudbeds", domain: "cloudbeds.com", kind: "PMS و مدیریت توزیع", logo: "https://cdn.simpleicons.org/cloudbeds" },
+  { name: "SiteMinder", domain: "siteminder.com", kind: "توزیع و درآمد هتل", logo: "https://cdn.simpleicons.org/siteminder" },
+  { name: "Duetto", domain: "duettocloud.com", kind: "مدیریت درآمد هتل", logo: "https://cdn.simpleicons.org/duetto" },
+  { name: "IDeaS", domain: "ideas.com", kind: "مدیریت درآمد هتل", logo: "https://cdn.simpleicons.org/ideas" },
+  { name: "OpenTable", domain: "opentable.com", kind: "رزرو رستوران", logo: "https://cdn.simpleicons.org/opentable" },
+  { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", logo: "https://cdn.simpleicons.org/hubspot" },
+  { name: "Notion", domain: "notion.so", kind: "مدیریت دانش", logo: "https://cdn.simpleicons.org/notion" },
+  { name: "Slack", domain: "slack.com", kind: "همکاری تیمی", logo: "https://cdn.simpleicons.org/slack" },
+  { name: "Canva", domain: "canva.com", kind: "تولید محتوای بصری", logo: "https://cdn.simpleicons.org/canva" },
+  { name: "Make", domain: "make.com", kind: "اتوماسیون", logo: "https://cdn.simpleicons.org/make" },
+  { name: "n8n", domain: "n8n.io", kind: "اتوماسیون و اتصال", logo: "https://cdn.simpleicons.org/n8n" },
+  { name: "Firecrawl", domain: "firecrawl.dev", kind: "استخراج داده وب", logo: "https://cdn.simpleicons.org/firecrawl" },
 ];
 
-function BrandMark({ brand }: { brand: Brand }) {
+function BrandCard({ brand }: { brand: Brand }) {
   const [failed, setFailed] = useState(false);
+  if (failed) return null;
   return (
-    <span className="brand-marquee-logo" aria-hidden="true">
-      {brand.slug && !failed ? (
-        <Image
-          src={`https://cdn.simpleicons.org/${brand.slug}`}
-          alt=""
-          width={34}
-          height={34}
-          unoptimized
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <span className="brand-marquee-fallback">{brand.mark}</span>
-      )}
-    </span>
+    <a className="brand-marquee-item" href={`https://${brand.domain}`} target="_blank" rel="noopener noreferrer" title={`وب‌سایت رسمی ${brand.name}`} dir="rtl" draggable={false}>
+      <span className="brand-marquee-logo">
+        <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />
+      </span>
+      <span>{brand.name}</span>
+      <small>{brand.kind}</small>
+      <ExternalLink className="brand-marquee-external" size={12} aria-hidden="true" />
+    </a>
   );
 }
 
 export default function IndustryLogoMarquee() {
-  const windowRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const moved = useRef(false);
+  const startX = useRef(0);
+  const startScroll = useRef(0);
+  const pointerId = useRef<number | null>(null);
+  const [interacting, setInteracting] = useState(false);
 
   useEffect(() => {
-    const viewport = windowRef.current;
-    if (!viewport) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    const viewport = viewportRef.current;
+    if (!viewport || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      if (paused || !viewport.isConnected) return;
-      const halfWidth = viewport.scrollWidth / 2;
-      if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) viewport.scrollLeft -= halfWidth;
-      else viewport.scrollLeft += 0.7;
-    }, 20);
+      if (interacting || dragging.current || !viewport.isConnected) return;
+      const loopWidth = viewport.scrollWidth / 2;
+      if (loopWidth > 0 && viewport.scrollLeft >= loopWidth) viewport.scrollLeft -= loopWidth;
+      else viewport.scrollLeft += 0.65;
+    }, 16);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [interacting]);
 
-  const move = (direction: -1 | 1) => {
-    windowRef.current?.scrollBy({ left: direction * 310, behavior: "smooth" });
-    setPaused(true);
-    window.setTimeout(() => setPaused(false), 1800);
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    dragging.current = true;
+    moved.current = false;
+    pointerId.current = event.pointerId;
+    startX.current = event.clientX;
+    startScroll.current = viewport.scrollLeft;
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add("is-dragging");
+    setInteracting(true);
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current || pointerId.current !== event.pointerId) return;
+    const delta = event.clientX - startX.current;
+    if (Math.abs(delta) > 4) moved.current = true;
+    if (viewportRef.current) viewportRef.current.scrollLeft = startScroll.current - delta;
+  };
+  const onPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current || pointerId.current !== event.pointerId) return;
+    dragging.current = false;
+    pointerId.current = null;
+    viewportRef.current?.classList.remove("is-dragging");
+    setInteracting(false);
   };
 
   return (
@@ -81,45 +101,29 @@ export default function IndustryLogoMarquee() {
       <div className="brand-marquee-heading">
         <span className="eyebrow">اکوسیستم هتلداری و فناوری</span>
         <h2>برندها و ابزارهای قابل بررسی</h2>
-        <p>نام و نشانی رسمی برندها؛ برای مشاهده وب‌سایت اصلی روی هر نشان کلیک کنید.</p>
-      </div>
-      <div className="brand-marquee-controls">
-        <button type="button" onClick={() => move(-1)} aria-label="حرکت به سمت راست" title="حرکت به سمت راست"><ChevronRight size={19} /></button>
-        <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "ادامه حرکت لوگوها" : "توقف حرکت لوگوها"} title={paused ? "ادامه حرکت" : "توقف حرکت"}>{paused ? "ادامه" : "توقف"}</button>
-        <button type="button" onClick={() => move(1)} aria-label="حرکت به سمت چپ" title="حرکت به سمت چپ"><ChevronLeft size={19} /></button>
+        <p>لوگوی برندها از منابع تصویری رسمی یا مجموعه نشان‌های برند؛ برای ورود به وب‌سایت اصلی روی لوگو کلیک کنید. برای جابه‌جایی، نوار را با ماوس بکشید یا روی موبایل لمس و حرکت دهید.</p>
       </div>
       <div
-        ref={windowRef}
+        ref={viewportRef}
         className="brand-marquee-window"
         role="region"
-        aria-label="نوار قابل پیمایش برندها"
+        aria-label="نوار خودکار و قابل کشیدن لوگوها"
         tabIndex={0}
         dir="ltr"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onMouseEnter={() => setInteracting(true)}
+        onMouseLeave={() => { if (!dragging.current) setInteracting(false); }}
+        onFocus={() => setInteracting(true)}
+        onBlur={() => setInteracting(false)}
+        onClickCapture={(event) => { if (moved.current) { event.preventDefault(); event.stopPropagation(); moved.current = false; } }}
       >
         <div className="brand-marquee-track">
           {[0, 1].map((set) => (
             <div className="brand-marquee-set" key={set} aria-hidden={set === 1}>
-              {brands.map((brand) => (
-                <a
-                  className="brand-marquee-item"
-                  href={`https://${brand.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={brand.name}
-                  tabIndex={set === 1 ? -1 : 0}
-                  title={`وب‌سایت رسمی ${brand.name}`}
-                  dir="rtl"
-                >
-                  <BrandMark brand={brand} />
-                  <span>{brand.name}</span>
-                  <small>{brand.kind}</small>
-                  <ExternalLink className="brand-marquee-external" size={12} aria-hidden="true" />
-                </a>
-              ))}
+              {brands.map((brand) => <BrandCard brand={brand} key={brand.name} />)}
             </div>
           ))}
         </div>
