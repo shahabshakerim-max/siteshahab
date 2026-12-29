@@ -14,7 +14,7 @@ export default function Footer(){
   {title:"Tools & information",links:[["Hotel software","/en/software"],["Plugins & integrations","/en/plugins"],["About Fardachi","/en/about"],["Contact","/en/contact"],["Account sign in","/login"]]}
  ]:[
   {title:"دسترسی سریع",links:[["کاربردهای هوش مصنوعی در صنعت","/industry"],["مقاله‌ها و پژوهش‌ها","/knowledge"],["اخبار و تحلیل‌ها","/news"],["پروژه‌های اجرایی","/projects"],["دوره‌های آموزشی","/courses"]]},
-  {title:"ابزارها و اطلاعات",links:[["نرم‌افزارهای هتلداری","/software"],["پلاگین‌ها و اتصال‌ها","/plugins"],["درباره فرداچی","/about"],["ارتباط با ما","/contact"],["ورود به حساب کاربری","/login"]]}
+  {title:"ابزارها و اطلاعات",links:[["نرم‌افزارهای هتلداری","/software"],["پلاگین‌ها و اتصال‌ها","/plugins"],["درباره فرداچی","/about"],["تماس و همکاری","/contact"],["ورود به حساب کاربری","/login"]]}
  ];
  return <footer className="footer">
   <div className="container footer-inner">
@@ -25,9 +25,9 @@ export default function Footer(){
    </div>
    {groups.map(group=><div className="footer-column" key={group.title}><h2>{group.title}</h2>{group.links.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</div>)}
    <div className="footer-column footer-contact-column">
-    <h2>{en?"Contact & community":"ارتباط و همراهی"}</h2>
-    <Link href={en?"/en/contact":"/contact"}><Mail size={16}/>{en?"Contact form":"فرم تماس و پیشنهاد همکاری"}</Link>
-    <p className="footer-note">{en?"No public walk-in office address is listed. Please use the contact form.":"نشانی دفتر مراجعه حضوری اعلام نشده است؛ برای مکاتبه و همکاری از فرم تماس استفاده کنید."}</p>
+    <h2>{en?"Contact & partnerships":"تماس و همکاری"}</h2>
+    <Link href={en?"/en/contact":"/contact"}><Mail size={16}/>{en?"Contact & partnerships":"تماس و همکاری"}</Link>
+    <p className="footer-note">{en?"No public walk-in office address is listed. Please use the contact and partnerships form.":"نشانی دفتر مراجعه حضوری اعلام نشده است؛ برای تماس و همکاری از فرم یکپارچه استفاده کنید."}</p>
     <h3><Share2 size={15}/>{en?"Share Fardachi":"فرداچی را به اشتراک بگذارید"}</h3>
     <div className="footer-social-links">
      <a href={"https://wa.me/?text="+encodedText} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><MessageCircle size={17}/><span>WhatsApp</span></a>
