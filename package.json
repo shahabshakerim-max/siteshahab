@@ -32,6 +32,9 @@
     "@playwright/test": "^1.66.1"
   },
   "overrides": {
-    "@typescript-eslint/scope-manager": "8.56.1"
+    "@typescript-eslint/scope-manager": "8.56.1",
+    "next": {
+      "postcss": "8.5.23"
+    }
   }
 }
