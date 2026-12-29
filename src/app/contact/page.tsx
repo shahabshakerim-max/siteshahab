@@ -80,7 +80,7 @@ export default function ContactPage() {
             <li><b>مدرسان و متخصصان:</b> تولید آموزش تخصصی و انتقال تجربه عملیاتی.</li>
           </ul>
           <div className="contact-privacy"><Building2 size={17} /><span>اطلاعات محرمانه مهمان، رمز عبور، داده مالی یا فایل حاوی اطلاعات شخصی را در فرم وارد نکنید. برای بررسی اولیه، شرح غیرمحرمانه مسئله کافی است.</span></div>
-          <a className="contact-mail-link" href="mailto:hello@fardachi.com"><Mail size={16} /> در صورت داشتن ایمیل سازمانی، می‌توانید آن را در فرم وارد کنید.</a>
+          <p className="contact-mail-link"><Mail size={16} /> نشانی ایمیل پاسخ‌گویی را در فیلد ایمیل وارد کنید تا امکان پیگیری درخواست فراهم باشد.</p>
         </aside>
         <form className="contact-form" onSubmit={submit}>
           <div className="contact-form-heading">
@@ -93,7 +93,7 @@ export default function ContactPage() {
             <label className="contact-form-wide">موضوع درخواست <span>*</span><select value={topic} onChange={(event) => setTopic(event.target.value)} required>{topics.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></label>
             <label>نام هتل / شرکت / دانشگاه<input value={organization} onChange={(event) => setOrganization(event.target.value)} maxLength={160} placeholder="اختیاری" /></label>
             <label>عنوان درخواست<input value={subject} onChange={(event) => setSubject(event.target.value)} maxLength={180} placeholder="مثلاً اجرای دستیار هوشمند پذیرش" /></label>
-            <label className="contact-form-wide">شرح درخواست و پیشنهاد <span>*</span><textarea value={question} onChange={(event) => setQuestion(event.target.value)} required minLength={10} maxLength={4500} rows={8} placeholder="مسئله یا ایده را توضیح دهید. اگر پیشنهاد اجرای پروژه دارید، نوع مجموعه، واحد مرتبط، هدف و نتیجه مورد انتظار را به‌صورت کلی بنویسید." /></label>
+            <label className="contact-form-wide">شرح درخواست و پیشنهاد <span>*</span><textarea value={question} onChange={(event) => setQuestion(event.target.value)} required minLength={10} maxLength={4000} rows={8} placeholder="مسئله یا ایده را توضیح دهید. اگر پیشنهاد اجرای پروژه دارید، نوع مجموعه، واحد مرتبط، هدف و نتیجه مورد انتظار را به‌صورت کلی بنویسید." /></label>
           </div>
           <label className="contact-honeypot" aria-hidden="true">وب‌سایت<input name="website" value={website} onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} autoComplete="off" /></label>
           <div className="contact-form-footer">
