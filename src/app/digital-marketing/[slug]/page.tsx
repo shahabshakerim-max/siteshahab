@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
-import {ArrowRight,ArrowLeft,CheckCircle2,Sparkles,BookOpen,Target,BarChart3,Lightbulb} from "lucide-react";
+import {ArrowRight,ArrowLeft,CheckCircle2,Sparkles,BookOpen,BarChart3,Lightbulb} from "lucide-react";
 import ReadAloud from "@/components/ReadAloud";
 
 const guides = {
