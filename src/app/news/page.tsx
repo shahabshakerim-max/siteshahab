@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {articleMedia} from "@/lib/editorial-media";
 import type {Metadata} from "next";
-import {newsItems,industryArticles} from "@/lib/industry-data";
+import {newsItems} from "@/lib/industry-data";
 import {ExternalLink} from "lucide-react";
 import ArchiveList from "@/components/ArchiveList";
 
