@@ -5,6 +5,8 @@ const criticalRoutes = [
   "/hotel-management",
   "/digital-marketing",
   "/crm",
+  "/knowledge/hotel-ai-pilot-blueprint",
+  "/admin/comments",
 ];
 
 for (const route of criticalRoutes) {
