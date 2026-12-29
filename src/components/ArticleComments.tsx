@@ -12,17 +12,19 @@ export default function ArticleComments({path}:{path:string}) {
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
 
-  async function load(){
-    try{
-      const response=await fetch("/api/comments?path="+encodeURIComponent(path),{cache:"no-store"});
-      if(!response.ok)return;
-      const data=await response.json();
-      if(Array.isArray(data.comments))setComments(data.comments);
-      setAuthenticated(Boolean(data.authenticated));
-      setDisplayName(typeof data.displayName==="string"?data.displayName:"کاربر فرداچی");
-    }catch{/* The article remains usable if comments are temporarily unavailable. */}
-  }
-  useEffect(()=>{void load()},[path]);
+  useEffect(()=>{
+    async function load(){
+      try{
+        const response=await fetch("/api/comments?path="+encodeURIComponent(path),{cache:"no-store"});
+        if(!response.ok)return;
+        const data=await response.json();
+        if(Array.isArray(data.comments))setComments(data.comments);
+        setAuthenticated(Boolean(data.authenticated));
+        setDisplayName(typeof data.displayName==="string"?data.displayName:"کاربر فرداچی");
+      }catch{/* The article remains usable if comments are temporarily unavailable. */}
+    }
+    void load();
+  },[path]);
 
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
@@ -45,7 +47,7 @@ export default function ArticleComments({path}:{path:string}) {
     return <article className={depth?"comment-reply":"comment-thread"} key={item.id}>
       <div className="comment-author-line"><b>{item.author_name}</b><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleDateString("fa-IR")}</time></div>
       <p>{item.body}</p>
-      {authenticated&&<button type="button" className="comment-reply-button" onClick={()=>{setReplyTo(item);setMessage("");document.getElementById("comment-editor")?.scrollIntoView({behavior:"smooth",block:"center"});}}>پاسخ به این دیدگاه</button>}
+      {authenticated&&<button type="button" className="comment-reply-button" onClick={()=>{setReplyTo(item);setMessage("");const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;document.getElementById("comment-editor")?.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});}}>پاسخ به این دیدگاه</button>}
       {children.length>0&&<div className="comment-replies">{children.map(child=>renderComment(child,depth+1))}</div>}
     </article>;
   }
