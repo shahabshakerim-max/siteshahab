@@ -1796,3 +1796,19 @@ main img{-webkit-user-drag:none;user-drag:none}
 .comments-login p{margin:0!important;color:#617889!important;font-size:12px!important}
 .comments-login .button{min-height:44px!important}
 @media(max-width:600px){.article-comments{padding:18px!important}.comment-replies{padding-right:10px!important}.comments-login{align-items:stretch!important;flex-direction:column!important}.comments-login .button{justify-content:center!important}}
+
+
+/* Private comment moderation dashboard */
+.admin-comments{margin-top:24px}
+.admin-comment-ticket{gap:12px}
+.admin-comment-path{margin:0;color:var(--muted);font:11px/1.7 monospace;overflow-wrap:anywhere}
+.admin-comment-actions{display:flex;flex-wrap:wrap;gap:10px}
+.admin-comment-actions .button{min-height:44px}
+.admin-reject-button{background:#fff;color:#8b3434;border:1px solid #e6caca}
+.admin-reject-button:hover{background:#fff7f7}
+.admin-comments .empty-state{padding:24px;border:1px dashed var(--line);border-radius:12px}
+.admin-comments .empty-state h2{margin:0 0 8px;font-size:18px}
+.admin-comments .empty-state p{margin:0;color:var(--muted);font-size:13px}
+.admin-comments input{min-height:46px;font-size:16px}
+.comments-honeypot{position:absolute!important;inline-size:1px!important;block-size:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+@media(max-width:600px){.admin-comment-actions{display:grid;grid-template-columns:1fr}.admin-comment-actions .button{width:100%}.admin-comment-ticket{padding:16px}}
