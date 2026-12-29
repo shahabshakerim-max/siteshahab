@@ -1812,3 +1812,56 @@ main img{-webkit-user-drag:none;user-drag:none}
 .admin-comments input{min-height:46px;font-size:16px}
 .comments-honeypot{position:absolute!important;inline-size:1px!important;block-size:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
 @media(max-width:600px){.admin-comment-actions{display:grid;grid-template-columns:1fr}.admin-comment-actions .button{width:100%}.admin-comment-ticket{padding:16px}}
+
+/* Contact and partnership form: explicit hierarchy, readable controls and mobile layout. */
+.contact-page .page-intro{max-width:860px}
+.contact-page .page-intro p{max-width:800px;line-height:2.1}
+.contact-layout{display:grid!important;grid-template-columns:minmax(260px,.78fr) minmax(0,1.42fr)!important;gap:22px!important;align-items:start!important;margin-top:30px!important}
+.contact-note,.contact-form{padding:clamp(18px,3vw,30px)!important;border:1px solid #dfe8ee!important;border-radius:16px!important;background:#fff!important;min-width:0!important}
+.contact-note{background:#f5f8fa!important}
+.contact-note-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#e6eef3;color:#075b91}
+.contact-note h2,.contact-form-heading h2{font-size:19px!important;color:#163b56!important;margin:12px 0 8px!important}
+.contact-note ul{padding-inline-start:20px;margin:12px 0 20px;display:grid;gap:12px}
+.contact-note li{font-size:12px;line-height:2;color:#536c7c}
+.contact-privacy{display:flex;align-items:flex-start;gap:9px;padding:12px;border-radius:10px;background:#fff;border:1px solid #e3eaef;color:#627786;font-size:11px;line-height:1.9}
+.contact-privacy svg{flex:none;color:#8b744b;margin-top:3px}
+.contact-mail-link{display:flex;align-items:center;gap:8px;margin-top:16px;color:#075b91;font-size:11px;line-height:1.8}
+.contact-form{display:grid!important;gap:18px!important;box-shadow:0 10px 30px rgba(8,44,78,.045)}
+.contact-form-heading{border-bottom:1px solid #e8eef2;padding-bottom:12px}
+.contact-form-heading h2{margin:0 0 4px!important}
+.contact-form-heading p{margin:0;color:#7a8c98;font-size:11px}
+.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.contact-form label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#29485d}
+.contact-form label>span{display:inline;color:#a33d3d}
+.contact-form input:not([name=website]),.contact-form textarea,.contact-form select{width:100%;min-width:0;min-height:48px;padding:11px 13px;border:1px solid #d7e1e8;border-radius:9px;background:#fff;color:#203b4e;font:inherit;font-size:14px;line-height:1.8;outline:none}
+.contact-form textarea{resize:vertical;min-height:170px}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:#39799c;box-shadow:0 0 0 3px rgba(7,91,145,.1)}
+.contact-form-wide{grid-column:1/-1}
+.contact-form-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-form-footer small{max-width:380px;color:#82919b;font-size:10px;line-height:1.8}
+.contact-form-footer button{min-height:46px;justify-self:start}
+.contact-honeypot{position:absolute!important;inline-size:1px!important;block-size:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.contact-status{display:flex;align-items:flex-start;gap:9px;padding:12px;border-radius:9px;background:#f0f7f3;color:#28674e;font-size:12px;line-height:1.9}
+.contact-status svg{flex:none;margin-top:3px}
+@media(max-width:760px){.contact-layout{grid-template-columns:1fr!important}.contact-form-grid{grid-template-columns:1fr}.contact-form-wide{grid-column:auto}.contact-form-footer{align-items:stretch;flex-direction:column}.contact-form-footer button{width:100%}}
+/* Brand carousel: one real horizontal scroller with automatic motion and working directional controls. */
+.brand-marquee-section{overflow:visible!important}
+.brand-marquee-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 4px 10px}
+.brand-marquee-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:38px;padding:6px 10px;border:1px solid #dce5eb;border-radius:8px;background:#fff;color:#29485d;font:inherit;font-size:11px;cursor:pointer}
+.brand-marquee-controls button:hover{border-color:#8baabd;background:#f5f9fb}
+.brand-marquee-controls button:focus-visible{outline:2px solid #075b91;outline-offset:2px}
+.brand-marquee-window{display:block!important;width:100%!important;min-height:142px!important;overflow-x:auto!important;overflow-y:hidden!important;direction:ltr!important;padding:8px 3px 14px!important;scrollbar-width:thin!important;scrollbar-color:#b7c8d0 transparent!important;mask-image:none!important;-webkit-mask-image:none!important;cursor:grab!important;touch-action:pan-x pan-y!important;overscroll-behavior-inline:contain!important}
+.brand-marquee-window:active{cursor:grabbing!important}
+.brand-marquee-track{display:flex!important;align-items:stretch!important;gap:0!important;width:max-content!important;animation:none!important;transform:none!important;will-change:auto!important}
+.brand-marquee-set{display:flex!important;align-items:stretch!important;gap:13px!important;flex:none!important;min-width:max-content!important;padding:0 7px!important}
+.brand-marquee-item{position:relative!important;display:flex!important;flex:0 0 158px!important;width:158px!important;min-width:158px!important;min-height:124px!important;height:124px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:12px 9px!important;border:1px solid #e1e9ee!important;border-radius:12px!important;background:#fff!important;color:#294555!important;text-align:center!important;text-decoration:none!important;box-shadow:0 3px 12px rgba(8,44,78,.05)!important}
+.brand-marquee-item:hover{border-color:#9bb8c8!important;box-shadow:0 7px 18px rgba(8,44,78,.1)!important}
+.brand-marquee-logo{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:#f4f7f9!important;flex:none!important}
+.brand-marquee-logo img{width:32px!important;height:32px!important;object-fit:contain!important}
+.brand-marquee-fallback{font-size:15px!important;font-weight:900!important;color:#174e70!important;direction:ltr!important}
+.brand-marquee-item span:not(.brand-marquee-logo){max-width:145px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important;font-weight:800!important}
+.brand-marquee-item small{font-size:9px!important;color:#718593!important}
+.brand-marquee-external{position:absolute!important;top:8px!important;left:8px!important;color:#9aabb5!important}
+.brand-marquee-disclaimer{margin:8px 4px 0!important;color:#8796a0!important;font-size:10px!important;line-height:1.8!important}
+@media(max-width:560px){.brand-marquee-item{flex-basis:145px!important;width:145px!important;min-width:145px!important}.brand-marquee-controls button{min-height:42px!important}}
+@media(prefers-reduced-motion:reduce){.brand-marquee-window{scroll-behavior:auto!important}}
