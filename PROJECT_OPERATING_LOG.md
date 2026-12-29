@@ -54,4 +54,6 @@
 
 ### اصلاح تکمیلی جایگاه لینک‌های عمومی
 - مسیر تغییر: `src/app/globals.css`؛ لینک‌های عمومی در نوار sticky header در دسکتاپ و داخل drawer در عرض‌های حداکثر ۱۲۸۰px نمایش داده می‌شوند.
-- این اصلاح پس از انتشار قبلی انجام شده و نیازمند Build/Deploy مستقل است.
+- Commit کد و دفتر ثبت برای این اصلاح: `d1dab84a9d1497b8ae51215f1d9204e7a2df1de5`.
+- Vercel Production deployment: `dpl_9DPtAsBmgyUeHVikkxpX5uqBUemC`؛ وضعیت نهایی `READY`؛ alias شامل `siteshahab.vercel.app`؛ `aliasError=null`.
+- Build نهایی: کامپایل موفق، ۳۲۱/۳۲۱ صفحه استاتیک ساخته شد، خروجی‌ها Deploy شدند. هشدارهای قبلی lint و آسیب‌پذیری‌های npm هنوز backlog هستند.
