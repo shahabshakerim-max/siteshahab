@@ -1,0 +1,46 @@
+name: Next.js 16 and ESLint 10 migration
+on:
+  push:
+    branches: [mail]
+permissions:
+  contents: write
+concurrency:
+  group: next16-migration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  migrate-and-verify:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'chore: upgrade Next.js 16 and ESLint 10')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: mail
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install upgraded dependency stack
+        run: npm install --no-audit --no-fund
+      - name: Migrate middleware convention to proxy
+        run: npx --yes @next/codemod@canary middleware-to-proxy .
+      - name: Migrate asynchronous request APIs
+        run: npx --yes @next/codemod@canary next-async-request-api .
+      - name: Lint with ESLint 10
+        run: npm run lint
+      - name: Production build with Next.js 16
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: npm run test:e2e
+      - name: Commit lockfile and codemod changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Next.js 16 migration codemods and lockfile"
+            git push origin mail
+          fi
