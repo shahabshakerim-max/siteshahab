@@ -26,3 +26,16 @@ test("homepage has no horizontal overflow on mobile", async ({ page }, testInfo)
   );
   expect(hasOverflow, "Homepage should fit the mobile viewport without horizontal scrolling").toBe(false);
 });
+
+
+test("article discussion prompts visitors to sign in", async ({ page }) => {
+  await page.goto("/knowledge/hotel-ai-pilot-blueprint");
+  await expect(page.getByRole("heading", { name: "دیدگاه‌ها و پرسش‌های خوانندگان" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "ورود یا ساخت حساب کاربری" })).toBeVisible();
+});
+
+test("comment moderation page keeps its access key private", async ({ page }) => {
+  await page.goto("/admin/comments");
+  await expect(page.getByLabel("کلید محرمانه مدیریت دیدگاه‌ها")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "بررسی و انتشار دیدگاه‌ها" })).toBeVisible();
+});
