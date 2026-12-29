@@ -19,7 +19,7 @@ const brands: Brand[] = [
   { name: "Radisson Hotel Group", domain: "radissonhotels.com", kind: "مطالعه موردی هتل و بازاریابی AI", logo: "https://cdn.simpleicons.org/radissonhotels", href: "/knowledge/radisson-commercial-ai" },
   { name: "Point Hotel Brisbane", domain: "pointhotel.com.au", kind: "مطالعه موردی تجربه مهمان", logo: "https://pointhotel.com.au/favicon.ico", href: "/knowledge/hotel-guest-messaging" },
   { name: "آسا سیستم (AAC)", domain: "aacir.com", kind: "PMS بومی هتلداری", logo: "https://aacir.com/favicon.ico", href: "/software#domestic-aac" },
-  { name: "سیکاس مسافر", domain: "cycass.com", kind: "PMS بومی هتلداری", logo: "https://cycass.com/favicon.ico", href: "/software#domestic-cycass" },
+  { name: "مسافر | سیکاس", domain: "cycass.com", kind: "PMS بومی هتلداری · نرم‌افزار مسافر", logo: "https://cycass.com/favicon.ico", href: "/software#domestic-cycass" },
   { name: "NPZ", domain: "npz.co", kind: "PMS بومی هتلداری", logo: "https://npz.co/favicon.ico", href: "/software#domestic-npz" },
   { name: "رومکسا", domain: "roomexa.ir", kind: "PMS بومی هتلداری", logo: "https://roomexa.ir/favicon.ico", href: "/software#domestic-roomexa" },
   { name: "میدا", domain: "mida-co.ir", kind: "سامانه رزرو و مدیریت اقامت", logo: "https://mida-co.ir/favicon.ico", href: "/software#domestic-mida" },
@@ -47,11 +47,10 @@ const brands: Brand[] = [
 
 function BrandCard({ brand, decorative = false }: { brand: Brand; decorative?: boolean }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return null;
   return (
     <a className="brand-marquee-item" href={brand.href} title={`مشاهده معرفی ${brand.name} در فرداچی`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
       <span className="brand-marquee-logo">
-        <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />
+        {failed ? <span className="brand-marquee-fallback" aria-label={`نشان متنی ${brand.name}`}>{brand.name === "سیکاس مسافر" ? "مسافر" : brand.name.slice(0, 2)}</span> : <Image src={brand.logo} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => setFailed(true)} />}
       </span>
       <span>{brand.name}</span>
       <small>{brand.kind}</small>
