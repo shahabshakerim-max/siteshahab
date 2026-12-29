@@ -1919,3 +1919,40 @@ main img{-webkit-user-drag:none;user-drag:none}
   .contact-note,.contact-form{padding:20px!important}
 }
 .brand-marquee-fallback{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;font-size:12px!important;font-weight:900!important;color:#174e70!important;direction:rtl!important;white-space:nowrap!important}
+
+
+/* 2026-12-30: final mobile fit, visible logo fallback, and unobtrusive share popover. */
+.brand-marquee-fallback{display:grid!important;visibility:visible!important;opacity:1!important;place-items:center!important;width:36px!important;height:36px!important;overflow:visible!important;color:#174e70!important;font-size:12px!important;font-weight:900!important;direction:rtl!important;white-space:nowrap!important}
+.brand-marquee-logo{display:grid!important;place-items:center!important;flex:0 0 42px!important;min-width:42px!important;min-height:42px!important}
+.brand-marquee-logo img{display:block!important;visibility:visible!important;opacity:1!important;width:36px!important;height:36px!important;object-fit:contain!important}
+.contact-page{width:min(100%,100%)!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important}
+.contact-page,.contact-page *{box-sizing:border-box}
+.contact-layout{width:100%!important;max-width:100%!important;min-width:0!important}
+.contact-note,.contact-form,.contact-form-grid,.contact-form-grid label{min-width:0!important;max-width:100%!important}
+.contact-form input,.contact-form select,.contact-form textarea{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.content-share-compact{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;max-width:100%!important;margin:8px 0 14px!important;padding:0!important;border:0!important;background:transparent!important;z-index:5}
+.content-share-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:34px!important;padding:6px 11px!important;border:1px solid #dfe7ec!important;border-radius:8px!important;background:#fff!important;color:#526b7c!important;font:inherit!important;font-size:11px!important;cursor:pointer!important}
+.content-share-trigger:hover,.content-share-trigger[aria-expanded=true]{background:#f3f7f9!important;border-color:#b9cbd6!important;color:#174e70!important}
+.content-share-menu{position:absolute!important;top:calc(100% + 7px)!important;inset-inline-start:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;width:min(290px,calc(100vw - 42px))!important;padding:9px!important;border:1px solid #dce5eb!important;border-radius:11px!important;background:#fff!important;box-shadow:0 12px 32px rgba(20,45,65,.14)!important}
+.content-share-menu a,.content-share-menu button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;min-height:38px!important;padding:7px 8px!important;border:1px solid #edf1f4!important;border-radius:7px!important;background:#fff!important;color:#365266!important;text-decoration:none!important;font:inherit!important;font-size:11px!important;white-space:nowrap!important;cursor:pointer!important}
+.content-share-menu a:hover,.content-share-menu button:hover{background:#f2f7f9!important;border-color:#d6e3e9!important}
+@media(max-width:760px){
+ .contact-page{padding:24px 14px 42px!important}
+ .contact-page .page-intro{width:100%!important;max-width:100%!important;margin:0 0 18px!important}
+ .contact-page .page-intro h1{font-size:clamp(25px,7vw,32px)!important;line-height:1.55!important}
+ .contact-page .page-intro p{font-size:13px!important;line-height:2!important}
+ .contact-layout{display:flex!important;flex-direction:column!important;gap:13px!important;margin-top:16px!important}
+ .contact-form{order:1!important;width:100%!important;padding:15px!important;gap:14px!important}
+ .contact-note{order:2!important;width:100%!important;padding:15px!important}
+ .contact-form-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important}
+ .contact-form-grid>label,.contact-form-wide{grid-column:1!important;width:100%!important}
+ .contact-form label{display:grid!important;width:100%!important;min-width:0!important;gap:6px!important;font-size:12px!important;overflow-wrap:anywhere}
+ .contact-form input:not([name=website]),.contact-form select,.contact-form textarea{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:48px!important;padding:10px 11px!important;font-size:16px!important}
+ .contact-form textarea{min-height:140px!important}
+ .contact-form-footer{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:10px!important}
+ .contact-form-footer button{width:100%!important;min-height:48px!important;justify-content:center!important}
+ .contact-form-footer small{max-width:100%!important;font-size:10px!important}
+ .contact-note li{font-size:12px!important;line-height:1.9!important}
+ .contact-privacy{font-size:10px!important;overflow-wrap:anywhere}
+ .contact-mail-link{font-size:10px!important;overflow-wrap:anywhere}
+}
