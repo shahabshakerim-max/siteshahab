@@ -59,6 +59,10 @@ export async function POST(request: Request) {
     const supabase = await createClient();
     const {data:{user},error:userError}=await supabase.auth.getUser();
     if(userError||!user)return NextResponse.json({error:"برای ثبت دیدگاه ابتدا وارد حساب کاربری خود شوید."},{status:401});
+    const oneHourAgo=new Date(Date.now()-60*60*1000).toISOString();
+    const {count:recentCount,error:rateError}=await supabase.from("article_comments").select("id",{count:"exact",head:true}).eq("user_id",user.id).gte("created_at",oneHourAgo);
+    if(rateError)return NextResponse.json({error:"کنترل محدودیت ارسال دیدگاه در دسترس نیست."},{status:503});
+    if((recentCount??0)>=5)return NextResponse.json({error:"برای جلوگیری از ارسال ناخواسته، در هر ساعت حداکثر ۵ دیدگاه می‌توانید ثبت کنید."},{status:429});
     if(parentId){
       const {data:parent,error:parentError}=await supabase.from("article_comments").select("id").eq("id",parentId).eq("content_path",path).eq("status","approved").maybeSingle();
       if(parentError||!parent)return NextResponse.json({error:"دیدگاه موردنظر برای پاسخ معتبر یا منتشرشده نیست."},{status:400});
