@@ -1642,3 +1642,16 @@ main img{-webkit-user-drag:none;user-drag:none}
  .site-header .nav-actions .button,.site-header .nav-actions .login-link{display:none!important}
  .site-header .nav-actions .nav-search{display:grid!important}
 }
+
+/* Final navigation fit: allow every top-level item to wrap instead of disappearing */
+@media(min-width:801px){
+ .site-header .nav-links{flex-wrap:wrap!important;justify-content:flex-start!important;column-gap:clamp(10px,1.5vw,22px)!important;row-gap:4px!important}
+ .site-header .nav-group{flex:0 0 auto!important}
+ .site-header .nav-home{flex:0 0 auto!important}
+ .site-header .nav-group-heading>a{font-size:clamp(12px,.9vw,14px)!important}
+}
+/* Homepage brand marquee must occupy a visible full-width row */
+.brand-marquee-section{display:block!important;width:min(100% - 32px, var(--container-width, 1200px))!important;margin:42px auto!important;visibility:visible!important;opacity:1!important}
+.brand-marquee-heading{margin-bottom:18px!important}
+.brand-marquee-track{will-change:transform!important}
+.brand-marquee-set{min-width:max-content!important}
