@@ -6,6 +6,16 @@ import { ExternalLink } from "lucide-react";
 
 type Brand = { name: string; domain: string; kind: string; logo: string; href: string };
 const brands: Brand[] = [
+  { name: "Oracle Hospitality Integration Platform", domain: "oracle.com", kind: "اتصال و API هتلداری", logo: "https://cdn.simpleicons.org/oracle", href: "/software#software-oracle-hospitality-integration-platform" },
+  { name: "SiteMinder", domain: "siteminder.com", kind: "مدیریت کانال و توزیع", logo: "https://cdn.simpleicons.org/siteminder", href: "/software#software-siteminder" },
+  { name: "Duetto", domain: "duettocloud.com", kind: "مدیریت درآمد هتل", logo: "https://duettocloud.com/favicon.ico", href: "/software#software-duetto" },
+  { name: "IDeaS", domain: "ideas.com", kind: "مدیریت درآمد هتل", logo: "https://ideas.com/favicon.ico", href: "/software#software-ideas" },
+  { name: "Revinate", domain: "revinate.com", kind: "CRM و بازاریابی هتل", logo: "https://revinate.com/favicon.ico", href: "/software#software-revinate" },
+  { name: "TrustYou", domain: "trustyou.com", kind: "تحلیل بازخورد مهمان", logo: "https://trustyou.com/favicon.ico", href: "/software#software-trustyou" },
+  { name: "Oracle MICROS", domain: "oracle.com", kind: "فناوری رستوران و F&B", logo: "https://cdn.simpleicons.org/oracle", href: "/software#software-oracle-micros" },
+  { name: "Power BI", domain: "powerbi.microsoft.com", kind: "تحلیل داده و داشبورد", logo: "https://cdn.simpleicons.org/powerbi", href: "/software#software-power-bi" },
+  { name: "Zapier", domain: "zapier.com", kind: "اتوماسیون گردش‌کار", logo: "https://cdn.simpleicons.org/zapier", href: "/software#software-zapier" },
+
   { name: "Radisson Hotel Group", domain: "radissonhotels.com", kind: "مطالعه موردی هتل و بازاریابی AI", logo: "https://cdn.simpleicons.org/radissonhotels", href: "/knowledge/radisson-commercial-ai" },
   { name: "Point Hotel Brisbane", domain: "pointhotel.com.au", kind: "مطالعه موردی تجربه مهمان", logo: "https://pointhotel.com.au/favicon.ico", href: "/knowledge/hotel-guest-messaging" },
   { name: "آسا سیستم (AAC)", domain: "aacir.com", kind: "PMS بومی هتلداری", logo: "https://aacir.com/favicon.ico", href: "/software#domestic-aac" },
