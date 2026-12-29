@@ -1475,7 +1475,7 @@ main img{-webkit-user-drag:none;user-drag:none}
 .developer-article{min-width:0;border:1px solid #e0e8ed;background:#fff;transition:transform .18s ease,border-color .18s ease}
 .developer-article:hover{transform:translateY(-3px);border-color:#b9cbd4}
 .developer-article-link{display:flex;flex-direction:column;height:100%}
-.developer-article-image{height:180px;overflow:hidden;background:#e8eef1}
+.developer-article-image{position:relative;height:180px;overflow:hidden;background:#e8eef1}
 .developer-article-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .developer-article:hover .developer-article-image img{transform:scale(1.025)}
 .developer-article-body{display:flex;flex:1;flex-direction:column;padding:17px}
