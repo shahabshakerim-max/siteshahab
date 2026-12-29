@@ -8,13 +8,13 @@ export const dynamic = "force-dynamic";
 
 function isAdmin(request: Request) {
   const expected = process.env.ADMIN_REPLY_TOKEN || "";
-  const actual = (request.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const actual = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!expected || !actual) return false;
   const a = Buffer.from(actual), b = Buffer.from(expected);
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-const validPath=(path:string)=>/^\\/(knowledge|projects)\\/[a-z0-9-]+$/.test(path);
+const validPath=(path:string)=>/^\/(knowledge|projects)\/[a-z0-9-]+$/.test(path);
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
