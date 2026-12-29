@@ -4,7 +4,8 @@ on:
     branches: [mail]
     paths:
       - package.json
-      - eslint.config.mjs\n      - src/components/PersianAudioPlayer.tsx
+      - eslint.config.mjs
+      - src/components/PersianAudioPlayer.tsx
       - .github/workflows/next16-migration.yml
 permissions:
   contents: write
