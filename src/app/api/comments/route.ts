@@ -37,7 +37,8 @@ export async function GET(request: Request) {
     ]);
     if (error) return NextResponse.json({ error: "خواندن دیدگاه‌ها ممکن نشد." }, { status: 503 });
     const meta=user?.user_metadata||{};
-    const displayName=[meta.first_name,meta.last_name].filter((x)=>typeof x==="string"&&x.trim()).join(" ").trim() || (typeof meta.display_name==="string"&&meta.display_name.trim()) || "کاربر فرداچی";
+    const metadataName=typeof meta.display_name==="string"?meta.display_name.trim():"";
+    const displayName=[meta.first_name,meta.last_name].filter((x)=>typeof x==="string"&&x.trim()).join(" ").trim() || metadataName || "کاربر فرداچی";
     return NextResponse.json({ comments: data || [], authenticated:Boolean(user), displayName:user?displayName:"" }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "سامانه دیدگاه در دسترس نیست." }, { status: 503 });
@@ -63,7 +64,8 @@ export async function POST(request: Request) {
       if(parentError||!parent)return NextResponse.json({error:"دیدگاه موردنظر برای پاسخ معتبر یا منتشرشده نیست."},{status:400});
     }
     const meta=user.user_metadata||{};
-    const authorName=([meta.first_name,meta.last_name].filter((x)=>typeof x==="string"&&x.trim()).join(" ").trim() || (typeof meta.display_name==="string"&&meta.display_name.trim()) || user.email?.split("@")[0] || "کاربر فرداچی").slice(0,80);
+    const metadataName=typeof meta.display_name==="string"?meta.display_name.trim():"";
+    const authorName=([meta.first_name,meta.last_name].filter((x)=>typeof x==="string"&&x.trim()).join(" ").trim() || metadataName || user.email?.split("@")[0] || "کاربر فرداچی").slice(0,80);
     const {error}=await supabase.from("article_comments").insert({
       content_path:path,user_id:user.id,parent_id:parentId,author_name:authorName,body:comment,status:"pending"
     });
