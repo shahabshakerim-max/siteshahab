@@ -18,14 +18,15 @@ const orderedNewsItems=[...newsItems.filter(n=>n.region==="ایران"),...newsI
 function getArchiveYear(date:string){const normalized=date.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d).toString());const match=normalized.match(/(?:13|14|20)\d{2}/);return match?match[0].replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]):"نامشخص";}
 function getArchiveMonth(date:string){const months=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند","ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];return months.find(m=>date.includes(m))??"نامشخص";}
 export const metadata:Metadata={title:"اخبار هوش مصنوعی در هتلداری و گردشگری",description:"اخبار و گزارش‌های هوش مصنوعی در صنعت گردشگری و هتلداری؛ ایران در اولویت و سپس منابع بین‌المللی."};
-export default function NewsPage(){return <section className="container section page-section"><ShareBar title="اخبار هوش مصنوعی در هتلداری و گردشگری"/>
-  <div className="page-intro"><span className="eyebrow">رصد صنعت</span><h1>اخبار AI در <span>گردشگری.</span></h1><p>ابتدا ایران، سپس تحولات بین‌المللی. تاریخ و منبع هر خبر درج شده است.</p></div>
-  <div className="filter-note">این نسخه شامل منابع منتخب و پیوند مستقیم است؛ هنوز گردآورنده خودکار خبر و ارسال روزانه فعال نیست. پیش از بازنشر، اصل خبر را در منبع بررسی کنید.</div>
+export default function NewsPage(){return <section className="container section page-section">
+  <div className="page-intro"><span className="eyebrow">رصد صنعت</span><h1>اخبار AI در <span>گردشگری.</span></h1><p>ابتدا ایران، سپس تحولات بین‌المللی. هر خبر در فرداچی به فارسی توضیح داده می‌شود؛ پیوند منبع اصلی برای بررسی و استناد است، نه جایگزین پوشش خبری ما.</p></div>
+  <ShareBar title="اخبار هوش مصنوعی در هتلداری و گردشگری"/>
+  <div className="filter-note">در هر گزارش، موضوع، زمینه صنعت، نکات کلیدی و پیامدهای کاربردی را تا حد اطلاعات قابل تأیید پوشش می‌دهیم. منبع اصلی برای شفافیت و راستی‌آزمایی درج می‌شود.</div>
   <ArchiveList className="news-list" entries={orderedNewsItems.map(n=>({year:getArchiveYear(n.date),month:getArchiveMonth(n.date),category:n.region}))}>
     {orderedNewsItems.map((n,i)=>{const photo=newsPhotosByUrl[n.url];return <article className="news-row news-row-visual" key={n.url}>
       <div className="news-thumb">{photo&&<Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 240px"/>}</div>
       <div className="news-index">{String(i+1).padStart(2,"0")}</div>
-      <div><div className="article-meta"><span>{n.region}</span><span>{n.source}</span><span>{n.date}</span></div><h2>{n.title}</h2><p>{n.note}</p><a href={n.url} target="_blank" rel="noreferrer">خواندن منبع اصلی <ExternalLink size={15}/></a></div>
+      <div><div className="article-meta"><span>{n.region}</span><span>{n.source}</span><span>{n.date}</span></div><h2>{n.title}</h2><p className="news-summary-full">{n.note}</p><a className="news-source-link" href={n.url} target="_blank" rel="noreferrer">منبع و مستندات خبر <ExternalLink size={15}/></a></div>
     </article>;})}
   </ArchiveList>
   <div className="newsletter-inline"><h2>خبرهای تازه را از دست نده</h2><p>عضویت در خبرنامه رایگان فرداچی</p><Link href="/newsletter" className="button button-dark">عضویت در خبرنامه</Link></div>
