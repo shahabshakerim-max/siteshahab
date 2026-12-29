@@ -10,7 +10,7 @@ export default function ActiveCanvas(){
   const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let width=0,height=0,raf=0,frame=0,last=0,scroll=0,targetScroll=0;
-  let pointer={x:-1000,y:-1000,tx:-1000,ty:-1000};
+  const pointer={x:-1000,y:-1000,tx:-1000,ty:-1000};
   const particles:Particle[]=Array.from({length:260},(_,i)=>({x:Math.random(),y:Math.random(),z:Math.random(),phase:Math.random()*Math.PI*2,speed:.15+Math.random()*.55}));
   const resize=()=>{const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.5);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
   const move=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top};
