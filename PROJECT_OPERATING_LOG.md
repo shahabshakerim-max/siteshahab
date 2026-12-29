@@ -83,3 +83,16 @@
 - تست‌های Playwright افزوده‌شده: بارگذاری مسیر مقاله، صفحه مدیریت دیدگاه‌ها، پیام ورود اجباری در بخش گفت‌وگو و فیلد کلید محرمانه پنل مدیر.
 - Commit کد فعلی: `3f9aa1e43290e4e53199e77b7671537b52f4dad0`؛ در انتظار پایان Build و Playwright برای همین commit و انتشار Production.
 - محدودیت: تست واقعی فرم ارسال دیدگاه با حساب Supabase واقعی انجام نشده است؛ E2E مسیر عمومی و الزام ورود را می‌آزماید، اما برای ارسال واقعی باید نشست کاربر و حساب آزمایشی معتبر وجود داشته باشد. تست مرورگر Production پس از انتشار نیز جداگانه بررسی می‌شود.
+
+
+### انتشار نهایی و تأیید نوبت دوم — ۲۰۲۶-۱۲-۲۹
+- آخرین commit کد منتشرشده روی شاخه `mail`: `b7645d64df8b47f82d1c029fc17afc1b6b309ca5`.
+- Vercel Production: deployment `dpl_4zibTFDhrfZ9YgY4cUBRLTED2rKa`، وضعیت `READY`، alias شامل `siteshahab.vercel.app`، `aliasError=null`.
+- Vercel از `vercel.json` دستور نصب `npm ci` را اجرا کرد؛ دستور build نیز متغیر محیطی نامعتبر cache-dir را پیش از اجرای npm پاک می‌کند. در Build نهایی هشدار cache-dir دیده نشد.
+- Build نهایی Next.js 15.5.31 موفق شد، ۳۲۱/۳۲۱ صفحه استاتیک ساخته شد، هشدارهای قبلی کد (unused variables/imports، aria-expanded و img element) در Build نهایی مشاهده نشدند.
+- npm در Vercel و GitHub هر دو `found 0 vulnerabilities` گزارش کردند.
+- GitHub Actions روی شاخه `mail`: workflow کامل lockfile/audit/lint/build/Playwright با run `52595687766` موفق؛ Build مستقل با run `52595687820` موفق؛ E2E شامل صفحه مقاله، ورود اجباری دیدگاه و پنل مدیریت با run `52595675166` موفق. اکشن‌های CI به نسخه‌های Node 24 ارتقا یافتند.
+- Supabase: سیاست SELECT دیدگاه‌ها یکپارچه شد؛ anon فقط approved را می‌بیند و کاربر authenticated علاوه بر approved فقط دیدگاه‌های خودش را می‌بیند. محدودیت ۵ دیدگاه در ساعت برای هر حساب قابل اعمال است. Supabase linter پس از اصلاح policy هشدار نداشت.
+- QA محدودیت: web fetch مستقیم دامنه Production در این نشست قابل دسترسی نبود؛ تست مرورگر Playwright در CI روی همان کد موفق شد. تست ارسال واقعی با حساب کاربری حقیقی و تست دیداری Production انجام نشده است.
+- هشدار غیرمسدودکننده باقی‌مانده: `eslint@9.39.5` به پایان پشتیبانی رسیده است. ارتقای آن به ESLint 10 به مهاجرت Next.js 16 و بررسی تغییرات async APIs/Turbopack نیاز دارد؛ عمداً بدون آزمون سازگاری آن را به‌صورت اجباری وارد Production نکردم. Next.js 15.5.31 و وابستگی‌های فعلی بدون آسیب‌پذیری npm audit هستند.
+- Commitهای بعدی که صرفاً این دفتر ثبت را به‌روز می‌کنند نیاز به انتشار مجدد ندارند.
