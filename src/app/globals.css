@@ -1596,3 +1596,113 @@ main img{-webkit-user-drag:none;user-drag:none}
 @media(max-width:760px){.active-hero{min-height:720px;align-items:flex-start}.active-hero-stage{top:auto;right:-20%;bottom:3%;width:76vw;transform:none;opacity:.44}.active-hero-content{padding-block:76px 145px}.active-hero h1{font-size:clamp(42px,8.5vw,60px);max-width:650px}.active-hero-content>p{max-width:560px}.active-hero-bottom{bottom:17px;font-size:8px}}
 @media(max-width:560px){.active-hero{min-height:690px}.active-hero-content{padding-block:61px 130px}.active-hero h1{font-size:39px;line-height:1.48;letter-spacing:-.7px}.active-hero-content>p{font-size:13px;line-height:2.1}.active-hero .developer-hero-actions{align-items:flex-start;gap:8px}.active-hero .developer-hero-actions>*{width:100%;justify-content:center}.active-hero .developer-hero-note{font-size:10px}.active-hero-stage{right:-30%;bottom:0;width:90vw;opacity:.32}.active-hero-bottom{right:18px;left:18px;letter-spacing:.7px}.active-hero-bottom span:first-child{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.active-orbit{animation:none!important}.active-home *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* High-fidelity Active Theory direction: black canvas, responsive floating nav,
+   spatial particle field and editorial project-like content rhythm. */
+body:has(.active-home){background:#050607;color:#f5f5f4}
+body:has(.active-home) .topline{display:none}
+body:has(.active-home) .site-header{position:fixed;z-index:80;top:16px;left:50%;transform:translateX(-50%);width:min(1380px,calc(100% - 48px));height:62px;border:1px solid #ffffff24;border-radius:40px;background:rgba(7,9,11,.76);box-shadow:0 12px 45px #0005;backdrop-filter:blur(20px);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s}
+body:has(.active-home) .nav-wrap{width:100%;padding-inline:22px}
+body:has(.active-home) .brand{color:#f5f5f4;font-size:16px;gap:8px}
+body:has(.active-home) .brand-mark{width:31px;height:31px;border-radius:50%;background:#d0b887;color:#0a0c0e}
+body:has(.active-home) .nav-links{gap:clamp(10px,1.8vw,25px)}
+body:has(.active-home) .nav-links a,body:has(.active-home) .login-link{color:#d7dcdf;font-size:11px}
+body:has(.active-home) .nav-links a:hover,body:has(.active-home) .login-link:hover{color:#e2c99a}
+body:has(.active-home) .nav-group-toggle{color:#b4bdc3}
+body:has(.active-home) .nav-dropdown{top:calc(100% + 17px);background:#101519;border:1px solid #ffffff24;box-shadow:0 18px 50px #0009;border-radius:14px;padding:12px;min-width:220px}
+body:has(.active-home) .nav-dropdown a{color:#dce1e4;padding:9px 11px;border-radius:7px}
+body:has(.active-home) .nav-dropdown a:hover{background:#ffffff12;color:#e3c99a}
+body:has(.active-home) .nav-actions{gap:13px}
+body:has(.active-home) .language-switch,body:has(.active-home) .nav-search{color:#e4e8eb}
+body:has(.active-home) .login-link{display:none}
+body:has(.active-home) .nav-actions .button{background:#d2bb8c;color:#101214;border-radius:30px;padding:8px 15px}
+body:has(.active-home) #site-main{padding-top:0}
+.active-hero{min-height:100svh;min-height:100vh;align-items:center}
+.active-hero:before{background:radial-gradient(ellipse at 68% 46%,rgba(27,76,97,.27),transparent 40%),linear-gradient(112deg,#030405 0%,#080d11 55%,#080b0e 100%)}
+.active-hero:after{opacity:.08;background-size:100px 100px;mask-image:linear-gradient(90deg,transparent 0%,#000 45%,transparent 100%)}
+.active-hero-content{padding-top:150px;padding-bottom:125px;max-width:1380px}
+.active-hero h1{font-size:clamp(50px,7vw,100px);line-height:1.28;max-width:780px;letter-spacing:-2.8px}
+.active-hero-content>p{font-size:15px;max-width:570px;color:#aeb8bf}
+.active-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.95}
+.active-hero-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#050607 0%,#050607e8 27%,transparent 74%),linear-gradient(0deg,#050607 0%,transparent 20%,transparent 82%,#05060766 100%)}
+.active-hero-content{position:relative;z-index:4}
+.active-hero-bottom{z-index:5;bottom:30px;right:max(28px,calc((100vw - 1380px)/2));left:max(28px,calc((100vw - 1380px)/2));font-size:9px;letter-spacing:1.8px}
+.active-hero .developer-hero-kicker{font-size:11px;letter-spacing:1px}
+.active-hero .developer-hero-kicker i{width:6px;height:6px;border-radius:0;transform:rotate(45deg)}
+.active-hero-search{border-radius:40px;overflow:hidden;max-width:560px;background:#f4f4f2;border-color:#ffffff20}
+.active-hero .developer-hero-actions .button{border-radius:40px;padding-inline:24px}
+.active-hero .developer-hero-secondary{font-size:12px;letter-spacing:.2px}
+.active-home .developer-discover,.active-home .developer-section,.active-home .developer-final-cta{max-width:100%;width:100%;padding-inline:max(24px,calc((100vw - 1380px)/2))}
+.active-home .developer-discover{padding-block:115px 105px}
+.active-home .developer-section{padding-block:105px}
+.active-home .developer-topic-band .container,.active-home .developer-news-band .container{padding-block:105px}
+.active-home .developer-section-heading{margin-bottom:42px}
+.active-home .developer-section-heading h2{font-size:clamp(30px,4.2vw,54px);line-height:1.45;letter-spacing:-1px}
+.active-home .developer-section-heading p{font-size:13px;max-width:680px;color:#9da8ae}
+.active-home .eyebrow{color:#c6a978;letter-spacing:1.1px;text-transform:uppercase}
+.active-home .developer-text-link{color:#d4bb8a}
+.active-home .developer-learning-grid,.active-home .developer-tools-grid,.active-home .developer-topic-grid{border-color:#ffffff20;gap:1px;background:#ffffff20}
+.active-home .developer-learning-item,.active-home .developer-tool-item,.active-home .developer-topic-item{background:#090d10;border:0;min-height:150px;padding:25px 22px;transition:background .3s,transform .3s}
+.active-home .developer-learning-item:hover,.active-home .developer-topic-item:hover,.active-home .developer-tool-item:hover{background:#172128;transform:translateY(-3px)}
+.active-home .developer-index,.active-home .developer-topic-number{color:#c8ad7b}
+.active-home .developer-icon,.active-home .developer-tool-icon{background:#18242b;border-radius:50%;width:48px;height:48px;color:#d4bb8a}
+.active-home .developer-learning-copy b,.active-home .developer-tool-item>b,.active-home .developer-topic-item b{font-size:15px;color:#f1f3f4}
+.active-home .developer-learning-copy small,.active-home .developer-tool-item p,.active-home .developer-topic-item small{font-size:11px;color:#9ba8b0}
+.active-home .developer-topic-band,.active-home .developer-news-band{background:#080b0e;border-color:#ffffff1a}
+.active-home .developer-topic-item{min-height:132px}
+.active-home .developer-article-grid{gap:2px;background:#ffffff20}
+.active-home .developer-article{border:0;background:#0a0e12}
+.active-home .developer-article-image{height:clamp(220px,24vw,360px);background:#101820}
+.active-home .developer-article-image img{filter:saturate(.75);transition:transform .9s cubic-bezier(.2,.7,.1,1),filter .5s}
+.active-home .developer-article:hover .developer-article-image img{transform:scale(1.055);filter:saturate(1)}
+.active-home .developer-article-body{padding:24px}
+.active-home .developer-article h3{font-size:19px;line-height:1.7}
+.active-home .developer-article p{font-size:12px;color:#a4afb5}
+.active-home .developer-meta{color:#c5a978;letter-spacing:.5px}
+.active-home .developer-news-row{padding-block:28px;grid-template-columns:52px minmax(0,1fr) 40px}
+.active-home .developer-news-row h3{font-size:17px;color:#f1f3f4}
+.active-home .developer-news-row p{color:#9eabb2}
+.active-home .developer-news-row>a{border-radius:50%;border-color:#ffffff2e;color:#d3b984;width:38px;height:38px}
+.active-home .developer-evidence{background:#11191e;padding-block:95px}
+.active-home .developer-evidence h2{font-size:clamp(30px,4vw,48px)}
+.active-home .developer-final-cta{padding-block:90px}
+.active-home .developer-final-cta h2{font-size:clamp(30px,4vw,48px)}
+.active-home .developer-final-cta .button{border-radius:40px;padding:15px 25px}
+body:has(.active-home) .footer{background:#050607;border-color:#ffffff20;color:#d8dfe2}
+body:has(.active-home) .footer p,body:has(.active-home) .footer small,body:has(.active-home) .footer-links{color:#929fa7}
+body:has(.active-home) .footer-links a:hover{color:#d5bb8b}
+@media(max-width:1100px){body:has(.active-home) .nav-links{gap:9px}body:has(.active-home) .nav-links a{font-size:10px}body:has(.active-home) .nav-actions{gap:8px}}
+@media(max-width:760px){
+ body:has(.active-home) .site-header{top:10px;width:calc(100% - 20px);height:58px;border-radius:32px}
+ body:has(.active-home) .nav-wrap{padding-inline:13px}
+ body:has(.active-home) .nav-links{top:66px;background:#0b1116;border:1px solid #ffffff20;border-radius:18px;padding:16px;box-shadow:0 20px 60px #000a}
+ body:has(.active-home) .nav-links a{color:#e1e6e9}
+ body:has(.active-home) .nav-group{border-bottom:1px solid #ffffff18}
+ body:has(.active-home) .nav-dropdown{position:static;display:none;background:#111b22;border:0;box-shadow:none;margin:6px 0 12px}
+ body:has(.active-home) .nav-dropdown.show{display:grid}
+ body:has(.active-home) .nav-actions .button,body:has(.active-home) .language-switch{display:none}
+ .active-hero{min-height:100svh;min-height:100vh}
+ .active-hero-content{padding-top:125px;padding-bottom:130px}
+ .active-hero h1{font-size:clamp(42px,10vw,64px);line-height:1.45;letter-spacing:-1px}
+ .active-hero-content>p{font-size:13px;max-width:460px}
+ .active-hero-vignette{background:linear-gradient(90deg,#050607e8 0%,#050607a8 62%,transparent 100%),linear-gradient(0deg,#050607 0%,transparent 30%,#05060755 100%)}
+ .active-hero-bottom{bottom:22px}
+ .active-home .developer-discover,.active-home .developer-section,.active-home .developer-final-cta{padding-inline:20px}
+ .active-home .developer-discover{padding-block:75px}
+ .active-home .developer-section{padding-block:72px}
+ .active-home .developer-topic-band .container,.active-home .developer-news-band .container{padding-block:72px 64px}
+ .active-home .developer-section-heading h2{font-size:31px}
+ .active-home .developer-article-image{height:240px}
+ .active-home .developer-evidence{padding-block:70px}
+}
+@media(max-width:560px){
+ .active-hero-content{padding-top:112px;padding-bottom:125px}
+ .active-hero h1{font-size:40px}
+ .active-hero-search{border-radius:14px}
+ .active-hero-bottom{font-size:7px;letter-spacing:.8px}
+ .active-home .developer-learning-item,.active-home .developer-topic-item,.active-home .developer-tool-item{min-height:112px;padding:18px 15px}
+ .active-home .developer-news-row{grid-template-columns:27px minmax(0,1fr) 32px;gap:10px}
+ .active-home .developer-news-row h3{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.active-canvas{display:none}.active-hero-vignette{background:linear-gradient(90deg,#050607 0%,#050607bb 70%,transparent 100%)}}
