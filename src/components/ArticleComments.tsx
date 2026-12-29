@@ -11,6 +11,7 @@ export default function ArticleComments({path}:{path:string}) {
   const [replyTo,setReplyTo]=useState<Comment|null>(null);
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
+  const [website,setWebsite]=useState("");
 
   useEffect(()=>{
     async function load(){
@@ -32,7 +33,7 @@ export default function ArticleComments({path}:{path:string}) {
     try{
       const response=await fetch("/api/comments",{
         method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({path,comment,parentId:replyTo?.id??null})
+        body:JSON.stringify({path,comment,parentId:replyTo?.id??null,website})
       });
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"ثبت دیدگاه انجام نشد.");
@@ -63,6 +64,7 @@ export default function ArticleComments({path}:{path:string}) {
     {authenticated?<form id="comment-editor" onSubmit={submit} className="comments-form">
       <div className="comment-signed-in">واردشده با حساب <b>{displayName}</b></div>
       {replyTo&&<div className="comment-reply-context">در پاسخ به <b>{replyTo.author_name}</b><button type="button" onClick={()=>setReplyTo(null)}>لغو پاسخ</button></div>}
+      <label className="comments-honeypot" aria-hidden="true">وب‌سایت<input type="text" name="website" value={website} onChange={e=>setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"/></label>
       <label htmlFor="comment-body">{replyTo?"متن پاسخ":"دیدگاه شما"}</label>
       <textarea id="comment-body" value={comment} onChange={e=>setComment(e.target.value)} minLength={10} maxLength={2000} required rows={4} placeholder="نظر یا تجربه مرتبط خود را بنویسید…"/>
       <button type="submit" disabled={busy}>{busy?"در حال ثبت…":replyTo?"ارسال پاسخ برای بررسی":"ارسال دیدگاه برای بررسی"}</button>
