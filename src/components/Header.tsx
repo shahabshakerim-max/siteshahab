@@ -19,8 +19,8 @@ export default function Header(){
  return <><div className="topline"><div className="container topline-inner"><span>{en?"Practical AI for Hospitality, Hotels & Tourism":"مرجع فارسی هوش مصنوعی در هتلداری و گردشگری"}</span><div><Link href={en?"/en/about":"/about"}>{en?"About":"درباره ما"}</Link><Link href={en?"/en/contact":"/contact"}>{en?"Contact":"ارتباط با ما"}</Link></div></div></div>
  <header className="site-header"><div className="container nav-wrap">
  <Link href={en?"/en":"/"} className="brand" aria-label="Fardachi home" onClick={close}><span className="brand-mark">ف</span><span>فرداچی</span></Link>
- <button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label={open?"بستن منو":"باز کردن منو"} aria-expanded={open}>{open?<X/>:<Menu/>}</button>
- <nav className={open?"nav-links is-open":"nav-links"} aria-label={en?"Main navigation":"منوی اصلی"}>
+ <button className="mobile-toggle" type="button" onClick={()=>setOpen(!open)} aria-label={open?"بستن منو":"باز کردن منو"} aria-expanded={open} aria-controls="primary-navigation">{open?<X size={21}/>:<Menu size={21}/>}</button>
+ <nav id="primary-navigation" className={open?"nav-links is-open":"nav-links"} aria-label={en?"Main navigation":"منوی اصلی"}>
  <Link className="nav-home" href={en?"/en":"/"} onClick={close}><House size={15}/>{en?"Home":"خانه"}</Link>
  {groups.map((g,i)=><div className="nav-group" key={g.label} onMouseEnter={()=>setActive(i)} onMouseLeave={()=>setActive(-1)}>
  <div className="nav-group-heading"><Link href={g.href} onClick={close}>{g.label}</Link><button type="button" className="nav-group-toggle" aria-label={"نمایش زیرمنوی "+g.label} aria-expanded={active===i} onClick={()=>setActive(active===i?-1:i)}><ChevronDown size={14}/></button></div>
