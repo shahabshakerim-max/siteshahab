@@ -27,9 +27,9 @@ jobs:
       - name: Install upgraded dependency stack
         run: npm install --no-audit --no-fund
       - name: Migrate middleware convention to proxy
-        run: npx --yes @next/codemod@canary middleware-to-proxy .
+        run: npx --yes @next/codemod@canary middleware-to-proxy . --force
       - name: Migrate asynchronous request APIs
-        run: npx --yes @next/codemod@canary next-async-request-api .
+        run: npx --yes @next/codemod@canary next-async-request-api . --force
       - name: Lint with ESLint 10
         run: npm run lint
       - name: Production build with Next.js 16

@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   lockfile-and-quality:
-    if: ${{ github.actor != 'github-actions[bot]' && (github.event_name != 'push' || github.event.head_commit.message != 'fix: trigger Next.js 16 and ESLint 10 migration') }}
+    if: ${{ github.actor != 'github-actions[bot]' && (github.event_name != 'push' || !contains(github.event.head_commit.message, 'Next.js 16 and ESLint 10 migration')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
