@@ -41,3 +41,15 @@ Use `.agents/skills/design-taste-frontend/SKILL.md` and `.agents/skills/web-inte
 - Taste Skill: https://github.com/Leonxlnx/taste-skill
 - Awesome Design: https://github.com/gztchan/awesome-design
 - Playwright: https://playwright.dev/
+
+## Fardachi mission and non-negotiable content gate
+- The only primary mission is teaching evidence-based, practical AI applications in hospitality, hotels, restaurants, travel and tourism. General AI content is allowed only when it directly enables one of those applications.
+- Never invent a course, method, use case, case study, result, citation, deployment, statistic, image or product capability. If evidence is unavailable, state that clearly or do not publish.
+- Before adding any topic, verify an academic/scientific or authoritative technical foundation, then separately verify whether and where it has been discussed, researched, piloted or deployed. Label the evidence level precisely; a vendor announcement is not independent proof of operational success.
+- Every tutorial must start at zero and provide reproducible, numbered steps, exact UI navigation where applicable, required tools/accounts/data, copyable example inputs, expected outputs, hospitality-specific examples, human review, failure handling, KPIs, risks and primary references.
+- Link specialist terms to the site's glossary or canonical explainer on first meaningful use. Verify every internal and external destination before publishing.
+- Use relevant, licensed, credited photos, diagrams, interface captures and documented demo videos. Never depict generated/stock media as proof of a real deployment.
+- Apply BRAND_BOOK.md and DESIGN_SYSTEM.md consistently. The site should feel calm and welcoming: simple navigation, short clear copy, readable typography, generous spacing, accessible controls, and excellent mobile and desktop behavior.
+- Discussion belongs to the specific article/lesson/project. Public submissions must be moderated, escaped, validated server-side, rate-limited and protected against spam; only approved comments are public. Never expose admin credentials or pending content.
+- For every substantial content or UI change, verify the live links, images, responsive layout, accessibility, performance and relevant security controls.
+- Detailed editorial acceptance criteria: SEO_EDITORIAL_POLICY.md sections 11–15.
