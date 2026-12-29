@@ -2,6 +2,10 @@ name: Next.js 16 and ESLint 10 migration
 on:
   push:
     branches: [mail]
+    paths:
+      - package.json
+      - eslint.config.mjs
+      - .github/workflows/next16-migration.yml
 permissions:
   contents: write
 concurrency:
@@ -9,7 +13,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   migrate-and-verify:
-    if: ${{ github.actor != 'github-actions[bot]' && contains(github.event.head_commit.message, 'Next.js 16 and ESLint 10 migration') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
