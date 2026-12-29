@@ -1318,3 +1318,55 @@ main img{-webkit-user-drag:none;user-drag:none}
 @media(max-width:1050px){.site-header .nav-links{gap:7px!important}.site-header .nav-group-heading>a{font-size:11px!important;padding-inline:5px!important}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:800px){.site-header .nav-wrap{flex-wrap:wrap!important}.site-header .nav-links{display:none!important;position:absolute!important;top:100%!important;right:0!important;left:0!important;z-index:60!important;padding:14px 20px 20px!important;background:#082c4e!important;border-top:1px solid #ffffff20!important;box-shadow:0 18px 35px rgba(0,0,0,.2)!important}.site-header .nav-links.is-open{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important}.site-header .nav-group{height:auto!important;display:block!important;border-bottom:1px solid #ffffff20!important}.site-header .nav-group-heading{min-height:48px!important;justify-content:space-between!important}.site-header .nav-group-heading>a{font-size:13px!important}.site-header .nav-dropdown{position:static!important;display:none!important;min-width:0!important;border:0!important;border-radius:10px!important;box-shadow:none!important;margin:0 0 10px!important}.site-header .nav-dropdown.show,.site-header .nav-group:focus-within .nav-dropdown{display:grid!important}.site-header .nav-home{min-height:45px!important}.site-header .nav-actions{margin-right:auto!important}.news-row.news-row-visual{grid-template-columns:1fr!important;gap:12px!important}.news-row-visual .news-thumb{width:100%!important;height:190px!important}.news-row-visual .news-index{display:none!important}}
 @media(max-width:560px){.stats-grid{grid-template-columns:1fr!important}.stats-grid>.stats-card{min-height:0!important;padding:19px!important}.stats-grid>.stats-card strong{font-size:17px!important}.site-header .nav-actions .login-link{display:none!important}.news-content h2{font-size:17px!important}.news-content .news-summary-full{font-size:13px!important}}
+
+
+/* Academic hotel management knowledge map */
+.hotel-map-page{max-width:1240px}
+.hotel-map-page .page-intro{max-width:900px;margin:0 auto 30px;text-align:center}
+.hotel-map-page .page-intro h1{font-size:clamp(30px,4vw,48px);line-height:1.55;color:#123d59}
+.hotel-map-page .page-intro p{font-size:15px;line-height:2.2;color:#637986}
+.hotel-map-note{padding:20px 24px;border:1px solid #e6d9bb;border-right:4px solid #b89a65;border-radius:12px;background:#fbf8f1;margin:24px 0 34px}
+.hotel-map-note b{color:#193f58}.hotel-map-note p{margin:8px 0 0;color:#526b79;line-height:2}
+.hotel-map-foundations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:30px 0 54px}
+.hotel-map-foundations>div{grid-column:1/-1}.hotel-map-foundations h2,.hotel-map-heading h2{margin:5px 0;color:#123d59;font-size:26px}
+.hotel-map-foundations article,.hotel-crosscut-grid article{padding:18px;border:1px solid #e2e9ed;border-radius:12px;background:#fff}
+.hotel-map-foundations article b,.hotel-crosscut-grid article b{color:#15425d;font-size:14px}
+.hotel-map-foundations article p,.hotel-crosscut-grid article p{margin:8px 0 0;color:#627783;font-size:12px;line-height:2}
+.hotel-map-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:42px 0 22px}
+.hotel-map-heading>div>p{margin:7px 0 0;color:#657b88;font-size:13px}
+.hotel-map-heading>a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:#08717b;font-weight:800;font-size:12px}
+.hotel-department-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hotel-department-card{min-width:0;padding:24px;border:1px solid #e0e8ed;border-radius:16px;background:linear-gradient(180deg,#fff,#fbfcfd);box-shadow:0 7px 24px rgba(11,48,70,.045);scroll-margin-top:100px}
+.hotel-department-top{display:flex;align-items:center;justify-content:space-between;color:#b29259}
+.hotel-department-top span{font-size:12px;font-weight:900;letter-spacing:1px}
+.hotel-department-card h3{margin:13px 0 3px;color:#123d59;font-size:21px;line-height:1.7}
+.hotel-department-card>small{color:#8a9aa3;font-size:10px;letter-spacing:.3px}
+.hotel-department-card>p{color:#566e7b;font-size:13px;line-height:2.1;margin:12px 0 18px}
+.hotel-department-card h4{font-size:13px;color:#183f59;margin:0 0 8px}
+.hotel-department-card ul{margin:0;padding:0 20px 0 0;columns:2;column-gap:28px}
+.hotel-department-card li{break-inside:avoid;color:#526b78;font-size:12px;line-height:2.15;padding:2px 0}
+.hotel-ai-application{margin-top:18px;padding:14px 16px;border-radius:10px;background:#eef5f6;border:1px solid #deeaec}
+.hotel-ai-application b{font-size:12px;color:#0d6672}
+.hotel-ai-application p{margin:6px 0 0;color:#49636f;font-size:12px;line-height:2.1}
+.hotel-department-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hotel-department-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #dce7eb;border-radius:8px;color:#075b83;font-size:11px;font-weight:700}
+.hotel-department-links a:hover{background:#edf5f7}
+.hotel-crosscut{margin:58px 0;padding:34px;border-radius:18px;background:#082f4c;color:#fff}
+.hotel-crosscut h2{font-size:25px;margin:8px 0 22px}
+.hotel-crosscut .eyebrow{color:#d6bd8e}
+.hotel-crosscut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.hotel-crosscut-grid article{background:#ffffff0b;border-color:#ffffff20}
+.hotel-crosscut-grid article b{color:#f3dfb9}.hotel-crosscut-grid article p{color:#d2e0e7}
+.hotel-map-article-links{margin:50px 0}
+.hotel-map-article-links>div{margin-bottom:20px}
+.hotel-map-article-links h2,.hotel-map-sources h2{font-size:25px;color:#153f5a;margin:5px 0}
+.hotel-map-article-links>div p,.hotel-map-sources>p{color:#627986;font-size:13px;line-height:2}
+.hotel-map-article-links>a{display:grid;gap:5px;padding:15px 4px;border-bottom:1px solid #e3eaee}
+.hotel-map-article-links>a span,.hotel-map-article-links>a small{font-size:11px;color:#7a8d97;line-height:1.9}
+.hotel-map-article-links>a b{font-size:14px;color:#17445f}
+.hotel-map-sources{padding:28px;border:1px solid #e0e8ed;border-radius:16px;background:#f8fafb}
+.hotel-map-sources ul{padding-right:20px;margin-bottom:0}
+.hotel-map-sources li{font-size:12px;line-height:2.3;color:#526b78}
+.hotel-map-sources a{color:#075b91;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.hotel-map-foundations{grid-template-columns:repeat(2,minmax(0,1fr))}.hotel-department-grid{grid-template-columns:1fr}.hotel-crosscut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hotel-map-page .page-intro{text-align:right}.hotel-map-foundations{grid-template-columns:1fr}.hotel-map-heading{align-items:flex-start;flex-direction:column}.hotel-department-card{padding:18px}.hotel-department-card h3{font-size:18px}.hotel-department-card ul{columns:1}.hotel-crosscut{padding:22px}.hotel-crosscut-grid{grid-template-columns:1fr}.hotel-map-sources{padding:19px}}
