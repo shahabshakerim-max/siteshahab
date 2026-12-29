@@ -109,3 +109,13 @@
 - npm audit در Vercel: `found 0 vulnerabilities`.
 - هشدار سازگاری باقی‌مانده: نسخه‌های فعلی `eslint-plugin-import@2.32.0`, `eslint-plugin-jsx-a11y@6.10.2` و `eslint-plugin-react@7.37.5` که از طریق `eslint-config-next` نصب می‌شوند، هنوز در peerDependencies خود ESLint 10 را اعلام نکرده‌اند. npm در نصب هشدار peer می‌دهد؛ اما `npm ci`، ESLint 10، Build و تست‌های مرورگری در CI همگی موفق بوده‌اند. این مورد باید تا انتشار نسخه‌های upstream با peer range رسمی ESLint 10 رصد شود؛ از fork یا override اجباری و تأییدنشده استفاده نشد.
 - Node engine در این commit به `^22.13.0` محدود شد تا Vercel هشدار ارتقای خودکار به majorهای آتی را ندهد. lockfile و CI باید برای همین اصلاح دوباره اجرا شوند؛ سپس Production deployment از آخرین commit شاخه `mail` انجام و alias بررسی شود.
+
+
+### تأیید نهایی Production پس از تثبیت Node 22 — ۲۰۲۶-۱۲-۲۹
+- شاخه `mail`؛ آخرین commit کد و lockfile منتشرشده: `dfb481ff9f086a1acd74bd6f29429ac59705813c`. هیچ تغییری روی `main` یا merge انجام نشد.
+- Node engine به `^22.13.0` محدود شد؛ Vercel Node 22.x را انتخاب کرد و هشدار auto-upgrade به majorهای آتی حذف شد.
+- GitHub Actions run `52599629430` برای همین تغییرات: lockfile، `npm ci`، audit، lint، build و Playwright همگی موفق؛ E2E برابر ۱۷ passed و ۱ skipped.
+- Vercel Production deployment نهایی: `dpl_9LuwrnBT2YSpdniE9B1BDbBW8qZ8`، وضعیت `READY`، `aliasError=null` و alias شامل `siteshahab.vercel.app`. نسخه Next.js در Build برابر `16.5.3`؛ ۳۲۰ مسیر صفحه تولید شد؛ Proxy در گزارش Build شناسایی شد.
+- Vercel نصب را با `npm ci` انجام داد؛ `npm audit` برابر صفر آسیب‌پذیری بود. هشدار Node engine دیگر دیده نشد.
+- هشدار peer dependency مربوط به سه افزونه قدیمی ESLint که از `eslint-config-next` می‌آیند همچنان در npm وجود دارد؛ نسخه‌های فعلی آن‌ها هنوز ESLint 10 را در محدوده peer اعلام نکرده‌اند. به‌جای fork یا override غیررسمی، این مورد به‌عنوان سازگاری upstream در backlog باقی می‌ماند. تست واقعی ESLint 10، Build و E2E موفق‌اند.
+- Commit بعدی این دفتر ثبت صرفاً مستندات است و نیاز به Deploy ندارد.
