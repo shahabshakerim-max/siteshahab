@@ -161,4 +161,6 @@
 - `src/app/software/page.tsx`: کارت سیکاس در «نرم‌افزارهای بومی هتلداری» از دسته سامانه رزرو سفر به PMS بومی اصلاح شد. توضیحات بر اساس صفحه رسمی cycass.com درباره فرانت‌آفیس، رزرو، محصولات مکمل، API و به‌روزرسانی خودکار تنظیم شد.
 - `src/app/globals.css`: overrideهای متناقض قدیمی نوار لوگو خنثی و استایل نوار خودکار/قابل کشیدن تثبیت شد.
 - منبع رسمی سیکاس بررسی شد: `https://cycass.com/`؛ ادعای شرکت درباره نرم‌افزار مسافر، محصولات مکمل و API در صفحه رسمی درج شده است.
-- Build/Deploy و QA مرورگری این نوبت هنوز در انتظار بررسی است؛ هیچ ادعای تأیید دیداری یا تعاملی ثبت نمی‌شود.
+- Vercel Production deployment: `dpl_B8qr8bVT3pobJh7UUQbxk5DyHtaX`؛ وضعیت `READY`؛ alias اصلی `siteshahab.vercel.app` متصل و `aliasError=null`؛ commit منتشرشده `4ee25dd2569e90fda5e117545df628dafee76d37`.
+- Build Vercel موفق: TypeScript تأیید شد و ۳۲۰ صفحه استاتیک در مرحله تولید آغاز شد؛ Build Completed و Deploy outputs انجام شد. GitHub Actions run `52605230517`: install، audit و lint موفق؛ مرحله build و browser smoke tests هنگام آخرین بررسی هنوز در جریان/صف بودند.
+- QA دیداری/تعاملی مرورگر برای بارگذاری لوگوهای خارجی و drag با ماوس/لمس هنوز انجام نشده است؛ بنابراین ظاهر نهایی و صحت تک‌تک لوگوهای خارجی را تأییدشده اعلام نکن.
