@@ -1098,3 +1098,12 @@ ROI = بازده سرمایه‌گذاری
 - تست مرورگر CI صفحه جزئیات فارسی و انگلیسی و کنترل‌های privacy/escalation/human approval را پوشش داده است. ابزار web reader در این نشست نتوانست URLهای عمومی سایت را باز کند؛ QA بصری مستقل از طریق مرورگر عمومی ادعا نمی‌شود.
 - Vercel build هشدار قبلی peer dependency بین ESLint 10.17.0 و پلاگین‌های وابسته به eslint-config-next را تکرار کرد؛ build و CI موفق‌اند، اما ارتقای هماهنگ ESLint/pluginها همچنان backlog فنی است. Vercel حین build فایل tsconfig را در محیط موقت تنظیم کرد؛ فایل مخزن در این تغییرات commit نشده است.
 - فقط `mail` تغییر کرد؛ `main` روی SHA قبلی `bf902390c5e2150ccab4b4f2bb6e02435d67ac90` باقی ماند؛ PR #34 باز و merge نشده. هیچ سرویس پولی، خرید یا شارژ انجام نشد. Production deployment به معنی لانچ عمومی نیست.
+
+
+## پروژه هشتم — مرکز هوشمند عملیات و تصمیم‌یار یکپارچه هتل (2027-01-01)
+- راهنمای دوزبانه `hotel-ai-operations-center` در `src/lib/project-guides.ts` و `src/lib/english-parity.ts` افزوده شد؛ مسیرهای فارسی و انگلیسی از فهرست‌های اصلی پروژه تغذیه می‌شوند.
+- دامنه: KPI dictionary، ingestion فقط‌خواندنی، data lineage/freshness، dashboard تجمیعی، baseline و پیش‌بینی زمانی، anomaly alerts، evidence-linked summaries و چرخه اقدام با تأیید انسانی.
+- blueprint شامل workflow ده‌مرحله‌ای، payload نمونه، prompt، شش آزمون پذیرش، پایلوت ۶ تا ۸ هفته‌ای، integration notes و ROI است.
+- guardrails: نسخه اول CSV/read-only؛ بدون write-back به PMS/POS/CRM/HRIS/CMMS، بدون تغییر نرخ/موجودی/شیفت/رزرو/وضعیت اتاق؛ داده هویتی مهمان و امتیاز فردی کارکنان حذف؛ رخداد ایمنی/امنیت/سلامت/آزار/تبعیض فوراً به انسان ارجاع؛ هر هشدار باید منبع، زمان، اطمینان و مالک داشته باشد.
+- محتوا blueprint آموزشی است و ادعای اتصال زنده، داشبورد عملیاتی واقعی یا اجرای پایلوت در هتل ندارد. ابزار و API جدید یا سرویس پولی خریداری نشده است.
+- تست E2E دوزبانه برای freshness، read-only و human approval اضافه شد؛ نتیجه CI و deployment پس از اجرا ثبت می‌شود.
