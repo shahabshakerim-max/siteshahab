@@ -510,3 +510,12 @@
 - Vercel Production deployment: `dpl_EUz182GfBK375CvCTPQZ7n6Tj2y6`؛ source branch `mail` و SHA بالا؛ Build Completed در ۳۲ ثانیه؛ وضعیت READY؛ alias شامل `siteshahab.vercel.app`؛ `aliasError=null`.
 - Route manifest خروجی Build مسیر `/projects/hotel-demand-pricing` را تأیید کرد. web reader نتوانست URLهای فارسی/انگلیسی دامنه را مستقیماً باز کند؛ بنابراین QA بصری مستقل Production انجام‌شده اعلام نمی‌شود. آزمون‌های E2E هر دو زبان موفق‌اند.
 - هیچ هزینه، خرید، اشتراک یا شارژ خارجی انجام نشد؛ فقط branch `mail` تغییر کرد؛ `main` و PR #34 دست‌نخورده‌اند. این انتشار به معنی لانچ عمومی سایت نیست.
+
+
+### ۲۰۲۶-۱۲-۳۱ — راهنمای بازاریابی و فروش هوشمند هتل
+- پروژه `hotel-ai-marketing-sales` در دو زبان به `src/lib/project-guides.ts` و `src/lib/english-parity.ts` افزوده شد.
+- موضوعات: قیف رزرو مستقیم، first-party data، رضایت و suppression، segment غیرحساس، lead scoring، AI content drafts، آزمایش کنترل‌شده، UTM و انتساب، درآمد خالص و حاشیه مشارکت.
+- blueprint ده‌مرحله‌ای، نمونه JSON، prompt، ده آزمون پذیرش، پایلوت شش‌هفته‌ای، integration notes و ROI formula اضافه شد.
+- guardrails: ارسال/فعال‌سازی کمپین، اعمال تخفیف و تغییر نرخ خودکار ممنوع؛ رضایت و opt-out اجباری؛ ویژگی حساس و جانشین تبعیض‌آمیز ممنوع؛ last-click اثبات علیت نیست؛ تأیید انسانی الزامی.
+- تست E2E دوزبانه برای صفحه و کنترل‌های کمپین اضافه شد. نتیجه CI و deployment پس از اجرا ثبت می‌شود.
+- فقط branch `mail` مجاز است؛ `main` و PR #34 دست‌نخورده می‌مانند؛ هیچ سرویس پولی، خرید، اشتراک یا شارژی استفاده نمی‌شود.
