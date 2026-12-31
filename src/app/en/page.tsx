@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowRight,BookOpen,BrainCircuit,GraduationCap,Newspaper,Blocks,Building2,ChartNoAxesCombined,ShieldCheck,Wrench,Workflow,Lightbulb} from "lucide-react";
+import {ArrowRight,BookOpen,BrainCircuit,GraduationCap,Newspaper,Blocks,Building2,ChartNoAxesCombined,ShieldCheck,Wrench,Workflow} from "lucide-react";
 import {englishCourses,englishSectors} from "@/lib/english-content";
-import {hotelBrands,sectorMedia,articleMedia,projectMedia} from "@/lib/editorial-media";
+import {hotelBrands,articleMedia} from "@/lib/editorial-media";
 
 export const metadata={title:"Fardachi | AI for Hospitality, Hotels & Tourism",description:"Evidence-led education, research, news and practical AI implementation for hotels, restaurants and tourism businesses.",alternates:{canonical:"/en"}};
 
