@@ -2,7 +2,9 @@ import type {MetadataRoute} from "next";
 import {courses} from "@/lib/data";
 import {industryArticles,sectorGuides} from "@/lib/industry-data";
 import {projectGuides} from "@/lib/project-guides";
-import {terms} from "@/lib/glossary";\nimport {englishCourses,englishSectors} from "@/lib/english-content";\nimport {englishArticles,englishProjects,englishTerms} from "@/lib/english-parity";
+import {terms} from "@/lib/glossary";
+import {englishCourses,englishSectors} from "@/lib/english-content";
+import {englishArticles,englishProjects,englishTerms} from "@/lib/english-parity";
 const siteUrl="https://siteshahab.vercel.app";
 const heroImage=siteUrl+"/fardachi-hotel-hero.webp";
 export default function sitemap():MetadataRoute.Sitemap{
