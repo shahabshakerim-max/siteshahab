@@ -143,3 +143,26 @@ test("English assistant and sign-in pages use English interfaces", async ({ page
   await expect(page.getByText("Sign in with email")).toBeVisible();
   await expect(page.getByText("Create an account")).toBeVisible();
 });
+
+
+test("public form APIs validate input and silently discard honeypot submissions", async ({ request }) => {
+  const supportBot = await request.post("/api/support", { data: { website: "https://spam.example" } });
+  expect(supportBot.status()).toBe(200);
+  expect((await supportBot.json()).success).toBe(true);
+
+  const newsletterBot = await request.post("/api/newsletter", { data: { website: "https://spam.example" } });
+  expect(newsletterBot.status()).toBe(200);
+
+  const invalidSupport = await request.post("/api/support", { data: { name: "A", email: "invalid", question: "short" } });
+  expect(invalidSupport.status()).toBe(400);
+
+  const invalidNewsletter = await request.post("/api/newsletter", { data: { email: "invalid", consent: false } });
+  expect(invalidNewsletter.status()).toBe(400);
+});
+
+test("Persian and English software cards render a brand image or accessible fallback", async ({ page }) => {
+  await page.goto("/software");
+  await expect(page.locator(".software-directory-logo img, .software-directory-logo [role=img]")).toHaveCount(36);
+  await page.goto("/en/software");
+  await expect(page.locator(".software-logo img, .software-logo [role=img]")).toHaveCount(36);
+});
