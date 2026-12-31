@@ -12,9 +12,11 @@ const faGroups=[
  {label:"فناوری و ابزارها",href:"/software",items:[["نرم‌افزارهای هتلداری و PMS","/software"],["پلاگین‌ها و اتصال‌های هوشمند","/software#plugins"],["CRM و ابزارهای بازاریابی","/crm"],["ماشین‌حساب‌های هتل","/calculations"],["دستیار هوشمند","/assistant"]]}
 ];
 const enGroups=[
- {label:"Industry",href:"/en/industry",items:[["All applications","/en/industry"],["Guest experience","/en/industry#guest-experience"],["Hotel operations","/en/industry#hotel-operations"],["Revenue management","/en/industry#revenue-management"],["Food & beverage","/en/industry#restaurant-fnb"]]},
- {label:"Knowledge & News",href:"/en/knowledge",items:[["Articles & research","/en/knowledge"],["News","/en/news"],["Projects","/en/projects"],["Glossary","/en/glossary"]]},
- {label:"Learn & Tools",href:"/en/software",items:[["Hotel software and tools","/en/software"],["Plugins and integrations","/en/software#integrations"],["AI implementation projects","/en/projects"],["Courses","/en/courses"],["AI assistant","/en/assistant"]]}
+ {label:"Industry Applications",href:"/en/industry",items:[["AI applications map","/en/industry"],["Hotel management knowledge map","/en/hotel-management"],["Front office & guest experience","/en/industry#guest-experience"],["Housekeeping & hotel operations","/en/industry#hotel-operations"],["Food & beverage","/en/industry#restaurant-fnb"],["Revenue management & pricing","/en/industry#revenue-management"],["Destination marketing","/en/industry#destination-marketing"]]},
+ {label:"Learning & Skills",href:"/en/courses",items:[["Foundation learning paths","/en/courses"],["Hospitality software directory","/en/software"],["Digital marketing & SEO","/en/industry#marketing"],["CRM & guest loyalty","/en/industry#guest-experience"],["APIs & workflow automation","/en/software#integrations"],["Step-by-step projects","/en/projects"]]},
+ {label:"Research & Insights",href:"/en/knowledge",items:[["Articles & academic research","/en/knowledge"],["Projects & case studies","/en/projects"],["Hospitality glossary","/en/glossary"],["Hotel management knowledge map","/en/hotel-management"]]},
+ {label:"News & Media",href:"/en/news",items:[["Iran & global industry news","/en/news"],["Technology & industry analysis","/en/knowledge"],["Specialist newsletter","/en/newsletter"]]},
+ {label:"Technology & Tools",href:"/en/software",items:[["Hotel software & PMS","/en/software"],["Plugins & smart integrations","/en/software#integrations"],["CRM & marketing tools","/en/industry#guest-experience"],["Hotel management calculators","/en/calculations"],["AI assistant","/en/assistant"]]}
 ];
 
 export default function Header(){
