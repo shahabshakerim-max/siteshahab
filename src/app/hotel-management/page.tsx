@@ -41,19 +41,19 @@ const departmentArticleMap:Record<string,string[]>={
 };
 
 const departmentGuideMap:Record<string,string[]>={
-"01":["hotel-operations"],
-"02":["guest-experience"],
+"01":["hotel-ai-governance"],
+"02":["front-office-ai","guest-experience"],
 "03":["hotel-operations"],
 "04":["restaurant-fnb"],
 "05":["destination-marketing"],
 "06":["revenue-management"],
-"07":["hotel-operations"],
-"08":["hotel-operations"],
+"07":["hotel-finance-ai"],
+"08":["hotel-hr-ai"],
 "09":["hotel-operations"],
-"10":["hotel-operations"],
-"11":["hotel-operations"],
-"12":["destination-marketing"],
-"13":["guest-experience"],
+"10":["hotel-security-ai"],
+"11":["hospitality-data-ai"],
+"12":["hotel-events-ai","destination-marketing"],
+"13":["hotel-wellness-ai","guest-experience"],
 "14":["smart-destination","destination-marketing"]
 };
 
