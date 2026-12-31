@@ -1107,3 +1107,12 @@ ROI = بازده سرمایه‌گذاری
 - guardrails: نسخه اول CSV/read-only؛ بدون write-back به PMS/POS/CRM/HRIS/CMMS، بدون تغییر نرخ/موجودی/شیفت/رزرو/وضعیت اتاق؛ داده هویتی مهمان و امتیاز فردی کارکنان حذف؛ رخداد ایمنی/امنیت/سلامت/آزار/تبعیض فوراً به انسان ارجاع؛ هر هشدار باید منبع، زمان، اطمینان و مالک داشته باشد.
 - محتوا blueprint آموزشی است و ادعای اتصال زنده، داشبورد عملیاتی واقعی یا اجرای پایلوت در هتل ندارد. ابزار و API جدید یا سرویس پولی خریداری نشده است.
 - تست E2E دوزبانه برای freshness، read-only و human approval اضافه شد؛ نتیجه CI و deployment پس از اجرا ثبت می‌شود.
+
+
+### تأیید نهایی پروژه هشتم — مرکز هوشمند عملیات هتل (2027-01-01)
+- commit نهایی کد/تست: `040fae96ce840c85e91e85f07b73a6a6de7978d8` روی `mail`.
+- CI نهایی GitHub Actions run `53049497819`: موفق؛ npm audit صفر آسیب‌پذیری، lint و production build موفق، Chromium و Playwright موفق؛ ۹۸ passed و ۲ skipped در ۵۸٫۵ ثانیه. اجرای قبلی به علت selectorهای تکراری در DOM واکنش‌گرا شکست خورد؛ locatorها اصلاح و اجرای نهایی سبز شد.
+- Vercel Production deployment `dpl_AxqJPjYfjQCChhJ9i3Hg8TRa6Dvx`: source branch `mail` و SHA دقیق بالا؛ `READY`؛ alias اصلی `siteshahab.vercel.app` در فهرست aliasها تأیید و `aliasError=null`؛ ۴۲۶ صفحه ایستا تولید شد.
+- E2E هر دو صفحه فارسی و انگلیسی را روی desktop و mobile بررسی کرد. web reader نتوانست URLهای عمومی را باز کند؛ بنابراین QA بصری مستقل Production انجام‌شده اعلام نمی‌شود.
+- هشدار peer dependency بین ESLint 10.17.0 و پلاگین‌های وابسته به eslint-config-next همچنان در npm/Vercel دیده می‌شود؛ lint/build و audit موفق‌اند و این debt فنی برای ارتقای هماهنگ نسخه‌ها باز می‌ماند. Vercel در محیط build تغییرهای خودکار tsconfig را گزارش کرد؛ فایل مخزن در این کار commit نشد.
+- فقط شاخه `mail` تغییر کرد؛ `main` و PR #34 merge نشدند؛ هزینه پولی صفر. انتشار Production به معنی لانچ عمومی سایت نیست.
