@@ -30,7 +30,8 @@ const pluginItems=[
 ["Slack","Team coordination","Route operational conversations and notifications between front desk, housekeeping, maintenance and food-and-beverage teams.","https://slack.com/","https://www.google.com/s2/favicons?domain=slack.com&sz=128"],
 ["Supermetrics","Marketing analytics","Collect advertising, social, GA4 and Search Console data to assess hotel campaign performance; booking data needs an authorised integration.","https://supermetrics.com/","https://www.google.com/s2/favicons?domain=supermetrics.com&sz=128"],
 ["Canva","Content and design","Prepare menus, guest guides, destination content, brochures, presentations and social-media assets for hospitality teams.","https://www.canva.com/","https://www.google.com/s2/favicons?domain=canva.com&sz=128"],
-["TinyFish","Web research","Research public competitor pages and published hotel information; it does not provide hidden access to booking systems.","https://tinyfish.ai/","https://www.google.com/s2/favicons?domain=tinyfish.ai&sz=128"],
+["Make","Visual workflow automation","Connect forms, messaging, CRM and approved AI tools through multi-step workflows with human approval for sensitive actions.","https://www.make.com/","https://www.google.com/s2/favicons?domain=make.com&sz=128"],
+["n8n","API and AI workflow automation","Build controlled workflows connecting APIs, databases and AI services; protect credentials and use least-privilege access.","https://n8n.io/","https://www.google.com/s2/favicons?domain=n8n.io&sz=128"],
 ["Firecrawl","Web content extraction","Retrieve and structure public hotel, destination, policy and official-source information while respecting site terms and privacy.","https://www.firecrawl.dev/","https://www.google.com/s2/favicons?domain=firecrawl.dev&sz=128"]
 ];
 const domesticItems=[
