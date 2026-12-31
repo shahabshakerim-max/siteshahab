@@ -313,3 +313,16 @@
 - تست مرورگر واقعی روی دامنه اصلی هنوز انجام نشده است. تست‌های Playwright جدید ثبت شده‌اند اما اجرای موفق آن‌ها هنوز تأیید نشده است. بنابراین برابری ساختاری و مسیرها توسعه یافته، ولی تکمیل QA نهایی منوط به Build موفق و اجرای تست‌هاست.
 - مواردی که نیازمند بازبینی نهایی‌اند: ترتیب زمانی دقیق خبرهای ایران، ترجمه/منابع بعضی مقاله‌ها، تجربه بصری در موبایل، لینک‌های تغییر زبان برای مسیرهای خاص و صحت ارسال واقعی فرم‌ها در محیط Production.
 - Commitهای مهم این مرحله: `37c95b6215a331a3a3e6539cbf45673dfacfcc6e`, `f828149ed4f852c45d829b0a4e6ad0ed680a110a`, `b1925ab709ce81da27ece3810a155dbe4d8c3ef5`, `0914e3877583dcbf98d05904c9c6b939b7b910d1`, `d311fcee3f06e281fb1bdb118832ff293a5a38b2`, `9e219b030f028c9310aa2cf3c00c80763a46c3a3`, `f310b83ceb9d0f1431d2f861e38f6773b5a834a8`, `54530742bcd8b7ee3df5d2ffcc5fe09b39218dda`, `7ffed20e57ef68421a01614b680779cb36538aef`, `fc02ffd2b90f92732b814824a3e6b49d5333f0a4`, `ee7f3a604712c0832c4228de460241cbb316db4b`.
+
+
+### ۲۰۲۶-۱۲-۳۱ — نتیجه انتشار و وضعیت QA نسخه انگلیسی
+- آخرین Build نهایی Production: deployment `dpl_D92riVVyGnpu7AfvBeHBLbz6xrov`، وضعیت `READY`، commit برنامه `5c5d273cac39f061214b78fea9fdef232acb21c0`، branch `mail`.
+- دامنه اصلی `siteshahab.vercel.app` در پاسخ `list_deployment_aliases` برای همین deployment تأیید شد. `open_deployments` نیز آن را آخرین Production deployment با وضعیت READY ثبت کرد.
+- Build: Next.js 16.5.3، کامپایل موفق، TypeScript موفق در ۸.۶ ثانیه، ۴۰۲ صفحه ایستا/پویا تولید شد، Build Completed in 37s و npm audit: صفر آسیب‌پذیری.
+- دو Build پیشین شکست خوردند: یکی به‌دلیل تعریف ناقص `detail` در ۲۵ گام پروژه و دیگری به‌دلیل newline escapeهای ناخواسته در API و Sitemap. همه خطاهای مشاهده‌شده اصلاح و Build نهایی موفق شد.
+- QA زنده: ابزار وب و درخواست مستقیم شبکه در این محیط به دامنه Vercel دسترسی نداشتند (خطای دسترسی/نام‌یابی). بنابراین بررسی DOM، تصاویر، موبایل و تعامل فرم‌ها روی دامنه Production انجام نشده است.
+- تست‌های Playwright برای مسیرهای فارسی و انگلیسی، ۳۶ کارت نرم‌افزار، مسیر redirect پلاگین، جزئیات مقاله/پروژه/واژه‌نامه/صنعت، فرم‌ها، دستیار و ورود در `tests/e2e/site-smoke.spec.ts` ثبت شده‌اند؛ اجرای آن‌ها در این نشست تأیید نشده است.
+- Workflow `.github/workflows/site-check.yml` برای اجرای کیفیت و Playwright در pushهای branch `mail` و نیز اجرای دستی تنظیم شد. برای commit workflow با SHA `010e65498abe05914332e7b2abf10d252b4bdd82` هیچ run در GitHub Actions گزارش نشد؛ احتمالاً اتصال GitHub اجرا را آغاز نکرده یا run هنوز ثبت نشده است. ادعای تست Playwright موفق مجاز نیست.
+- Commit log قبلی: `e04fc678a51771e4fca97e3bda81f074cce3892a`. Commitهای تکمیلی پس از آن: `283587aedfcca3462c0ad93291ed7c245073e2bb`, `39ea8feec46b1e7cb4efda27110ec643898cc5ce`, `be72d23753ddc4e268ea458f2660892c17a4d540`, `acf3568eb0b882c1e056444c1e118dd58709a7c9`, `5c5d273cac39f061214b78fea9fdef232acb21c0`, `010e65498abe05914332e7b2abf10d252b4bdd82`.
+- SHA فعلی branch هنگام ثبت: `010e65498abe05914332e7b2abf10d252b4bdd82`. آخرین deployment برنامه روی SHA `5c5d273...` است؛ commitهای بعدی فقط تنظیم workflow و ثبت log هستند و محتوای سایت را تغییر نمی‌دهند.
+- `main` و PR #34 همچنان خارج از محدوده تغییرات باقی ماندند.
