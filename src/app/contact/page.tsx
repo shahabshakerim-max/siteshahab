@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, Send, CheckCircle2, Building2, Handshake, Phone, ShieldCheck } from "lucide-react";
+import { Mail, Send, CheckCircle2, Handshake, Phone, ShieldCheck } from "lucide-react";
 
 const topics = [
   ["general", "تماس و پرسش عمومی"],
