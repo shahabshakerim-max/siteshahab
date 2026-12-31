@@ -253,7 +253,7 @@ test("hotel revenue management project includes a bilingual forecasting and pric
   await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
   await expect(page.getByText("snapshot رزرو و موجودی", { exact: false })).toBeVisible();
   await expect(page.getByText("هیچ نوشتن خودکار در PMS/CRS/OTA", { exact: false })).toBeVisible();
-  await expect(page.getByText("تبانی قیمت", { exact: false })).toBeVisible();
+  await expect(page.getByText("هماهنگی قیمت با رقبا", { exact: false })).toBeVisible();
   await page.goto("/en/projects/hotel-demand-pricing");
   await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
   await expect(page.getByText("rolling-origin temporal back-tests", { exact: false })).toBeVisible();
