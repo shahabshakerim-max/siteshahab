@@ -224,3 +224,13 @@ test("front-office AI project includes a bilingual technical blueprint and safet
   await expect(page.getByText("Proposed launch gate", { exact: false })).toBeVisible();
   await expect(page.getByText("Never decide live rates", { exact: false })).toBeVisible();
 });
+
+
+test("housekeeping AI project includes a bilingual operational blueprint", async ({ page }) => {
+  await page.goto("/projects/housekeeping-workload");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("اتاق خارج از سرویس یا دارای maintenance hold", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/housekeeping-workload");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("Do not create employee scores", { exact: false })).toBeVisible();
+});
