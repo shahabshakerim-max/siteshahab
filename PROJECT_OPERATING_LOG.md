@@ -529,3 +529,12 @@
 - تست E2E صفحه فارسی و انگلیسی بازاریابی در desktop و mobile اجرا و موفق شد. route manifest تولیدی شامل مسیرهای پروژه‌ها و /projects/hotel-demand-pricing بود؛ reader وب و شبکه محیط container نتوانستند دامنه را مستقیم resolve کنند، پس تست HTTP/بصری مستقل Production انجام‌شده ادعا نمی‌شود.
 - هشدار peer dependency بین ESLint 10.17.0 و پلاگین‌های eslint-config-next همچنان وجود دارد؛ lint/build موفق‌اند و audit آسیب‌پذیری صفر است. به‌عنوان مورد فنی باز برای ممیزی وابستگی ثبت شود.
 - هیچ خرید، اشتراک یا شارژی انجام نشد؛ فقط mail تغییر کرد؛ main و PR #34 دست‌نخورده‌اند.
+### ۲۰۲۶-۱۲-۳۱ — تثبیت وابستگی و انتشار نهایی پس از CI
+- بررسی هشدار ESLint: ESLint 10.17.0 با peer range فعلی eslint-plugin-import 2.32.0، eslint-plugin-jsx-a11y 6.10.2 و eslint-plugin-react 7.37.5 در eslint-config-next 16.5.3 ناسازگاری متادیتای peer دارد، اما lint و build روی CI موفق‌اند.
+- آزمایش pin موقت ESLint 9.39.5: CI run 53034035630 موفق، ۹۲ passed و ۲ skipped؛ اما npm نسخه 9.39.5 را deprecated/no longer supported اعلام کرد. بنابراین نسخه منسوخ نگه داشته نشد و ESLint 10.17.0 بازگردانده شد.
+- CI نهایی با ESLint 10.17.0 و lockfile متناظر: run 53034373223، conclusion=success؛ npm audit صفر آسیب‌پذیری؛ lint و production build موفق؛ Chromium و Playwright موفق؛ ۹۲ passed و ۲ skipped در ۳۵٫۶ ثانیه.
+- commit برنامه و lockfile: 2e640b23f604ebc2ec3bafec448ff44374ad496b روی branch mail.
+- Vercel Production deployment نهایی: dpl_5ExCbGRwpPgZvCvoeUPPCrsUhjfF؛ SHA دقیق بالا؛ Build Completed؛ readyState=READY؛ alias اصلی siteshahab.vercel.app و aliasError=null؛ ۴۲۰ صفحه ایستا تولید شد.
+- E2E صفحه بازاریابی در فارسی و انگلیسی روی desktop و mobile موفق است. دسترسی مستقیم web reader و container به دامنه به علت محدودیت DNS/network ممکن نشد؛ بنابراین QA HTTP/بصری مستقیم Production تأییدشده اعلام نمی‌شود.
+- هشدار peer dependency غیرمسدودکننده باقی است؛ راه‌حل امن بعدی، ارتقای هماهنگ Next.js و eslint-config-next به نسخه‌ای با پلاگین‌های پشتیبان ESLint 10 است، نه pin کردن ESLint 9 منسوخ.
+- هیچ هزینه یا اشتراک خارجی انجام نشد؛ فقط mail تغییر کرد؛ main و PR #34 دست‌نخورده‌اند.
