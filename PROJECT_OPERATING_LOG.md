@@ -519,3 +519,13 @@
 - guardrails: ارسال/فعال‌سازی کمپین، اعمال تخفیف و تغییر نرخ خودکار ممنوع؛ رضایت و opt-out اجباری؛ ویژگی حساس و جانشین تبعیض‌آمیز ممنوع؛ last-click اثبات علیت نیست؛ تأیید انسانی الزامی.
 - تست E2E دوزبانه برای صفحه و کنترل‌های کمپین اضافه شد. نتیجه CI و deployment پس از اجرا ثبت می‌شود.
 - فقط branch `mail` مجاز است؛ `main` و PR #34 دست‌نخورده می‌مانند؛ هیچ سرویس پولی، خرید، اشتراک یا شارژی استفاده نمی‌شود.
+
+### ۲۰۲۶-۱۲-۳۱ — رفع خطای E2E و انتشار پروژه بازاریابی و فروش هوشمند هتل
+- CI نخست run 53032485479 روی commit 20f14cac85649124386b98a0cb377757dd07d9ea: نصب، audit، lint و build موفق؛ ۹۰ تست passed و ۲ skipped، اما دو تست desktop/mobile به علت strict-mode violation در locator عمومی last-click شکست خوردند (۴ عنصر match می‌شدند).
+- بررسی لاگ نشان داد ایراد از selector تست بود، نه محتوای صفحه. assertion به page.locator("b").filter({ hasText: "فقط آمار last-click" }) تغییر کرد؛ فایل تغییرکرده فقط tests/e2e/site-smoke.spec.ts بود.
+- commit اصلاح تست: 1dd71aff6b850707704f634ff6e0d99a48a15744 روی mail.
+- CI نهایی run 53033446382: conclusion=success؛ npm ci، npm audit با ۰ آسیب‌پذیری، lint، production build، نصب Chromium و Browser smoke tests همگی موفق؛ ۹۲ passed و ۲ skipped در ۵۳٫۶ ثانیه.
+- Vercel deployment dpl_3cdruuWzU32GgLYqHbpVWrdzZ2nX: Production، branch mail، SHA 1dd71aff6b850707704f634ff6e0d99a48a15744، Build Completed در ۳۱ ثانیه، readyState=READY، alias اصلی siteshahab.vercel.app و aliasError=null. URL استقرار: https://siteshahab-1rncsyurc-shahabshakerim-7527.vercel.app.
+- تست E2E صفحه فارسی و انگلیسی بازاریابی در desktop و mobile اجرا و موفق شد. route manifest تولیدی شامل مسیرهای پروژه‌ها و /projects/hotel-demand-pricing بود؛ reader وب و شبکه محیط container نتوانستند دامنه را مستقیم resolve کنند، پس تست HTTP/بصری مستقل Production انجام‌شده ادعا نمی‌شود.
+- هشدار peer dependency بین ESLint 10.17.0 و پلاگین‌های eslint-config-next همچنان وجود دارد؛ lint/build موفق‌اند و audit آسیب‌پذیری صفر است. به‌عنوان مورد فنی باز برای ممیزی وابستگی ثبت شود.
+- هیچ خرید، اشتراک یا شارژی انجام نشد؛ فقط mail تغییر کرد؛ main و PR #34 دست‌نخورده‌اند.
