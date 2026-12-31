@@ -11,7 +11,7 @@ export default function Footer(){
  const encodedText=encodeURIComponent(shareText+" "+siteUrl);
  const groups=en?[
   {title:"Explore",links:[["Hotel AI applications","/en/industry"],["Articles & research","/en/knowledge"],["News & insights","/en/news"],["Projects","/en/projects"],["Courses","/en/courses"]]},
-  {title:"Tools & information",links:[["Hotel software","/en/software"],["Plugins & integrations","/en/plugins"],["About Fardachi","/en/about"],["Contact","/en/contact"],["Account sign in","/login"]]}
+  {title:"Tools & information",links:[["Hotel software","/en/software"],["Plugins & integrations","/en/software#integrations"],["About Fardachi","/en/about"],["Contact","/en/contact"],["Account sign in","/en/login"]]}
  ]:[
   {title:"دسترسی سریع",links:[["کاربردهای هوش مصنوعی در صنعت","/industry"],["مقاله‌ها و پژوهش‌ها","/knowledge"],["اخبار و تحلیل‌ها","/news"],["پروژه‌های اجرایی","/projects"],["دوره‌های آموزشی","/courses"]]},
   {title:"ابزارها و اطلاعات",links:[["نرم‌افزارهای هتلداری","/software"],["پلاگین‌ها و اتصال‌ها","/plugins"],["درباره فرداچی","/about"],["تماس و همکاری","/contact"],["ورود به حساب کاربری","/login"]]}
