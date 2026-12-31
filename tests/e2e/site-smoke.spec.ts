@@ -272,3 +272,15 @@ test("hotel AI marketing and direct-sales project includes bilingual campaign go
   await expect(page.getByText("Do not claim causality from last-click attribution", { exact: false })).toBeVisible();
   await expect(page.getByText("Never send a campaign", { exact: false })).toBeVisible();
 });
+
+
+test("hotel AI workforce planning includes bilingual workload, labour and fairness safeguards", async ({ page }) => {
+  await page.goto("/projects/hotel-ai-workforce-planning");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("قانون کار، قرارداد، ساعات استراحت", { exact: false })).toBeVisible();
+  await expect(page.getByText("هیچ برنامه‌ای منتشر نمی‌شود", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/hotel-ai-workforce-planning");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("hard constraints", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Do not profile individual attrition", { exact: false })).toBeVisible();
+});
