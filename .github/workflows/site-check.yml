@@ -1,5 +1,7 @@
 name: Website quality checks
 on:
+  push:
+    branches: [mail]
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
