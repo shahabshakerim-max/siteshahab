@@ -3,6 +3,21 @@ export type IndustryNewsItem={id:string;title:string;source:string;region:string
 // Single editorial source for both locales. Keep source URL, evidence notes and image mapping aligned.
 export const newsItems:IndustryNewsItem[]=[
   {
+    "id": "news-11",
+    "title": "پژوهش جدید: آمادگی سازمانی به‌تنهایی برای موفقیت هوش مصنوعی در هتلداری کافی نیست",
+    "source": "International Journal of Hospitality Management / Elsevier",
+    "region": "بین‌المللی",
+    "date": "ژانویه ۲۰۲۷",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0278431926002604",
+    "note": "این مقاله پژوهشی یک چارچوب مفهومیِ جامعه‌فنی برای پیوند آمادگی سازمانی، دموکراتیک‌سازی هوش مصنوعی و توانمندسازی ذی‌نفعان در هتلداری و گردشگری ارائه می‌کند. نویسندگان بر دسترسی کارکنان به ابزار و دانش، مشارکت در تصمیم‌گیری و حکمرانی شفاف تأکید دارند. مقاله از ترکیب نظریه‌ها و سنتز مفهومی استفاده می‌کند و آزمون تجربی فرضیه‌ها یا اندازه‌گیری اثر علّی ارائه نمی‌دهد؛ بنابراین باید آن را چارچوب نظری برای طراحی تحول سازمانی دانست، نه اثبات افزایش بهره‌وری.",
+    "titleEn": "New hospitality research argues AI readiness alone is not enough",
+    "sourceEn": "International Journal of Hospitality Management / Elsevier",
+    "regionEn": "International",
+    "dateEn": "January 2027",
+    "noteEn": "This research article proposes a socio-technical framework linking organisational readiness, AI democratisation and stakeholder empowerment in hospitality and tourism. It highlights equitable access to tools and skills, participatory decision rights and transparent governance. The paper uses theoretical synthesis and does not empirically test hypotheses or estimate causal effects; it should be treated as a conceptual framework, not proof of productivity gains.",
+    "imageSlug": "ai-democratization-hospitality-framework"
+  },
+  {
     "id": "news-1",
     "title": "گزارش رسانه‌ای از گسترش کاربرد هوش مصنوعی در عملیات سفر Alibaba.ir",
     "source": "Travel And Tour World",
