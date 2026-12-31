@@ -14,7 +14,7 @@ const faGroups=[
 const enGroups=[
  {label:"Industry",href:"/en/industry",items:[["All applications","/en/industry"],["Guest experience","/en/industry#guest-experience"],["Hotel operations","/en/industry#hotel-operations"],["Revenue management","/en/industry#revenue-management"],["Food & beverage","/en/industry#restaurant-fnb"]]},
  {label:"Knowledge & News",href:"/en/knowledge",items:[["Articles & research","/en/knowledge"],["News","/en/news"],["Projects","/en/projects"],["Glossary","/en/glossary"]]},
- {label:"Learn & Tools",href:"/en/software",items:[["Hotel software and tools","/en/software"],["Plugins and integrations","/en/software#plugins"],["AI workflows","/en/software#hotel-ai-workflows"],["Courses","/en/courses"],["AI assistant","/en/assistant"]]}
+ {label:"Learn & Tools",href:"/en/software",items:[["Hotel software and tools","/en/software"],["Plugins and integrations","/en/software#integrations"],["AI implementation projects","/en/projects"],["Courses","/en/courses"],["AI assistant","/en/assistant"]]}
 ];
 
 export default function Header(){
