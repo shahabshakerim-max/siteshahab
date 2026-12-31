@@ -555,3 +555,14 @@
 - E2E پروژه HR: فارسی و انگلیسی، desktop و mobile، همه assertions موفق. دسترسی مستقیم HTTP از محیط container به علت DNS failure ممکن نشد؛ مرور بصری مستقل Production انجام‌شده ادعا نمی‌شود.
 - هشدار peer dependency ESLint 10 در نصب باقی است، اما lint/build و npm audit موفق‌اند؛ به‌عنوان backlog نگهداری شود.
 - فایل‌های مرجع پروژه در همین commit مستنداتی به‌روز می‌شوند؛ این commit فقط docs است و CI لازم ندارد. شاخه `main` و PR #34 بدون تغییر/merge؛ هزینه پولی صفر.
+
+
+### 2027-01-01 — انتشار پروژه AI Guest Experience & Service Quality
+- commit کد/تست: `d3f4e5425f150121a89adcb2549058b90ea2a0ed`، branch `mail`.
+- GitHub Actions run `53047590499`: موفق؛ npm audit بدون آسیب‌پذیری، Lint و Production Build موفق، Chromium نصب شد، Playwright برابر ۹۶ passed و ۲ skipped.
+- دو خطای اولیه پیش از CI نهایی شناسایی و اصلاح شدند: رشته‌های چندخطی بدون escape و مرز آکولاد شیء جدید در آرایه؛ نسخه نهایی lint/build/E2E را کامل گذراند.
+- Vercel deployment `dpl_HwrxC1xYMGJF9S99BV8HtsfpAJCu`: target=production، `READY`، alias `siteshahab.vercel.app` فعال، `aliasError=null`، ۴۲۴ صفحه استاتیک.
+- راهنمای فارسی و انگلیسی در فهرست پروژه‌ها از آرایه‌های اصلی بارگذاری می‌شود؛ آزمون E2E هر دو صفحه جزئیات و کنترل‌های حریم خصوصی، ارجاع فوری و تأیید انسانی موفق است.
+- URLهای عمومی از web reader این نشست قابل بازکردن نبودند؛ تست E2E CI موفق است اما QA بصری مستقل ادعا نمی‌شود.
+- هشدار peer dependency ESLint 10 با پلاگین‌های ESLint 9 همچنان وجود دارد و به backlog منتقل شد. تغییر خودکار tsconfig توسط Vercel فقط در محیط build گزارش شد؛ تغییری از این جنس در commit مخزن اعمال نشده است.
+- شاخه `main` بدون تغییر؛ PR #34 باز و merge نشده؛ هزینه پولی صفر. این انتشار به معنی اعلام لانچ عمومی سایت نیست.
