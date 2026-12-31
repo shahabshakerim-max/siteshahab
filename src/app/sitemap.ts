@@ -2,7 +2,7 @@ import type {MetadataRoute} from "next";
 import {courses} from "@/lib/data";
 import {industryArticles,sectorGuides} from "@/lib/industry-data";
 import {projectGuides} from "@/lib/project-guides";
-import {terms} from "@/lib/glossary";
+import {terms} from "@/lib/glossary";\nimport {englishCourses,englishSectors} from "@/lib/english-content";\nimport {englishArticles,englishProjects,englishTerms} from "@/lib/english-parity";
 const siteUrl="https://siteshahab.vercel.app";
 const heroImage=siteUrl+"/fardachi-hotel-hero.webp";
 export default function sitemap():MetadataRoute.Sitemap{
@@ -24,16 +24,16 @@ export default function sitemap():MetadataRoute.Sitemap{
   {url:siteUrl+"/assistant",changeFrequency:"monthly",priority:.5},
   {url:siteUrl+"/courses",changeFrequency:"weekly",priority:.8},
   {url:siteUrl+"/software",changeFrequency:"monthly",priority:.8},
-  {url:siteUrl+"/en/hotel-management",changeFrequency:"monthly",priority:.9},
-  {url:siteUrl+"/en/industry",changeFrequency:"weekly",priority:.85},
+  {url:siteUrl+"/en",changeFrequency:"weekly",priority:1,images:[heroImage]},\n  {url:siteUrl+"/en/about",changeFrequency:"yearly",priority:.5},\n  {url:siteUrl+"/en/contact",changeFrequency:"yearly",priority:.5},\n  {url:siteUrl+"/en/newsletter",changeFrequency:"monthly",priority:.5},\n  {url:siteUrl+"/en/hotel-management",changeFrequency:"monthly",priority:.9},
+  {url:siteUrl+"/en/industry",changeFrequency:"weekly",priority:.85},\n  ...englishSectors.map(s=>({url:siteUrl+"/en/industry/"+s.slug,changeFrequency:"monthly" as const,priority:.8,images:[heroImage]})),
   {url:siteUrl+"/en/digital-marketing",changeFrequency:"weekly",priority:.8},
   {url:siteUrl+"/en/crm",changeFrequency:"weekly",priority:.8},
-  {url:siteUrl+"/en/knowledge",changeFrequency:"weekly",priority:.8},
+  {url:siteUrl+"/en/knowledge",changeFrequency:"weekly",priority:.8},\n  ...englishArticles.map(a=>({url:siteUrl+"/en/knowledge/"+a.slug,changeFrequency:"monthly" as const,priority:.75,images:[heroImage]})),
   {url:siteUrl+"/en/news",changeFrequency:"daily",priority:.75},
-  {url:siteUrl+"/en/projects",changeFrequency:"monthly",priority:.8},
+  {url:siteUrl+"/en/projects",changeFrequency:"monthly",priority:.8},\n  ...englishProjects.map(p=>({url:siteUrl+"/en/projects/"+p.slug,changeFrequency:"monthly" as const,priority:.75})),
   {url:siteUrl+"/en/software",changeFrequency:"monthly",priority:.8},
-  {url:siteUrl+"/en/courses",changeFrequency:"weekly",priority:.75},
-  {url:siteUrl+"/en/glossary",changeFrequency:"monthly",priority:.7},
+  {url:siteUrl+"/en/courses",changeFrequency:"weekly",priority:.75},\n  ...Object.keys(englishCourses).map(slug=>({url:siteUrl+"/en/courses/"+slug,changeFrequency:"monthly" as const,priority:.65})),
+  {url:siteUrl+"/en/glossary",changeFrequency:"monthly",priority:.7},\n  ...englishTerms.map(t=>({url:siteUrl+"/en/glossary/"+t.slug,changeFrequency:"monthly" as const,priority:.6})),
   {url:siteUrl+"/en/calculations",changeFrequency:"monthly",priority:.7},
   {url:siteUrl+"/en/assistant",changeFrequency:"monthly",priority:.6},
 
