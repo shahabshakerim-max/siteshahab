@@ -977,3 +977,11 @@ ROI = بازده سرمایه‌گذاری
 - GitHub Actions run `53021071602` روی commit کد: lint، build، audit، نصب Chromium و Playwright موفق؛ ۷۸ تست passed و ۲ skipped. این اجرای کامل پیش از افزودن تست اختصاصی parity بود.
 - تست جدید `Persian and English hotel management maps share the same 14 departments` به `tests/e2e/site-smoke.spec.ts` افزوده شد؛ commit تست `ffe32be7d4564379e1712ffeab81b95de5a391ce`. GitHub Actions run `53021329588` در زمان ثبت این یادداشت: lint و build موفق، نصب Chromium موفق، Browser smoke tests هنوز در حال اجرا؛ نتیجه نهایی این تست جدید را تا تکمیل run تأییدشده اعلام نکن.
 - شاخه کاری همچنان `mail` است؛ این مرحله لانچ عمومی سایت نیست.
+
+
+### تکمیل آزمون parity دو زبان — ۲۰۲۶-۱۲-۳۱
+- GitHub Actions run `53021329588` روی commit `ffe32be7d4564379e1712ffeab81b95de5a391ce` با conclusion=`success` تمام شد.
+- مراحل `npm ci`، `npm audit`، lint، production build، نصب Chromium و Browser smoke tests همگی موفق شدند؛ `npm audit` صفر آسیب‌پذیری گزارش کرد.
+- Playwright: ۸۰ تست passed و ۲ تست skipped در ۳۶٫۳ ثانیه. تست جدید برابری ۱۴ کارت و شناسه‌های `dept-01` تا `dept-14` در هر دو زبان نیز در همین run موفق شد.
+- deployment محتوای صفحه روی Vercel همان `dpl_2cjZ62pDuPrDojoyv4s2Fdy43914` است و روی commit کد `d9ceebd...` با وضعیت READY و alias اصلی تأیید شده؛ commit بعدی `ffe32be...` فقط تست E2E را اضافه کرده و کد برنامه را تغییر نداده است.
+- مستندات پروژه در همین branch به‌روزرسانی می‌شوند؛ این مرحله همچنان توسعه پیش از لانچ عمومی است.
