@@ -444,3 +444,22 @@
 - هر ۱۶ URL راهنمای جدید روی دامنه اصلی (۸ × ۲ زبان) با HTTP 200 و title/h1 معتبر بررسی شدند. دو صفحه نقشه نیز HTTP 200، ۱۴ کارت و لینک راهنماهای جدید داشتند.
 - تست Playwright برای هر ۸ راهنمای جدید در فارسی و انگلیسی اضافه شد. Run `53024600581` روی commit تست `ed0337eac53e5ada35ce17c3b719824a0d6c9641`: همه مراحل موفق، ۸۲ passed و ۲ skipped؛ npm audit صفر آسیب‌پذیری.
 - توسعه و انتشار صرفاً روی `mail`؛ لانچ عمومی انجام نشده است.
+
+
+### ۲۰۲۶-۱۲-۳۱ — تبدیل پروژه دستیار مهمان به blueprint اجرایی دوزبانه
+- هدف: ارتقای پروژه `guest-answer-assistant` از توضیح کاربرد به نقشه فنی و پایلوت قابل‌آزمایش؛ فقط روی branch `mail`.
+- فایل‌های کد تغییرکرده:
+  - `src/lib/project-guides.ts`: افزودن مدل اختیاری `technicalBlueprint` و محتوای فارسی.
+  - `src/lib/english-parity.ts`: افزودن blueprint انگلیسی هم‌تراز.
+  - `src/app/projects/[slug]/page.tsx` و `src/app/en/projects/[slug]/page.tsx`: نمایش گردش‌کار، نمونه payload، prompt، آزمون‌های پذیرش، برنامه پایلوت، نکات اتصال و ROI.
+  - `src/app/globals.css`: استایل نمونه کد و prompt با overflow امن و جهت متن مناسب.
+  - `tests/e2e/site-smoke.spec.ts`: تست جدید برای محتوای فنی و کنترل‌های ایمنی هر دو زبان.
+- جزئیات blueprint: intent classification، بازیابی از اسناد تأییدشده و تاریخ‌دار، پاسخ grounded، ارجاع در نبود منبع یا درخواست حساس، sample payload بدون هویت مهمان، تست‌های قیمت زنده/لغو و استرداد/اورژانس/prompt injection، pilot چهار هفته‌ای، حداقل ۲۰٪ بازبینی انسانی و آستانه‌های پیشنهادی پایلوت.
+- اتصال PMS فقط به‌صورت فرضی و برای فاز آتی مستند شده: API رسمی و مجاز، read-only، server-side، بدون کلید در مرورگر؛ هیچ اتصال زنده‌ای پیاده‌سازی نشده است.
+- چند خطای QA در حین کار کشف و رفع شد: newline اشتباه در تست E2E و escape اشتباه newline در CSS؛ این موارد پیش از انتشار اصلاح و در CI نهایی تأیید شدند.
+- آخرین commit کد و تست روی branch `mail`: `0efaecc36f75dc13c3c334432c0c1a1f1bff859c`.
+- GitHub Actions run `53026006608`: موفق؛ npm ci موفق؛ npm audit برابر صفر آسیب‌پذیری؛ lint موفق؛ production build موفق؛ Chromium نصب شد؛ Playwright برابر ۸۴ passed و ۲ skipped در ۳۶٫۷ ثانیه.
+- Vercel Production deployment: `dpl_6tz1UZX6oKAViWoVXAoed4d8Vyoh`؛ کد دقیقاً از `mail` و SHA بالا؛ state برابر `READY`؛ alias شامل `siteshahab.vercel.app`؛ `aliasError=null`.
+- Build Vercel: Next.js 16.5.3، compile و TypeScript موفق، ۴۱۸ صفحه استاتیک در خروجی گزارش شد؛ هشدار peer dependency ESLint 10/پلاگین‌های React و JSX A11y همچنان وجود دارد، اما npm audit صفر آسیب‌پذیری است.
+- QA مرورگر: تست‌های Playwright روی کد نهایی موفق‌اند. دسترسی ابزار web به URL عمومی سایت در این نشست ممکن نشد؛ بنابراین بررسی دیداری مستقیم Production را انجام‌شده اعلام نمی‌کنیم. READY و alias تأیید شده‌اند.
+- هیچ سرویس پولی یا شارژی استفاده نشد؛ شاخه `main` و PR #34 دست‌نخورده ماندند؛ این تغییر به معنی لانچ عمومی سایت نیست.
