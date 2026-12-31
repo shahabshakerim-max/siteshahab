@@ -948,3 +948,12 @@ ROI = بازده سرمایه‌گذاری
 - `src/lib/industry-data.ts` برای سازگاری مصرف‌کنندگان قبلی، `newsItems` را از منبع مشترک re-export می‌کند.
 - تعداد فعلی رکوردهای خبری: ۱۰. ترجمه‌ها و توضیحات سطح شواهد در این مرحله ویرایش تحریریه‌اند، نه تأیید مستقل صحت یا تازگی همه خبرها. این مجموعه فعلاً دستی است و هیچ گردآوری/انتشار خودکار سه‌روزه فعال نشده است.
 - Commit کد: `a5b172d1ad6bed8baa212138655dce2b854ecca1`؛ فقط branch `mail` تغییر کرد. Build، تست و Production deployment این commit تا ثبت نتیجه CI/Vercel هنوز تأییدنشده‌اند.
+
+
+### وضعیت انتشار محتوای خبری پس از یکپارچه‌سازی — ۲۰۲۶-۱۲-۳۱
+- اصلاح import در `src/lib/industry-data.ts` انجام شد تا import مشترک در ابتدای ماژول قرار گیرد؛ commit نهایی کد `8f6bc9d9dbb525eb1368eb61ee45259097fd6b57` است.
+- Vercel Production deployment `dpl_4FXSPMMU5BU35A4fPGP8ykKK1XXQ` برای همین commit و branch `mail` به وضعیت `READY` رسید؛ `aliasError=null` و alias اصلی `siteshahab.vercel.app` ثبت شد.
+- Vercel build: نصب `npm ci` موفق، `npm audit` صفر آسیب‌پذیری، کامپایل Next.js موفق، TypeScript موفق و تولید صفحات استاتیک تا ۴۰۲ صفحه در جریان Build گزارش شد. هشدار peer dependency مربوط به ESLint 10 همچنان غیرمسدودکننده است.
+- درخواست HTTP مستقیم به `/news` و `/en/news` از Vercel web fetch پاسخ ۲۰۰ داد؛ HTML فارسی ۱۰ عنوان خبر و صفحه انگلیسی نیز عناوین انگلیسی را بازگرداند. این بررسی HTTP/HTML است و جایگزین QA مرورگری/تعامل واقعی نیست.
+- GitHub Actions run `53019992188` روی commit `8f6bc9d9dbb525eb1368eb61ee45259097fd6b57`: نصب وابستگی، npm audit، lint و production build موفق‌اند؛ نصب Chromium هنوز در حال اجرا و E2E هنوز pending است. تا تکمیل آن، E2E را موفق اعلام نکن.
+- این انتشار فقط برای ادامه ساخت و مشاهده تغییرات است؛ به معنی لانچ عمومی یا تکمیل سایت نیست. QA بصری/تعامل واقعی و بررسی محتوایی صحت و تازگی منابع خبری همچنان باز است.
