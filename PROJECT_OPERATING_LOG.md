@@ -502,3 +502,11 @@
 - فقط شاخه `mail` مجاز است؛ `main` و PR #34 دست‌نخورده می‌مانند. هیچ سرویس پولی، اشتراک یا شارژی استفاده نمی‌شود.
 
 - اجرای نخست GitHub Actions run `53029993065`: نصب، audit، lint و production build موفق؛ Playwright برابر ۸۸ passed و ۲ skipped اما ۲ اجرای تست جدید (desktop/mobile) به‌علت assertion اشتباه روی عبارت «تبانی قیمت» شکست خوردند؛ این عبارت عیناً در prompt نیست و متن واقعی «هماهنگی قیمت با رقبا» است. assertion اصلاح شد؛ deployment تا CI موفق متوقف می‌ماند.
+
+
+### تأیید CI و انتشار Production — مدیریت درآمد هوشمند هتل
+- اصلاح assertion تست انجام شد؛ اجرای دوم GitHub Actions run `53030308717` روی commit `77ec76067af9921185d944a054437d7678667308` با conclusion=success پایان یافت.
+- مراحل نصب وابستگی قفل‌شده، npm audit، lint، production build، نصب Chromium و browser smoke tests موفق شدند؛ Playwright برابر ۹۰ passed و ۲ skipped در ۵۳٫۶ ثانیه.
+- Vercel Production deployment: `dpl_EUz182GfBK375CvCTPQZ7n6Tj2y6`؛ source branch `mail` و SHA بالا؛ Build Completed در ۳۲ ثانیه؛ وضعیت READY؛ alias شامل `siteshahab.vercel.app`؛ `aliasError=null`.
+- Route manifest خروجی Build مسیر `/projects/hotel-demand-pricing` را تأیید کرد. web reader نتوانست URLهای فارسی/انگلیسی دامنه را مستقیماً باز کند؛ بنابراین QA بصری مستقل Production انجام‌شده اعلام نمی‌شود. آزمون‌های E2E هر دو زبان موفق‌اند.
+- هیچ هزینه، خرید، اشتراک یا شارژ خارجی انجام نشد؛ فقط branch `mail` تغییر کرد؛ `main` و PR #34 دست‌نخورده‌اند. این انتشار به معنی لانچ عمومی سایت نیست.
