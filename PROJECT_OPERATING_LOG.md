@@ -326,3 +326,11 @@
 - Commit log قبلی: `e04fc678a51771e4fca97e3bda81f074cce3892a`. Commitهای تکمیلی پس از آن: `283587aedfcca3462c0ad93291ed7c245073e2bb`, `39ea8feec46b1e7cb4efda27110ec643898cc5ce`, `be72d23753ddc4e268ea458f2660892c17a4d540`, `acf3568eb0b882c1e056444c1e118dd58709a7c9`, `5c5d273cac39f061214b78fea9fdef232acb21c0`, `010e65498abe05914332e7b2abf10d252b4bdd82`.
 - SHA فعلی branch هنگام ثبت: `010e65498abe05914332e7b2abf10d252b4bdd82`. آخرین deployment برنامه روی SHA `5c5d273...` است؛ commitهای بعدی فقط تنظیم workflow و ثبت log هستند و محتوای سایت را تغییر نمی‌دهند.
 - `main` و PR #34 همچنان خارج از محدوده تغییرات باقی ماندند.
+
+
+### ۲۰۲۶-۱۲-۳۱ — محدودیت نهایی آزمون مرورگری
+- وضعیت نهایی Build و Production مجدداً تأیید شد: `dpl_D92riVVyGnpu7AfvBeHBLbz6xrov` برابر READY و alias `siteshahab.vercel.app` متصل است.
+- دسترسی مستقیم HTTP از محیط اجرای این نشست به دامنه با خطای DNS مواجه شد و ابزار وب نیز صفحه را باز نکرد؛ بنابراین هیچ ادعای تست بصری یا تعامل زنده ثبت نمی‌شود.
+- ابزار مرورگر TinyFish برای QA قابل اجرا نبود، زیرا اعتبار کیف پول آن منفی است. به همین دلیل اجرای مرورگر پولی انجام نشد.
+- GitHub Actions برای commit تنظیم workflow اجرا ثبت نکرد؛ `fetch_commit_workflow_runs` برای event نوع push خروجی خالی داد. تست Playwright در فایل تست موجود است، اما نتیجه اجرای آن در این نشست در دسترس نیست.
+- وضعیت دقیق تحویل: کد نسخه انگلیسی روی branch `mail` و Production deploy شده و Build/TypeScript/تولید ۴۰۲ صفحه موفق است؛ آزمون زنده مرورگر و Playwright همچنان باز است.
