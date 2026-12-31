@@ -1052,3 +1052,12 @@ ROI = بازده سرمایه‌گذاری
 - blueprint شامل workflow ده‌مرحله‌ای، نمونه JSON، prompt، ده آزمون پذیرش، پایلوت شش‌هفته‌ای، ملاحظات اتصال و فرمول ROI است.
 - کنترل‌ها: عدم ارسال خودکار، عدم فعال‌سازی فهرست یا اعمال تخفیف/تغییر نرخ، حذف داده هویتی از محیط تحلیل، احترام به رضایت و opt-out، منع داده حساس و معیار تبعیض‌آمیز، عدم ادعای علیت از last-click و الزام تأیید انسانی.
 - محتوا چارچوب پیشنهادی است؛ ادعای اتصال CRM، اجرای کمپین یا افزایش رزرو واقعی ندارد. هزینه سرویس پولی انجام نشده است.
+
+### تکمیل و انتشار پروژه بازاریابی و فروش هوشمند هتل — ۲۰۲۶-۱۲-۳۱
+- CI نخست run 53032485479 در lint و build موفق شد اما دو تست E2E (desktop/mobile) به علت locator مبهم Playwright برای عبارت last-click شکست خوردند؛ محتوای صفحه درست بود و locator چند عنصر را انتخاب می‌کرد.
+- locator تست به عنصر توضیح هشدار مشخص محدود شد: page.locator("b").filter({ hasText: "فقط آمار last-click" }). اصلاح فقط در tests/e2e/site-smoke.spec.ts و فقط روی branch mail انجام شد.
+- CI نهایی run 53033446382 روی commit 1dd71aff6b850707704f634ff6e0d99a48a15744 موفق شد: npm ci، npm audit با صفر آسیب‌پذیری، lint، production build، نصب Chromium و Playwright؛ ۹۲ passed و ۲ skipped در ۵۳٫۶ ثانیه.
+- Vercel Production deployment برابر dpl_3cdruuWzU32GgLYqHbpVWrdzZ2nX از GitHub repo shahabshakerim-max/siteshahab، branch mail و SHA دقیق بالا ساخته شد؛ وضعیت READY، build completed در ۳۱ ثانیه، alias اصلی siteshahab.vercel.app فعال و aliasError=null است.
+- مسیرهای فارسی و انگلیسی پروژه بازاریابی در آزمون مرورگر CI بررسی شدند؛ مسیر Revenue Management نیز در route manifest تولیدشده وجود دارد. تلاش برای دسترسی مستقیم HTTP از web reader و محیط container در این نشست به علت عدم دسترسی شبکه/نام دامنه ممکن نشد؛ بنابراین QA مستقیم HTTP/بصری Production ادعا نمی‌شود.
+- هشدار peer dependency موجود بین ESLint 10.17.0 و پلاگین‌های ESLint وابسته به Next.js همچنان در نصب ظاهر می‌شود؛ lint/build موفق و audit صفر آسیب‌پذیری است. این هشدار باید در ممیزی وابستگی مستقل رفع شود.
+- هیچ هزینه/اشتراک/شارژی انجام نشد؛ فقط branch mail تغییر کرد؛ main و PR #34 دست‌نخورده ماندند. انتشار روی دامنه اصلی به معنی لانچ عمومی سایت نیست.
