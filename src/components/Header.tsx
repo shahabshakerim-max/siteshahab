@@ -6,7 +6,7 @@ import {Menu,X,ChevronDown,Search,UserRound,Languages,House} from "lucide-react"
 
 const faGroups=[
  {label:"کاربردهای صنعت",href:"/industry",items:[["نقشه کاربردهای هوش مصنوعی","/industry"],["نقشه جامع مدیریت هتلداری","/hotel-management"],["پذیرش و تجربه مهمان","/industry/guest-experience"],["عملیات و خانه‌داری","/industry/hotel-operations"],["رستوران و غذا و نوشیدنی","/industry/restaurant-fnb"],["مدیریت درآمد و قیمت‌گذاری","/industry/revenue-management"],["بازاریابی مقصد","/industry/destination-marketing"]]},
- {label:"آموزش و مهارت",href:"/courses",items:[["دوره‌های آموزشی پایه","/courses"],["آموزش نرم‌افزارهای هتلداری","/software"],["دیجیتال مارکتینگ و SEO","/digital-marketing"],["CRM و وفادارسازی","/crm"],["آموزش API و اتوماسیون","/software#integrations"],["پروژه‌های قدم‌به‌قدم","/projects"]]},
+ {label:"آموزش و مهارت",href:"/courses",items:[["دوره‌های آموزشی پایه","/courses"],["فهرست نرم‌افزارهای هتلداری","/software"],["دیجیتال مارکتینگ و SEO","/digital-marketing"],["CRM و وفادارسازی","/crm"],["آموزش API و اتوماسیون","/software#integrations"],["پروژه‌های قدم‌به‌قدم","/projects"]]},
  {label:"پژوهش و بینش",href:"/knowledge",items:[["کتابخانه مقاله‌ها و پژوهش‌ها","/knowledge"],["پروژه‌ها و مطالعات موردی","/projects"],["واژه‌نامه تخصصی","/glossary"],["نقشه دانش هتلداری","/hotel-management"]]},
  {label:"اخبار و رسانه",href:"/news",items:[["اخبار و گزارش‌های جهانی","/news"],["تحلیل فناوری و روندهای صنعت","/knowledge"],["خبرنامه تخصصی","/newsletter"]]},
  {label:"فناوری و ابزارها",href:"/software",items:[["نرم‌افزارهای هتلداری و PMS","/software"],["پلاگین‌ها و اتصال‌های هوشمند","/software#plugins"],["CRM و ابزارهای بازاریابی","/crm"],["ماشین‌حساب‌های هتل","/calculations"],["دستیار هوشمند","/assistant"]]}
