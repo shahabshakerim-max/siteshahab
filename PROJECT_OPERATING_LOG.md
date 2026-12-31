@@ -463,3 +463,16 @@
 - Build Vercel: Next.js 16.5.3، compile و TypeScript موفق، ۴۱۸ صفحه استاتیک در خروجی گزارش شد؛ هشدار peer dependency ESLint 10/پلاگین‌های React و JSX A11y همچنان وجود دارد، اما npm audit صفر آسیب‌پذیری است.
 - QA مرورگر: تست‌های Playwright روی کد نهایی موفق‌اند. دسترسی ابزار web به URL عمومی سایت در این نشست ممکن نشد؛ بنابراین بررسی دیداری مستقیم Production را انجام‌شده اعلام نمی‌کنیم. READY و alias تأیید شده‌اند.
 - هیچ سرویس پولی یا شارژی استفاده نشد؛ شاخه `main` و PR #34 دست‌نخورده ماندند؛ این تغییر به معنی لانچ عمومی سایت نیست.
+
+
+### ۲۰۲۶-۱۲-۳۱ — blueprint اجرایی هوش مصنوعی خانه‌داری و انتشار دو پروژه
+- پروژه `housekeeping-workload` در هر دو زبان دارای `technicalBlueprint` شد: workflow، sample payload، prompt، آزمون‌های پذیرش، برنامه پایلوت ۳ تا ۶ هفته‌ای، ملاحظات اتصال امن و ROI.
+- اصول اجرایی: اولویت اتاق‌های ورودی، وضعیت تعمیرات، زمان و ظرفیت واقعی شیفت، استراحت و مهارت کارکنان؛ پیشنهاد فقط با تأیید سرپرست.
+- کنترل‌های ایمنی: عدم استفاده از داده هویتی مهمان، عدم رتبه‌بندی خودکار کارکنان، عدم نظارت پنهانی، عدم تغییر خودکار وضعیت اتاق.
+- فایل‌های تغییرکرده در این گام: `src/lib/project-guides.ts`, `src/lib/english-parity.ts`, `tests/e2e/site-smoke.spec.ts`. صفحه‌های جزئیات از renderer مشترک blueprint استفاده می‌کنند.
+- آخرین commit کد و تست: `056a1664a5948b97db251b30cacef3dd2e7e7a04` روی `mail`.
+- GitHub Actions run `53026485692`: موفق؛ lint و production build موفق؛ npm audit صفر آسیب‌پذیری؛ Chromium و Playwright موفق؛ ۸۶ passed و ۲ skipped در ۳۶٫۲ ثانیه.
+- Vercel Production deployment `dpl_3oCxbpoawaFjnd9SwCnFuddLkthJ`: state برابر `READY`؛ کد از branch `mail` و SHA بالا؛ alias اصلی `siteshahab.vercel.app` موجود و `aliasError=null`.
+- build خروجی Next.js 16.5.3 موفق؛ ۴۱۸ صفحه در مرحله تولید صفحات ایستا گزارش شد. هشدار peer dependency ESLint 10 با پلاگین‌های فعلی همچنان در npm دیده می‌شود، اما audit آسیب‌پذیری صفر است.
+- QA مرورگر Playwright روی commit نهایی موفق است؛ دسترسی مستقیم web به دامنه عمومی در این نشست ممکن نشد و QA بصری Production را تأییدشده اعلام نمی‌کنیم.
+- هیچ هزینه یا شارژ خارجی انجام نشد؛ `main` و PR #34 دست‌نخورده‌اند؛ سایت همچنان در مرحله توسعه است و لانچ عمومی اعلام نشده است.
