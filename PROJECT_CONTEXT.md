@@ -966,3 +966,14 @@ ROI = بازده سرمایه‌گذاری
 - منطق Front of House، Back of House، Rooms Division، Commercial و Shared Services، موضوعات بین‌بخشی و منابع دانشگاهی/حرفه‌ای نیز در نسخه انگلیسی هم‌تراز شده‌اند.
 - لینک‌های راهنما به مسیرهای انگلیسی موجود متصل شده‌اند؛ مواردی که راهنمای مستقل دقیق ندارند به کتابخانه یا مسیر عمومی مرتبط هدایت می‌شوند.
 - Commit کد: `3e023190c662cdbf1947c88ee5611c20758cc382`، فقط branch `mail` تغییر کرده است. Build، E2E، deployment و QA مرورگری این commit تا ثبت نتیجه CI/Vercel تأیید نشده‌اند.
+
+
+### نتیجه ممیزی همسان‌سازی نقشه مدیریت هتلداری — ۲۰۲۶-۱۲-۳۱
+- نسخه انگلیسی نقشه مدیریت هتلداری با نسخه فارسی همسان شد؛ هر دو صفحه دقیقاً ۱۴ کارت با شناسه‌های `dept-01` تا `dept-14` و ترتیب یکسان دارند.
+- ۱۴ حوزه: مدیریت عمومی، فرانت‌آفیس، خانه‌داری، غذا و نوشیدنی، فروش و بازاریابی، مدیریت درآمد، مالی، منابع انسانی، مهندسی و انرژی، امنیت و ایمنی، فناوری اطلاعات، رویدادها، اسپا و تفریحات، گردشگری و مقصد.
+- هر کارت انگلیسی دارای توضیح، زیرموضوع‌های آموزشی و کاربردهای AI است. پنج منطق سازمان‌دهی Front of House، Back of House، Rooms Division، Commercial و Shared Services و قابلیت‌های بین‌بخشی نیز در هر دو زبان حاضرند.
+- QA HTTP زنده روی دامنه اصلی: `/hotel-management` و `/en/hotel-management` هر دو HTTP 200؛ هر دو دقیقاً ۱۴ کارت و شناسه 01 تا 14 را در HTML برگرداندند.
+- کد صفحه در commit `d9ceebdcc40b05675008373d7678886443fd63b3`؛ Vercel deployment `dpl_2cjZ62pDuPrDojoyv4s2Fdy43914` وضعیت `READY`، alias اصلی `siteshahab.vercel.app` ثبت و `aliasError=null`.
+- GitHub Actions run `53021071602` روی commit کد: lint، build، audit، نصب Chromium و Playwright موفق؛ ۷۸ تست passed و ۲ skipped. این اجرای کامل پیش از افزودن تست اختصاصی parity بود.
+- تست جدید `Persian and English hotel management maps share the same 14 departments` به `tests/e2e/site-smoke.spec.ts` افزوده شد؛ commit تست `ffe32be7d4564379e1712ffeab81b95de5a391ce`. GitHub Actions run `53021329588` در زمان ثبت این یادداشت: lint و build موفق، نصب Chromium موفق، Browser smoke tests هنوز در حال اجرا؛ نتیجه نهایی این تست جدید را تا تکمیل run تأییدشده اعلام نکن.
+- شاخه کاری همچنان `mail` است؛ این مرحله لانچ عمومی سایت نیست.
