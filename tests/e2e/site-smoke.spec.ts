@@ -300,10 +300,10 @@ test("AI guest experience guide includes privacy, escalation and human approval 
 test("hotel AI operations centre has bilingual data quality, alert and human-approval safeguards", async ({ page }) => {
   await page.goto("/projects/hotel-ai-operations-center");
   await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
-  await expect(page.getByText("داده نامعتبر", { exact: false })).toBeVisible();
-  await expect(page.getByText("هیچ write-back در پایلوت فعال نشود", { exact: false })).toBeVisible();
+  await expect(page.getByText("داده نامعتبر", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("هیچ write-back در پایلوت فعال نشود", { exact: false }).first()).toBeVisible();
   await page.goto("/en/projects/hotel-ai-operations-center");
   await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
   await expect(page.getByText("read-only", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("No pilot write-back", { exact: false })).toBeVisible();
+  await expect(page.getByText("No pilot write-back", { exact: false }).first()).toBeVisible();
 });
