@@ -37,6 +37,26 @@ for (const route of criticalRoutes) {
   });
 }
 
+test("Persian and English hotel management maps share the same 14 departments", async ({ page }) => {
+  const expectedIds = Array.from({ length: 14 }, (_, index) => `dept-${String(index + 1).padStart(2, "0")}`);
+
+  await page.goto("/hotel-management");
+  await expect(page.locator(".hotel-department-card")).toHaveCount(14);
+  const persianIds = await page.locator(".hotel-department-card").evaluateAll((cards) =>
+    cards.map((card) => card.id),
+  );
+  expect(persianIds).toEqual(expectedIds);
+
+  await page.goto("/en/hotel-management");
+  await expect(page.getByRole("heading", { name: "Hotel management knowledge map" })).toBeVisible();
+  await expect(page.locator(".hotel-department-card")).toHaveCount(14);
+  const englishIds = await page.locator(".hotel-department-card").evaluateAll((cards) =>
+    cards.map((card) => card.id),
+  );
+  expect(englishIds).toEqual(persianIds);
+  await expect(page.locator(".hotel-department-card h3")).toHaveCount(14);
+});
+
 test("homepage has no horizontal overflow on mobile", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "Mobile viewport only");
   await page.goto("/");
