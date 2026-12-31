@@ -39,3 +39,50 @@ test("comment moderation page keeps its access key private", async ({ page }) =>
   await expect(page.getByLabel("کلید محرمانه مدیریت دیدگاه‌ها")).toBeVisible();
   await expect(page.getByRole("heading", { name: "بررسی و انتشار دیدگاه‌ها" })).toBeVisible();
 });
+
+
+test("English software directory includes app integrations without training modules", async ({ page }) => {
+  await page.goto("/en/software");
+  await expect(page.getByRole("heading", { name: "Hotel software, AI tools and connected apps" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ALL Accor" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Duve" })).toBeVisible();
+  await expect(page.locator("#integrations")).toHaveCount(1);
+  await expect(page.getByText("Training paths")).toHaveCount(0);
+  await expect(page.getByText("Learning steps and practice")).toHaveCount(0);
+});
+
+test("legacy English plugins route redirects to the unified directory", async ({ page }) => {
+  await page.goto("/en/plugins");
+  await expect(page).toHaveURL(/\/en\/software#integrations$/);
+  await expect(page.locator("#integrations")).toBeVisible();
+});
+
+test("Persian plugin directory anchor resolves inside the unified software page", async ({ page }) => {
+  await page.goto("/software#plugins");
+  await expect(page.locator("#plugins")).toBeVisible();
+});
+
+test("contact page exposes the complete request form", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { name: "فرم تماس و پیشنهاد همکاری" })).toBeVisible();
+  await expect(page.getByLabel(/نام و نام خانوادگی/)).toBeVisible();
+  await expect(page.getByLabel(/ایمیل معتبر/)).toBeVisible();
+  await expect(page.getByLabel(/شرح درخواست و پیشنهاد/)).toBeVisible();
+});
+
+test("mobile navigation opens and exposes contact link", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes("mobile"), "Mobile viewport only");
+  await page.goto("/");
+  await page.getByRole("button", { name: "باز کردن منوی اصلی" }).click();
+  await expect(page.locator("#primary-navigation")).toHaveClass(/is-open/);
+  await expect(page.locator('#primary-navigation a[href="/contact"]')).toBeVisible();
+});
+
+test("article share menu opens with the expected channels", async ({ page }) => {
+  await page.goto("/knowledge/hotel-ai-pilot-blueprint");
+  await page.getByRole("button", { name: "اشتراک‌گذاری" }).click();
+  await expect(page.getByRole("group", { name: "روش‌های اشتراک‌گذاری" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "واتساپ" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "تلگرام" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "لینکدین" })).toBeVisible();
+});
