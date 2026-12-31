@@ -418,3 +418,11 @@
 - CI run `53021071602`: lint/build/audit/Playwright موفق؛ ۷۸ passed و ۲ skipped.
 - برای جلوگیری از بازگشت ناهماهنگی، تست parity دو زبان به `tests/e2e/site-smoke.spec.ts` اضافه شد؛ commit `ffe32be7d4564379e1712ffeab81b95de5a391ce`. اجرای CI جدید `53021329588`: lint و build موفق، Chromium نصب شده و E2E در زمان ثبت این گزارش هنوز در حال اجراست.
 - هیچ تغییری در `main` یا PR #34 انجام نشد؛ این انتشار برای ادامه ساخت است و به معنی لانچ عمومی نیست.
+
+
+### تکمیل نهایی CI برای نقشه مدیریت هتلداری — ۲۰۲۶-۱۲-۳۱
+- Run `53021329588` روی commit تست `ffe32be7d4564379e1712ffeab81b95de5a391ce` با موفقیت کامل شد.
+- `npm ci`, `npm audit`, lint, production build, Chromium و Playwright موفق؛ صفر آسیب‌پذیری در audit.
+- نتیجه Playwright: ۸۰ passed، ۲ skipped، زمان ۳۶٫۳ ثانیه. تست اختصاصی برابری ۱۴ واحد بین فارسی و انگلیسی نیز passed شد.
+- deployment کد صفحه: `dpl_2cjZ62pDuPrDojoyv4s2Fdy43914`، commit کد `d9ceebdcc40b05675008373d7678886443fd63b3`، state READY، alias اصلی تأیید و `aliasError=null`. commit تست بعدی فقط تست را تغییر داده و به deployment جدید اپ نیاز ندارد.
+- وضعیت پروژه: توسعه ادامه دارد؛ لانچ عمومی اعلام نشده است.
