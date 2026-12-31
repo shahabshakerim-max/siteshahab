@@ -37,6 +37,32 @@ for (const route of criticalRoutes) {
   });
 }
 
+test("eight new AI implementation guides render in Persian and English", async ({ page }) => {
+  const slugs = [
+    "hotel-ai-governance",
+    "front-office-ai",
+    "hotel-finance-ai",
+    "hotel-hr-ai",
+    "hotel-security-ai",
+    "hospitality-data-ai",
+    "hotel-events-ai",
+    "hotel-wellness-ai",
+  ];
+
+  for (const slug of slugs) {
+    const persianResponse = await page.goto(`/industry/${slug}`);
+    expect(persianResponse?.status()).toBe(200);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".method-detail")).toHaveCount(3);
+
+    const englishResponse = await page.goto(`/en/industry/${slug}`);
+    expect(englishResponse?.status()).toBe(200);
+    await expect(page.locator("h1")).toContainText("AI for");
+    await expect(page.getByRole("heading", { name: "Operational workflows" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Suggested pilot" })).toBeVisible();
+  }
+});
+
 test("Persian and English hotel management maps share the same 14 departments", async ({ page }) => {
   const expectedIds = Array.from({ length: 14 }, (_, index) => `dept-${String(index + 1).padStart(2, "0")}`);
 
