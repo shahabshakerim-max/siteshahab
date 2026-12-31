@@ -212,4 +212,15 @@ test("Persian and English software cards render a brand image or accessible fall
   await page.goto("/en/software");
   await expect(page.locator(".software-logo img, .software-logo [role=img]")).toHaveCount(36);
 });
-\n\ntest("front-office AI project includes a bilingual technical blueprint and safety tests", async ({ page }) => {\n  await page.goto("/projects/guest-answer-assistant");\n  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();\n  await expect(page.getByText("مهمان پیام می‌دهد؛ سامانه فقط متن پیام", { exact: false })).toBeVisible();\n  await expect(page.getByText("معیار پیشنهادی شروع انتشار", { exact: false })).toBeVisible();\n  await page.goto("/en/projects/guest-answer-assistant");\n  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();\n  await expect(page.getByText("Proposed launch gate", { exact: false })).toBeVisible();\n  await expect(page.getByText("Never decide live rates", { exact: false })).toBeVisible();\n});\n
+
+
+test("front-office AI project includes a bilingual technical blueprint and safety tests", async ({ page }) => {
+  await page.goto("/projects/guest-answer-assistant");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("مهمان پیام می‌دهد؛ سامانه فقط متن پیام", { exact: false })).toBeVisible();
+  await expect(page.getByText("معیار پیشنهادی شروع انتشار", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/guest-answer-assistant");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("Proposed launch gate", { exact: false })).toBeVisible();
+  await expect(page.getByText("Never decide live rates", { exact: false })).toBeVisible();
+});
