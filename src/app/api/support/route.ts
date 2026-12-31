@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@/lib/supabase/server";
+import { checkPublicFormRateLimit } from "@/lib/public-form-rate-limit";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   let body: { name?: unknown; email?: unknown; question?: unknown; website?: unknown };
@@ -10,6 +11,9 @@ export async function POST(request: Request) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const question = typeof body.question === "string" ? body.question.trim().slice(0, 5000) : "";
   if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || question.length < 10) return NextResponse.json({ error: "نام، ایمیل معتبر و شرح درخواست (حداقل ۱۰ نویسه) الزامی است." }, { status: 400 });
+  const rateLimit = await checkPublicFormRateLimit(request, "support");
+  if (rateLimit === "limited") return NextResponse.json({ error: "تعداد درخواست‌ها بیش از حد مجاز است. ۱۵ دقیقه دیگر دوباره تلاش کنید." }, { status: 429, headers: { "Retry-After": "900" } });
+  if (rateLimit === "unavailable") return NextResponse.json({ error: "سامانه ثبت درخواست موقتاً در دسترس نیست. لطفاً بعداً تلاش کنید." }, { status: 503 });
   let supabase;
   try { supabase = await createClient(); } catch { return NextResponse.json({ error: "ذخیره درخواست در حال حاضر در دسترس نیست." }, { status: 503 }); }
   const id = randomUUID();
@@ -32,5 +36,5 @@ export async function POST(request: Request) {
       }
     } catch { emailSent = false; }
   }
-  return NextResponse.json({ success: true, ticketId: id, emailSent, message: emailSent ? "درخواست شما ثبت شد و برای بررسی مدیر اطلاع‌رسانی شد." : "درخواست شما با موفقیت در سامانه ثبت شد. اطلاع‌رسانی ایمیلی مدیر در حال حاضر فعال نیست." });
+  return NextResponse.json({ success: true, ticketId: id, emailSent, message: emailSent ? "درخواست شما ثبت شد و برای بررسی مدیر اطلاع‌رسانی شد." : "درخواست شما در سامانه ثبت شد؛ اما اطلاع‌رسانی ایمیلی مدیر هنوز پیکربندی نشده است." });
 }
