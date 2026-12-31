@@ -1987,3 +1987,4 @@ main img{-webkit-user-drag:none;user-drag:none}
 .software-directory-note{margin-top:24px;color:#6b7c88;font-size:11px;line-height:2}
 @media(max-width:900px){.software-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.software-directory-hero{padding:42px 0 32px}.software-directory-grid{grid-template-columns:1fr;gap:12px}.software-directory-card{min-height:0;padding:17px}.software-directory-section{padding-top:26px}}
+\n/* Readable, responsive code and prompt samples in implementation guides */\n.project-code-sample{display:block;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#f3f5f4;border:1px solid var(--editorial-line);border-radius:12px;padding:16px;margin:12px 0 20px;color:#243b43;font:13px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}\n.project-code-sample code{font:inherit}\n.project-technical-note{font-size:13px;color:#5b6d72}\n
