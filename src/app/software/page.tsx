@@ -174,7 +174,7 @@ export default function SoftwarePage(){
   </section>
   <section className="container section software-directory-section" aria-label="فهرست نرم‌افزارها و پلاگین‌ها">
    <div className="software-directory-grid">
-    {catalog.map((item,index)=><article className="software-directory-card" key={item.name} id={`catalog-${index+1}`}>
+    {catalog.map((item,index)=><article className="software-directory-card" key={item.name} id={index === domesticTools.length + tools.length ? "plugins" : `catalog-${index+1}`}>
      <div className="software-directory-card-top">
       <span className="software-directory-logo"><BrandLogo src={item.logo} name={item.name}/></span>
       <span className="software-directory-kind">{item.group}</span>
