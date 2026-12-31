@@ -26,7 +26,7 @@ export default function Header(){
  const [menuOpen,setMenuOpen]=useState(false);
  const [active,setActive]=useState(-1);
  const close=()=>{setMenuOpen(false);setActive(-1)};
- const langHref=en?(path.slice(3)||"/"):path.startsWith("/industry")?"/en/industry":path.startsWith("/knowledge")?"/en/knowledge":path.startsWith("/projects")?"/en/projects":path.startsWith("/software")?"/en/software":path.startsWith("/courses")?"/en/courses":"/en";
+ const toEnglish=()=>{if(path==="/")return "/en";const map:[string,string][]=[["/industry","/en/industry"],["/hotel-management","/en/hotel-management"],["/knowledge","/en/knowledge"],["/projects","/en/projects"],["/software","/en/software"],["/courses","/en/courses"],["/digital-marketing","/en/digital-marketing"],["/crm","/en/crm"],["/glossary","/en/glossary"],["/news","/en/news"],["/newsletter","/en/newsletter"],["/contact","/en/contact"],["/about","/en/about"],["/calculations","/en/calculations"],["/assistant","/en/assistant"],["/login","/en/login"]];const hit=map.find(([from])=>path===from||path.startsWith(from+"/"));return hit?hit[1]+path.slice(hit[0].length):"/en"};const langHref=en?(path.slice(3)||"/"):toEnglish();
  return <>
   <div className="topline"><div className="container topline-inner"><span>{en?"Practical AI for Hospitality, Hotels & Tourism":"مرجع فارسی هوش مصنوعی در هتلداری و گردشگری"}</span><div><Link href={en?"/en/about":"/about"}>{en?"About":"درباره ما"}</Link><Link href={en?"/en/contact":"/contact"}>{en?"Contact & partnerships":"تماس و همکاری"}</Link></div></div></div>
   <header className="site-header">
