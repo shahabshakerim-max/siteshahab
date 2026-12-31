@@ -83,11 +83,9 @@ export async function POST(request: Request) {
   }
   const excerpts = matches.slice(0, 3).map((item) => item.doc.content.slice(0, 620).trim()).filter(Boolean);
   const answer = isEnglish
-    ? (excerpts.length === 1
-      ? "Based on the Fardachi material available: " + excerpts[0] + "\n\nOpen the related page below for more context."
-      : "I found several related Fardachi resources. The available material indicates:\n\n" + excerpts.join("\n\n") + "\n\nOpen the related pages below for more detail.")
-    : (excerpts.length === 1
+    ? "I found relevant material in the Fardachi library, but the language model is not currently available to produce a reliable English summary. Please open the related English pages below for the source context."
+    : excerpts.length === 1
       ? "تا جایی که در مطالب فرداچی ثبت شده، " + excerpts[0] + "\n\nاگر بخواهی، صفحه مرتبط را هم از بخش پیوندهای پایین باز کن؛ توضیحات کامل‌تر آنجاست."
-      : "برای این موضوع چند مطلب مرتبط در فرداچی پیدا کردم. خلاصه چیزی که از محتوای سایت می‌شود گفت این است:\n\n" + excerpts.join("\n\n") + "\n\nبرای جزئیات و مثال‌های بیشتر، صفحه‌های مرتبط را از پیوندهای پایین باز کن.");
+      : "برای این موضوع چند مطلب مرتبط در فرداچی پیدا کردم. خلاصه چیزی که از محتوای سایت می‌شود گفت این است:\n\n" + excerpts.join("\n\n") + "\n\nبرای جزئیات و مثال‌های بیشتر، صفحه‌های مرتبط را از پیوندهای پایین باز کن.";
   return NextResponse.json({ links: matches.slice(0,4).map(x=>({title:x.doc.title,url:localizedPath(x.doc.path),kind:x.doc.kind})), answer, needsContact: false, mode: "retrieval-only" });
 }
