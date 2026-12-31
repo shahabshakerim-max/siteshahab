@@ -545,3 +545,13 @@
 - کنترل‌های الزامی: hard constraints برای قانون و قرارداد، تأیید انسانی، شفافیت و امکان اعتراض کارکنان، حذف شناسه مستقیم، منع نظارت پنهانی و تصمیمات خودکار استخدامی.
 - تست Playwright دوزبانه افزوده شد. وضعیت CI/Production هنوز پس از اجرای همین commit باید ثبت شود.
 - هیچ خرید، اشتراک، شارژ یا سرویس پولی مجاز نیست؛ `main` و PR #34 بدون تغییر و merge باقی می‌مانند.
+
+
+### 2027-01-01 — تأیید CI و انتشار Production پروژه HR
+- commit نهایی کد و تست: `b885b0773287c6339eb41ee54bbd8e192b008da0` روی `mail`.
+- CI run `53035816995`: موفق؛ npm audit صفر آسیب‌پذیری، lint و production build موفق، Chromium نصب شد، Playwright برابر ۹۴ passed و ۲ skipped در ۳۸٫۰ ثانیه.
+- اصلاحات قبل از موفقیت نهایی: خطای parse ناشی از نبود comma بین آخرین آیتم آرایه و شیء HR؛ سپس locator تست به متن واقعی منتشرشده تغییر کرد. هیچ خطای کد در اجرای نهایی باقی نماند.
+- Vercel deployment `dpl_FG7qMj3tTUwK3C5YbWv4vxRWGKkn`: target=production، source branch=`mail`، source SHA دقیق بالا، readyState=READY، alias اصلی `siteshahab.vercel.app` فعال، `aliasError=null`، ۴۲۲ صفحه استاتیک.
+- E2E پروژه HR: فارسی و انگلیسی، desktop و mobile، همه assertions موفق. دسترسی مستقیم HTTP از محیط container به علت DNS failure ممکن نشد؛ مرور بصری مستقل Production انجام‌شده ادعا نمی‌شود.
+- هشدار peer dependency ESLint 10 در نصب باقی است، اما lint/build و npm audit موفق‌اند؛ به‌عنوان backlog نگهداری شود.
+- فایل‌های مرجع پروژه در همین commit مستنداتی به‌روز می‌شوند؛ این commit فقط docs است و CI لازم ندارد. شاخه `main` و PR #34 بدون تغییر/merge؛ هزینه پولی صفر.
