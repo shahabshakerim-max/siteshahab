@@ -246,3 +246,16 @@ test("restaurant AI demand forecasting includes a bilingual operational blueprin
   await expect(page.getByText("Build a baseline from comparable weekdays", { exact: false })).toBeVisible();
   await expect(page.getByText("Never trade off food safety", { exact: false })).toBeVisible();
 });
+
+
+test("hotel revenue management project includes a bilingual forecasting and pricing blueprint", async ({ page }) => {
+  await page.goto("/projects/hotel-demand-pricing");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("snapshot رزرو و موجودی", { exact: false })).toBeVisible();
+  await expect(page.getByText("هیچ نوشتن خودکار در PMS/CRS/OTA", { exact: false })).toBeVisible();
+  await expect(page.getByText("تبانی قیمت", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/hotel-demand-pricing");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("rolling-origin temporal back-tests", { exact: false })).toBeVisible();
+  await expect(page.getByText("Never change a rate in PMS, CRS or OTA systems", { exact: false })).toBeVisible();
+});
