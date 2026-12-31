@@ -234,3 +234,15 @@ test("housekeeping AI project includes a bilingual operational blueprint", async
   await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
   await expect(page.getByText("Do not create employee scores", { exact: false })).toBeVisible();
 });
+
+
+test("restaurant AI demand forecasting includes a bilingual operational blueprint", async ({ page }) => {
+  await page.goto("/projects/restaurant-waste-forecast");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("خط مبنا را با میانگین روزهای مشابه", { exact: false })).toBeVisible();
+  await expect(page.getByText("ایمنی غذا، زنجیره سرد", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/restaurant-waste-forecast");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("Build a baseline from comparable weekdays", { exact: false })).toBeVisible();
+  await expect(page.getByText("Never trade off food safety", { exact: false })).toBeVisible();
+});
