@@ -1061,3 +1061,10 @@ ROI = بازده سرمایه‌گذاری
 - مسیرهای فارسی و انگلیسی پروژه بازاریابی در آزمون مرورگر CI بررسی شدند؛ مسیر Revenue Management نیز در route manifest تولیدشده وجود دارد. تلاش برای دسترسی مستقیم HTTP از web reader و محیط container در این نشست به علت عدم دسترسی شبکه/نام دامنه ممکن نشد؛ بنابراین QA مستقیم HTTP/بصری Production ادعا نمی‌شود.
 - هشدار peer dependency موجود بین ESLint 10.17.0 و پلاگین‌های ESLint وابسته به Next.js همچنان در نصب ظاهر می‌شود؛ lint/build موفق و audit صفر آسیب‌پذیری است. این هشدار باید در ممیزی وابستگی مستقل رفع شود.
 - هیچ هزینه/اشتراک/شارژی انجام نشد؛ فقط branch mail تغییر کرد؛ main و PR #34 دست‌نخورده ماندند. انتشار روی دامنه اصلی به معنی لانچ عمومی سایت نیست.
+### تثبیت نهایی وابستگی‌ها و انتشار مجدد — ۲۰۲۶-۱۲-۳۱
+- برای رفع هشدار peer dependency، ESLint 9.39.5 آزمایش شد؛ lint/build و ۹۲ تست موفق شدند، اما npm آن نسخه را deprecated و خارج از پشتیبانی اعلام کرد. برای پرهیز از pin کردن نسخه منسوخ، ESLint 10.17.0 حفظ شد؛ هشدار peer range در پلاگین‌های داخلی eslint-config-next 16.5.3 همچنان غیرمسدودکننده است و به‌عنوان debt وابستگی ثبت می‌شود.
+- CI نهایی پس از بازگردانی ESLint 10.17.0: run 53034373223 موفق؛ npm audit با صفر آسیب‌پذیری، lint، production build، Chromium و Playwright؛ ۹۲ passed و ۲ skipped در ۳۵٫۶ ثانیه.
+- آخرین commit برنامه/lockfile تأییدشده: 2e640b23f604ebc2ec3bafec448ff44374ad496b روی mail.
+- انتشار Production نهایی: dpl_5ExCbGRwpPgZvCvoeUPPCrsUhjfF؛ READY؛ alias اصلی siteshahab.vercel.app فعال؛ aliasError=null؛ build completed و ۴۲۰ صفحه ایستا تولید شد.
+- آزمون‌های E2E برای صفحه بازاریابی در دو زبان و desktop/mobile موفق‌اند. دسترسی مستقیم HTTP/بصری Production از web reader و محیط container در این نشست به علت محدودیت شبکه ممکن نشد؛ بنابراین ادعای QA بصری مستقیم نداریم.
+- مستندات عملیاتی و این مرجع در ادامه همین شاخه mail به‌روز می‌شوند؛ main و PR #34 دست‌نخورده باقی می‌مانند.
