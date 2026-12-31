@@ -389,3 +389,12 @@
 - Commit: `a5b172d1ad6bed8baa212138655dce2b854ecca1`.
 - این تغییر زیرساخت محتوای دستی است؛ ربات رصد، ترجمه یا انتشار زمان‌بندی‌شده هر سه روز ایجاد/فعال نشده است. صحت و تازگی منابع باید در مرحله ممیزی تحریریه بررسی شود.
 - نتیجه Build/Playwright/Production و QA مرورگر پس از این commit هنوز ثبت نشده است؛ تا دریافت نتیجه، انتشار و صحت اجرا تأییدشده محسوب نمی‌شود.
+
+
+### ۲۰۲۶-۱۲-۳۱ — انتشار اصلاحات اخبار در محیط ساخت
+- commit کد نهایی `8f6bc9d9dbb525eb1368eb61ee45259097fd6b57` روی branch `mail`.
+- Vercel Production deployment `dpl_4FXSPMMU5BU35A4fPGP8ykKK1XXQ` به `READY` رسید؛ alias اصلی `siteshahab.vercel.app` موجود و `aliasError=null` است. این deployment برای ادامه ساخت است، نه اعلام لانچ سایت.
+- Vercel build: npm ci موفق، npm audit بدون آسیب‌پذیری، Next.js compile و TypeScript موفق؛ ۴۰۲ صفحه استاتیک در مرحله تولید گزارش شد. هشدار peer dependency ESLint 10 باقی است.
+- HTTP check: مسیرهای `/news` و `/en/news` هر دو ۲۰۰ برگرداندند و داده‌های خبری هر زبان در HTML دیده شد. این آزمون پاسخ HTTP است، نه QA کامل مرورگر.
+- GitHub Actions run `53019992188`: npm ci، npm audit، lint و production build موفق؛ نصب Chromium در حال اجرا و Playwright هنوز اجرا نشده است. وضعیت E2E تأییدنشده باقی می‌ماند.
+- گردآوری خودکار سه‌روزه فعال نشده؛ اخبار فعلی هنوز محتوای دستی و نیازمند راستی‌آزمایی/بازبینی تحریریه‌اند.
