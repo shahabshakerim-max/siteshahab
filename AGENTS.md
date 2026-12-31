@@ -62,3 +62,10 @@ Use `.agents/skills/design-taste-frontend/SKILL.md` and `.agents/skills/web-inte
 - Keep `PROJECT_OPERATING_LOG.md` as the persistent source of truth for branch policy, canonical template, important file paths, known issues, deployment history, and next checks.
 - Verify navigation links in both the primary desktop header and the mobile drawer. Utility links About and Contact must remain visible; never hide the only instance with broad CSS selectors.
 - A successful build is not visual QA. Report separately what was source-checked, build-checked, live-domain-checked, and browser-interaction-tested.
+
+
+## Single canonical project memory
+- At the start of every task, read `PROJECT_CONTEXT.md` from branch `mail`. It is the single consolidated source of truth and embeds the project history plus snapshots of engineering, brand, design and SEO policies.
+- Do not require reading multiple policy/history files just to recover project context. Open a separate specialist document only when the exact code/content area being changed requires it.
+- Every material decision, rule change, deployment and QA result must be recorded in `PROJECT_CONTEXT.md` in a dated entry. Keep this master file current; secondary docs are supporting copies.
+- All edits remain on branch `mail`; the zero-cost-only and simultaneous Persian/English rules in `PROJECT_CONTEXT.md` are mandatory.
