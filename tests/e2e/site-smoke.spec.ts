@@ -265,7 +265,7 @@ test("hotel AI marketing and direct-sales project includes bilingual campaign go
   await page.goto("/projects/hotel-ai-marketing-sales");
   await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
   await expect(page.getByText("فهرست suppression", { exact: false })).toBeVisible();
-  await expect(page.getByText("last-click", { exact: false })).toBeVisible();
+  await expect(page.locator("b").filter({ hasText: "فقط آمار last-click" })).toBeVisible();
   await expect(page.getByText("هیچ فراخوان ارسال انجام ندهد", { exact: false })).toBeVisible();
   await page.goto("/en/projects/hotel-ai-marketing-sales");
   await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
