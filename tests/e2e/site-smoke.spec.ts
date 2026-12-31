@@ -284,3 +284,14 @@ test("hotel AI workforce planning includes bilingual workload, labour and fairne
   await expect(page.getByText("hard constraints", { exact: false }).first()).toBeVisible();
   await expect(page.getByText("Do not profile individual attrition", { exact: false })).toBeVisible();
 });
+
+test("AI guest experience guide includes privacy, escalation and human approval safeguards", async ({ page }) => {
+  await page.goto("/projects/hotel-ai-guest-experience");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("نام، شماره اتاق، شماره رزرو", { exact: false })).toBeVisible();
+  await expect(page.getByText("پاسخ مهمان، جبران خدمت", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/hotel-ai-guest-experience");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("Safety, security, health", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Do not perform financial or guest-contact actions", { exact: false })).toBeVisible();
+});
