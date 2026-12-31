@@ -898,3 +898,14 @@ ROI = بازده سرمایه‌گذاری
 - پوشش تست E2E فعلی شامل حدود ۲۵ مسیر کلیدی، یک بررسی overflow صفحه خانه در viewport موبایل، منوی موبایل، ShareBar، anchor پلاگین، redirect انگلیسی، فرم‌های تماس/خبرنامه از نظر نمایش و چند صفحه جزئیات است. ارسال واقعی فرم‌ها و تأیید ذخیره در Supabase/ارسال ایمیل هنوز تست نشده است؛ تست بصری زنده نیز باز است.
 - موارد باز مرحله ممیزی: (۱) تکمیل deployment و تأیید alias اصلی، (۲) اجرای موفق lint/build/Playwright روی commit اصلاح‌شده، (۳) QA بصری و تعاملات در مرورگر واقعی، (۴) ارسال آزمایشی کنترل‌شده فرم و تأیید رکورد Supabase/وضعیت ایمیل بدون افشای داده، (۵) بررسی لینک‌ها و لوگوهای دایرکتوری، (۶) ارزیابی peer dependency ESLint.
 - هیچ تغییری در `main` یا PR #34 انجام نشد؛ هیچ سرویس پولی یا شارژ اعتبار استفاده نشد.
+
+
+### تکمیل انتشار اصلاح lint — ۲۰۲۶-۱۲-۳۱
+- Vercel deployment اصلاح lint با شناسه `dpl_58KYT4vx7NYA5P6CWg4Zv9Vugzfc` به وضعیت نهایی `READY` رسید؛ `aliasError=null`.
+- commit کد deploy شده: `e3ee25e4ffe3f3fcd02b318332575f54790a60ca` روی شاخه `mail`.
+- aliasهای ثبت‌شده در metadata deployment شامل `siteshahab.vercel.app`، `siteshahab-shahabshakerim-7527.vercel.app` و `siteshahab-git-mail-shahabshakerim-7527.vercel.app` هستند؛ اتصال دامنه اصلی در metadata deployment تأیید شد.
+- لاگ Build در Vercel: نصب `npm ci` موفق، `npm audit` صفر آسیب‌پذیری، کامپایل Next.js موفق در ۷.۳ ثانیه و مرحله TypeScript آغاز و در ادامه Build به READY رسید. هشدارهای peer dependency ESLint 10 باقی‌اند.
+- GitHub Actions برای commit اصلاح‌شده: lint و production build هر دو با موفقیت کامل شدند. مرحله نصب Chromium و Playwright در دو run موازی لغو شدند؛ بنابراین هیچ نتیجه موفقی برای E2E ثبت نمی‌شود.
+- run کیفیت `53015676510` پس از لغو، با ابزار GitHub برای اجرای مجدد job درخواست شد؛ آخرین وضعیت مشاهده‌شده `pending` بود و هنوز job جدید/نتیجه نهایی در دسترس نبود.
+- تلاش مجدد دسترسی HTTP از محیط container به مسیرهای دامنه اصلی نیز با `Temporary failure in name resolution` شکست خورد؛ QA مرورگر زنده همچنان انجام‌نشده است.
+- نتیجه دقیق: اصلاح lint در Production deploy شده و deployment READY/alias اصلی تأیید است؛ lint و build موفق‌اند؛ Playwright و QA بصری/تعامل زنده هنوز تأیید نشده‌اند.
