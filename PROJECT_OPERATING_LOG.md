@@ -576,3 +576,12 @@
 - commitهای متوالی همین مرحله: فارسی `e5fff35062e0a81f96794fc9788327704405b546`، انگلیسی `971e58b111d79dfaa02187d4f70862981068d24f`، تست `3ca077f6dcc2edfc1e618d569ef3c031d3bd03b0`؛ commit مستندات در ادامه ثبت می‌شود.
 - CI و Production deployment هنوز در زمان ثبت این یادداشت تأیید نشده‌اند؛ تا موفقیت CI و READY شدن deployment و تأیید alias، انتشار موفق اعلام نشود.
 - فقط branch `mail` تغییر می‌کند؛ `main` و PR #34 merge نمی‌شوند؛ هزینه پولی صفر.
+
+
+### تکمیل و انتشار Production پروژه هشتم — مرکز هوشمند عملیات هتل (2027-01-01)
+- commit نهایی کد و تست: `040fae96ce840c85e91e85f07b73a6a6de7978d8` روی branch `mail`.
+- CI نهایی GitHub Actions run `53049497819`: conclusion=success؛ npm ci، npm audit با صفر آسیب‌پذیری، lint، production build، Chromium و Playwright موفق؛ ۹۸ passed و ۲ skipped در ۵۸٫۵ ثانیه. خطاهای قبلی تست شامل جداکننده آرایه و selectorهای تکراری responsive بود که پیش از اجرای نهایی اصلاح شدند.
+- Vercel deployment `dpl_AxqJPjYfjQCChhJ9i3Hg8TRa6Dvx`: Production، source branch `mail`، SHA دقیق بالا، `READY`، alias اصلی `siteshahab.vercel.app` فعال، `aliasError=null`؛ ۴۲۶ صفحه استاتیک تولید شد.
+- آزمون E2E صفحه فارسی و انگلیسی روی desktop و mobile موفق است. web reader نتوانست URLهای عمومی فارسی/انگلیسی را باز کند؛ QA بصری مستقل Production انجام‌شده ادعا نمی‌شود.
+- هشدار peer dependency ESLint 10.17.0 با پلاگین‌های فعلی eslint-config-next باقی است، اما lint/build/audit موفق‌اند. Vercel حین build تغییرات موقت tsconfig را گزارش کرد؛ هیچ تغییر tsconfig در commit انجام نشد.
+- فقط branch `mail` تغییر کرد؛ `main` دست‌نخورده و PR #34 باز و merge نشده باقی ماند؛ هزینه پولی صفر؛ Production deployment به معنی لانچ عمومی نیست.
