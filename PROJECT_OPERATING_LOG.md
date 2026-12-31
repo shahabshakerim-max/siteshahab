@@ -476,3 +476,16 @@
 - build خروجی Next.js 16.5.3 موفق؛ ۴۱۸ صفحه در مرحله تولید صفحات ایستا گزارش شد. هشدار peer dependency ESLint 10 با پلاگین‌های فعلی همچنان در npm دیده می‌شود، اما audit آسیب‌پذیری صفر است.
 - QA مرورگر Playwright روی commit نهایی موفق است؛ دسترسی مستقیم web به دامنه عمومی در این نشست ممکن نشد و QA بصری Production را تأییدشده اعلام نمی‌کنیم.
 - هیچ هزینه یا شارژ خارجی انجام نشد؛ `main` و PR #34 دست‌نخورده‌اند؛ سایت همچنان در مرحله توسعه است و لانچ عمومی اعلام نشده است.
+
+
+### ۲۰۲۶-۱۲-۳۱ — blueprint پیش‌بینی تقاضای F&B و کاهش دورریز
+- `restaurant-waste-forecast` در فارسی و انگلیسی به blueprint اجرایی مجهز شد.
+- فایل‌های تغییرکرده: `src/lib/project-guides.ts`, `src/lib/english-parity.ts`, `tests/e2e/site-smoke.spec.ts`.
+- workflow شامل ترکیب POS، رزرو، رویداد، recipe BOM، yield، موجودی، سفارش در راه و safety stock است. خط مبنا با روزهای مشابه ساخته می‌شود و مدل ساده با split زمانی در برابر baseline سنجیده می‌شود؛ مدل پیچیده‌تر فقط در صورت بهبود خارج از نمونه پذیرفته می‌شود.
+- خروجی شامل forecast range، محاسبه gross/net ingredient demand، پیشنهاد prep و purchase و ریسک stockout است؛ تصمیم خرید و تولید با سرآشپز/مسئول خرید می‌ماند.
+- شش آزمون پذیرش برای رویداد گروهی، موجودی و safety stock، تبدیل واحد، داده رویداد ناقص، تاریخ مصرف و دستور ناایمن تعریف شد.
+- GitHub Actions run `53027411945`: موفق؛ npm ci و audit موفق (۰ آسیب‌پذیری)، lint موفق، production build موفق، Chromium نصب موفق، Playwright برابر ۸۸ passed و ۲ skipped در ۵۱٫۴ ثانیه.
+- آخرین commit کد و تست: `47a4b83110eb5ccbc276b3a5668adfd06d9f1896` روی branch `mail`.
+- Vercel Production deployment `dpl_GXwRyWfS2AY1KUjp3nxE2ofDqc5S`: `READY`، branch `mail` و SHA دقیق بالا، alias اصلی `siteshahab.vercel.app` فعال، `aliasError=null`. Build Completed در ۳۴ ثانیه؛ مسیرهای پروژه در خروجی route manifest وجود دارند.
+- npm install همچنان هشدار peer dependency بین ESLint 10.17.0 و پلاگین‌های ESLint مورد استفاده Next.js 16.5.3 می‌دهد؛ build و lint موفق‌اند و audit آسیب‌پذیری صفر است. این هشدار هنوز باید در ممیزی وابستگی جداگانه رفع شود.
+- هیچ خرید/اشتراک/شارژی انجام نشد؛ فقط branch `mail` تغییر کرد؛ `main` و PR #34 دست‌نخورده‌اند. انتشار روی دامنه اصلی به معنی لانچ عمومی نیست.
