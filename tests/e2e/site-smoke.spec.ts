@@ -6,7 +6,7 @@ const criticalRoutes = [
   "/digital-marketing",
   "/crm",
   "/knowledge/hotel-ai-pilot-blueprint",
-  "/admin/comments",
+  "/admin/comments",\n  "/en",\n  "/en/hotel-management",\n  "/en/industry",\n  "/en/knowledge",\n  "/en/knowledge/iran-ai-adoption-study",\n  "/en/projects",\n  "/en/projects/guest-answer-assistant",\n  "/en/glossary",\n  "/en/glossary/revpar",\n  "/en/courses",\n  "/en/courses/ai-basics",\n  "/en/news",\n  "/en/software",\n  "/en/calculations",\n  "/en/assistant",\n  "/en/about",\n  "/en/contact",\n  "/en/newsletter",\n  "/en/login",
 ];
 
 for (const route of criticalRoutes) {
@@ -45,7 +45,7 @@ test("English software directory includes app integrations without training modu
   await page.goto("/en/software");
   await expect(page.getByRole("heading", { name: "Hotel software, AI tools and connected apps" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "ALL Accor" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Duve" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Musafir | Cycass" })).toBeVisible();
   await expect(page.locator("#integrations")).toHaveCount(1);
   await expect(page.locator(".software-grid > .software-card")).toHaveCount(36);
   await expect(page.getByText("Training paths")).toHaveCount(0);
@@ -86,4 +86,41 @@ test("article share menu opens with the expected channels", async ({ page }) => 
   await expect(page.getByRole("link", { name: "واتساپ" })).toBeVisible();
   await expect(page.getByRole("link", { name: "تلگرام" })).toBeVisible();
   await expect(page.getByRole("link", { name: "لینکدین" })).toBeVisible();
+});
+
+test("English knowledge and project detail pages render full guides", async ({ page }) => {
+  await page.goto("/en/knowledge/iran-ai-adoption-study");
+  await expect(page.getByRole("heading", { name: /What makes AI adoption succeed/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Practical implementation steps" })).toBeVisible();
+  await page.goto("/en/projects/guest-answer-assistant");
+  await expect(page.getByRole("heading", { name: "Hotel guest answer assistant" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Prerequisites" })).toBeVisible();
+});
+
+test("English glossary and industry details render in English", async ({ page }) => {
+  await page.goto("/en/glossary/revpar");
+  await expect(page.getByRole("heading", { name: "Revenue per Available Room (RevPAR)" })).toBeVisible();
+  await page.goto("/en/industry/guest-experience");
+  await expect(page.getByRole("heading", { name: "AI for Guest Experience" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Suggested pilot" })).toBeVisible();
+});
+
+test("English contact and newsletter pages have independent forms", async ({ page }) => {
+  await page.goto("/en/contact");
+  await expect(page.getByRole("heading", { name: "Contact and partnership form" })).toBeVisible();
+  await expect(page.getByLabel("Full name")).toBeVisible();
+  await expect(page.getByLabel("Email address")).toBeVisible();
+  await page.goto("/en/newsletter");
+  await expect(page.getByRole("heading", { name: "Subscribe" })).toBeVisible();
+  await expect(page.getByLabel("Email address")).toBeVisible();
+});
+
+test("English assistant and sign-in pages use English interfaces", async ({ page }) => {
+  await page.goto("/en/assistant");
+  await expect(page.getByRole("heading", { name: "Ask better questions about AI in hospitality." })).toBeVisible();
+  await expect(page.getByPlaceholder(/How could a 40-room hotel/)).toBeVisible();
+  await page.goto("/en/login");
+  await expect(page.getByRole("heading", { name: "Your professional learning space" })).toBeVisible();
+  await expect(page.getByText("Sign in with email")).toBeVisible();
+  await expect(page.getByText("Create an account")).toBeVisible();
 });
