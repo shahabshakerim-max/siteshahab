@@ -259,3 +259,16 @@ test("hotel revenue management project includes a bilingual forecasting and pric
   await expect(page.getByText("rolling-origin temporal back-tests", { exact: false })).toBeVisible();
   await expect(page.getByText("Never change a rate in PMS, CRS or OTA systems", { exact: false })).toBeVisible();
 });
+
+
+test("hotel AI marketing and direct-sales project includes bilingual campaign governance and measurement", async ({ page }) => {
+  await page.goto("/projects/hotel-ai-marketing-sales");
+  await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
+  await expect(page.getByText("فهرست suppression", { exact: false })).toBeVisible();
+  await expect(page.getByText("last-click", { exact: false })).toBeVisible();
+  await expect(page.getByText("هیچ فراخوان ارسال انجام ندهد", { exact: false })).toBeVisible();
+  await page.goto("/en/projects/hotel-ai-marketing-sales");
+  await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
+  await expect(page.getByText("Do not claim causality from last-click attribution", { exact: false })).toBeVisible();
+  await expect(page.getByText("Never send a campaign", { exact: false })).toBeVisible();
+});
