@@ -24,8 +24,19 @@ export default function sitemap():MetadataRoute.Sitemap{
   {url:siteUrl+"/assistant",changeFrequency:"monthly",priority:.5},
   {url:siteUrl+"/courses",changeFrequency:"weekly",priority:.8},
   {url:siteUrl+"/software",changeFrequency:"monthly",priority:.8},
-  {url:siteUrl+"/en/software",changeFrequency:"monthly",priority:.7},
-  {url:siteUrl+"/en/plugins",changeFrequency:"monthly",priority:.65},
+  {url:siteUrl+"/en/hotel-management",changeFrequency:"monthly",priority:.9},
+  {url:siteUrl+"/en/industry",changeFrequency:"weekly",priority:.85},
+  {url:siteUrl+"/en/digital-marketing",changeFrequency:"weekly",priority:.8},
+  {url:siteUrl+"/en/crm",changeFrequency:"weekly",priority:.8},
+  {url:siteUrl+"/en/knowledge",changeFrequency:"weekly",priority:.8},
+  {url:siteUrl+"/en/news",changeFrequency:"daily",priority:.75},
+  {url:siteUrl+"/en/projects",changeFrequency:"monthly",priority:.8},
+  {url:siteUrl+"/en/software",changeFrequency:"monthly",priority:.8},
+  {url:siteUrl+"/en/courses",changeFrequency:"weekly",priority:.75},
+  {url:siteUrl+"/en/glossary",changeFrequency:"monthly",priority:.7},
+  {url:siteUrl+"/en/calculations",changeFrequency:"monthly",priority:.7},
+  {url:siteUrl+"/en/assistant",changeFrequency:"monthly",priority:.6},
+
   ...industryArticles.map(a=>({url:siteUrl+"/knowledge/"+a.slug,changeFrequency:"monthly" as const,priority:.8,images:[heroImage]})),
   ...courses.map(c=>({url:siteUrl+"/courses/"+c.slug,lastModified:new Date(c.updatedAt),changeFrequency:"monthly" as const,priority:.65}))
  ];
