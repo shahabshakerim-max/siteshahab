@@ -489,3 +489,14 @@
 - Vercel Production deployment `dpl_GXwRyWfS2AY1KUjp3nxE2ofDqc5S`: `READY`، branch `mail` و SHA دقیق بالا، alias اصلی `siteshahab.vercel.app` فعال، `aliasError=null`. Build Completed در ۳۴ ثانیه؛ مسیرهای پروژه در خروجی route manifest وجود دارند.
 - npm install همچنان هشدار peer dependency بین ESLint 10.17.0 و پلاگین‌های ESLint مورد استفاده Next.js 16.5.3 می‌دهد؛ build و lint موفق‌اند و audit آسیب‌پذیری صفر است. این هشدار هنوز باید در ممیزی وابستگی جداگانه رفع شود.
 - هیچ خرید/اشتراک/شارژی انجام نشد؛ فقط branch `mail` تغییر کرد؛ `main` و PR #34 دست‌نخورده‌اند. انتشار روی دامنه اصلی به معنی لانچ عمومی نیست.
+
+
+### ۲۰۲۶-۱۲-۳۱ — blueprint مدیریت درآمد و پیش‌بینی تقاضای هتل
+- پروژه `hotel-demand-pricing` در `src/lib/project-guides.ts` و `src/lib/english-parity.ts` به blueprint اجرایی فارسی/انگلیسی ارتقا یافت؛ مسیر پروژه تغییر نکرد.
+- گردش‌کار: snapshot رزرو و موجودی، on-the-books، pickup، لغو/عدم مراجعه، segment mix، ظرفیت قابل‌فروش، رویدادهای تأییدشده، baseline و back-test زمانی، عدم‌قطعیت و پیشنهاد نرخ با لحاظ هزینه و کمیسیون.
+- روش سنجش: rolling-origin temporal validation و MAE/WAPE/bias به تفکیک افق، نوع اتاق و segment؛ جلوگیری از random split و data leakage.
+- هشت آزمون پذیرش و پایلوت شش‌هفته‌ای اضافه شد؛ آزمون‌ها snapshot تاریخی مفقود، اشغال on-the-books، رویداد نامعتبر، منبع غیرمجاز رقبا، bias، تبعیض، overbooking و API نوشتن OTA را پوشش می‌دهند.
+- کنترل‌های ایمنی: عدم نوشتن خودکار نرخ در PMS/CRS/OTA، عدم overbooking خودکار، حذف هویت مهمان، منبع مجاز رقبا، منع تبانی قیمت و معیارهای تبعیض‌آمیز، تأیید انسانی مدیر درآمد.
+- تست E2E دوزبانه برای blueprint و کنترل‌های کلیدی اضافه شد. نتیجه CI و deployment پس از اجرا در همین دفتر ثبت می‌شود.
+- محتوا پیشنهاد اجرایی آموزشی است؛ اتصال زنده، پایلوت واقعی در هتل یا اثر مالی محقق‌شده ادعا نشده است.
+- فقط شاخه `mail` مجاز است؛ `main` و PR #34 دست‌نخورده می‌مانند. هیچ سرویس پولی، اشتراک یا شارژی استفاده نمی‌شود.
