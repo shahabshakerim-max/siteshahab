@@ -278,7 +278,7 @@ test("hotel AI workforce planning includes bilingual workload, labour and fairne
   await page.goto("/projects/hotel-ai-workforce-planning");
   await expect(page.getByRole("heading", { name: "۹. نقشه فنی و نمونه اجرایی دستیار" })).toBeVisible();
   await expect(page.getByText("قانون کار، قرارداد، ساعات استراحت", { exact: false })).toBeVisible();
-  await expect(page.getByText("هیچ برنامه‌ای منتشر نمی‌شود", { exact: false })).toBeVisible();
+  await expect(page.getByText("انتشار نیازمند تأیید انسانی است", { exact: false })).toBeVisible();
   await page.goto("/en/projects/hotel-ai-workforce-planning");
   await expect(page.getByRole("heading", { name: "Technical blueprint and working test plan" })).toBeVisible();
   await expect(page.getByText("hard constraints", { exact: false }).first()).toBeVisible();
