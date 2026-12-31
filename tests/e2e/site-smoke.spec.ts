@@ -47,6 +47,7 @@ test("English software directory includes app integrations without training modu
   await expect(page.getByRole("heading", { name: "ALL Accor" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Duve" })).toBeVisible();
   await expect(page.locator("#integrations")).toHaveCount(1);
+  await expect(page.locator(".software-grid > .software-card")).toHaveCount(36);
   await expect(page.getByText("Training paths")).toHaveCount(0);
   await expect(page.getByText("Learning steps and practice")).toHaveCount(0);
 });
