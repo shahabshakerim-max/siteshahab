@@ -272,3 +272,14 @@
 - GitHub Actions برای همین SHA: run `53011133446` در صف اجرا است؛ lint/build/audit/Playwright هنوز نتیجه نهایی ندارند.
 - تست مرورگری زنده روی دامنه Production هنوز انجام نشده است؛ نتیجه Playwright CI جداگانه ثبت خواهد شد.
 - باقیمانده‌های ممیزی قبلی (اتصال GA4/Search Console، اتوماسیون خبر سه‌روزه و peer warning افزونه‌های ESLint) همچنان باز هستند و در این تغییر دست‌کاری نشده‌اند.
+
+
+### تکمیل Build و Playwright — ۲۰۲۶-۱۲-۳۱
+- Production deployment نهایی: `dpl_5WHyhduSduAsS41AJEAWwvWHGazq`؛ commit کد `8ee2a5fd0969864cbaa6d6e7009dde82523b05ee`؛ branch `mail`؛ وضعیت نهایی `READY`؛ `aliasError=null`.
+- Alias رسمی `siteshahab.vercel.app` در فهرست aliasهای deployment نهایی تأیید شد. aliasهای team و branch نیز موجودند.
+- Vercel Build: نصب `npm ci` موفق؛ `npm audit` برابر `found 0 vulnerabilities`؛ Next.js 16.5.3؛ کامپایل موفق؛ TypeScript موفق؛ ۳۲۰ صفحه ایستا تولید شد؛ Build و Deploy outputs کامل شدند.
+- GitHub Actions run `53011165971` روی آخرین commit مستندات `47f9c9304e1b9bc20a3c1f737aee8dffd3ff9d46` با نتیجه `success` پایان یافت. مراحل npm ci، audit، lint، build و Playwright موفق بودند؛ audit: صفر آسیب‌پذیری در همه شدت‌ها؛ Playwright: ۲۸ passed و ۲ skipped.
+- تست‌های جدید دایرکتوری انگلیسی (۳۶ کارت)، redirect قدیمی، anchor پلاگین فارسی، فرم تماس، منوی موبایل و ShareBar در اجرای Playwright CI قرار گرفتند و کل مجموعه موفق شد.
+- دامنه Production با ابزار مرورگر وب مستقیم باز نشد؛ بنابراین تست دیداری زنده روی `siteshahab.vercel.app` انجام‌نشده محسوب می‌شود. وضعیت READY و اتصال alias از Vercel تأیید شده و QA تعاملی از طریق Chromium در GitHub Actions روی همان کد موفق است.
+- هشدار peer dependency برای ESLint 10 و برخی افزونه‌های ESLint همچنان در نصب گزارش می‌شود؛ lint/build/test موفق‌اند، اما peer range upstream هنوز هم‌راستا نشده است.
+- اتوماسیون خبر هر سه روز و اتصال Search Console/GA4 هنوز خارج از محدوده این مرحله و تأییدنشده باقی مانده‌اند.
