@@ -43,11 +43,11 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    __fardachiGaLoaded?: boolean;
+    __fardachiGtmLoaded?: boolean;
   }
 }
 
-const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 const consentKey = "fardachi-analytics-consent-v1";
 
 export default function GoogleAnalytics() {
@@ -73,7 +73,7 @@ export default function GoogleAnalytics() {
   };
 
   useEffect(() => {
-    if (!measurementId || consent !== "accepted") {
+    if (!gtmId || consent !== "accepted") {
       if (consent === "rejected") {
         window.gtag?.("consent", "update", {
           analytics_storage: "denied",
@@ -81,6 +81,7 @@ export default function GoogleAnalytics() {
           ad_user_data: "denied",
           ad_personalization: "denied",
         });
+        lastPageRef.current = "";
       }
       return;
     }
@@ -90,15 +91,14 @@ export default function GoogleAnalytics() {
       window.gtag = (...args: unknown[]) => {
         window.dataLayer?.push(args);
       };
-      window.gtag("consent", "default", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-      window.gtag("js", new Date());
-      window.gtag("config", measurementId, {send_page_view: false});
     }
+
+    window.gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
     window.gtag("consent", "update", {
       analytics_storage: "granted",
       ad_storage: "denied",
@@ -107,26 +107,30 @@ export default function GoogleAnalytics() {
     });
 
     const handleLoad = () => {
-      window.__fardachiGaLoaded = true;
+      window.__fardachiGtmLoaded = true;
       loadedRef.current = true;
-      sendPageView(pathnameRef.current);
+      // The GTM Google tag sends the initial page_view on Initialization.
+      // Subsequent App Router navigations are sent below.
+      lastPageRef.current = pathnameRef.current + window.location.search;
     };
 
-    const existing = document.getElementById("fardachi-ga4-script") as HTMLScriptElement | null;
-    if (window.__fardachiGaLoaded) {
+    if (window.__fardachiGtmLoaded) {
       loadedRef.current = true;
       sendPageView(pathnameRef.current);
       return;
     }
+
+    const existing = document.getElementById("fardachi-gtm-script") as HTMLScriptElement | null;
     if (existing) {
       existing.addEventListener("load", handleLoad, {once: true});
       return () => existing.removeEventListener("load", handleLoad);
     }
 
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     const script = document.createElement("script");
-    script.id = "fardachi-ga4-script";
+    script.id = "fardachi-gtm-script";
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
     script.addEventListener("load", handleLoad, {once: true});
     document.head.appendChild(script);
     return () => script.removeEventListener("load", handleLoad);
@@ -137,6 +141,15 @@ export default function GoogleAnalytics() {
   }, [pathname, consent]);
 
   const choose = (choice: Exclude<ConsentChoice, null>) => {
+    if (choice === "rejected") {
+      window.gtag?.("consent", "update", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
+      lastPageRef.current = "";
+    }
     persistConsent(choice);
   };
 
@@ -147,10 +160,11 @@ export default function GoogleAnalytics() {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+    lastPageRef.current = "";
     persistConsent(null);
   };
 
-  if (!measurementId) return null;
+  if (!gtmId) return null;
 
   const panelStyle = {
     position: "fixed" as const,

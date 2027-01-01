@@ -949,3 +949,12 @@
 - شناسه GTM `GTM-PGJH29MH` همچنان نصب نشده است؛ مسیر مستقیم GA4 حفظ می‌شود تا رهگیری دوگانه رخ ندهد.
 - این تغییر متغیر به‌تنهایی به معنی فعال‌شدن Analytics نیست: کد باید در نسخه‌ای که به Production می‌رسد وارد layout شده باشد، deployment موفق و رضایت کاربر تأیید شود و رویداد Realtime در GA4 مشاهده شود.
 - درخواست حذف شناسه قدیمی از خود حساب Google Analytics ثبت شد؛ ابزار مدیریتی GA4 برای حذف Data Stream/Property در دسترس این نشست نیست. حذف از حساب Google انجام‌شده تلقی نشود. حذف/غیرفعال‌سازی شناسه قدیمی از پیکربندی سایت انجام شده است.
+
+
+### ۲۰۲۷-۰۱-۰۱ — جایگزینی GA4 و مهاجرت مسیر رهگیری به GTM
+- مالک محصول تأیید کرد شناسه GA4 داخل Container منتشرشده یعنی `G-BDEEYWFRND` شناسه منتخب جدید است و `G-LKEL86EK9V` کنار گذاشته شود.
+- Container منتخب `GTM-PFBFVSPP` است؛ طبق خلاصه نسخه ارائه‌شده، یک Google Analytics tag با trigger از نوع Initialization - All Pages دارد.
+- Vercel: مقدار `NEXT_PUBLIC_GA_MEASUREMENT_ID` به `G-BDEEYWFRND` تغییر یافت (Production only) و `NEXT_PUBLIC_GTM_ID=GTM-PFBFVSPP` اضافه شد (Production only).
+- پیاده‌سازی کد در این commit از مسیر مستقیم Google tag به GTM منتقل می‌شود. Consent اختیاری حفظ می‌شود؛ GTM فقط پس از قبول Analytics بارگذاری می‌شود. Consent Mode ابتدا denied و بعد از موافقت granted است. page_view اولیه از Google tag داخل GTM و page_viewهای ناوبری App Router از dataLayer/gtag ارسال می‌شوند تا دو مسیر نصب هم‌زمان وجود نداشته باشد.
+- نکته تنظیم GTM: Tag موجود باید دقیقاً به `G-BDEEYWFRND` اشاره کند، فقط یک بار روی Initialization - All Pages اجرا شود و تنظیمات اضافی برای ارسال page_view خودکار در تغییر مسیر History ایجاد نشود؛ کد سایت page_viewهای SPA را می‌فرستد.
+- هنوز هیچ Production deployment یا GA4 Realtime verification در این مرحله ادعا نمی‌شود. CI/Preview پس از commit باید بررسی شود.
