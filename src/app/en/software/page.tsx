@@ -53,7 +53,7 @@ export default function EnglishSoftwarePage(){return <main className="software-d
   <section className="container section software-directory-section" aria-label="Software and plugin directory">
     <div className="software-directory-grid">
       {directoryItems.map((x,index)=><article className="software-directory-card" key={x[0]} id={index === domesticItems.length + items.length ? "integrations" : "catalog-" + (index+1)}>
-        <div className="software-directory-card-top"><span className="software-directory-logo"><BrandLogo src={x[4]} name={x[0]} width={40} height={40}/></span>
+        <div className="software-directory-card-top"><span className="software-directory-logo"><BrandLogo src={x[4]} name={x[0]} websiteUrl={x[3]} width={40} height={40}/></span>
           <span className="software-directory-kind">{index < domesticItems.length ? "Regional hotel software" : index < domesticItems.length + items.length ? "Hospitality software" : "Connected app & plugin"}</span></div>
         <div className="software-directory-copy"><span className="software-directory-type">{x[1]}</span><h2>{x[0]}</h2><p>{x[2]}</p></div>
         <Link className="software-directory-link" href={x[3]} target="_blank" rel="noopener noreferrer">Official website <ExternalLink size={15}/></Link>
