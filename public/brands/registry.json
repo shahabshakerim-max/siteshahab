@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "policy": "Only locally stored SVG assets are rendered as vendor logos. Unsupported brands use a stable text monogram; no remote favicon or third-party image request is made.",
+  "sourceRepository": "https://github.com/simple-icons/simple-icons",
+  "sourceCommit": "bdb4f106a53f2468024038146b41b590200caa87",
+  "license": "CC0-1.0",
+  "assets": [
+    {
+      "name": "zapier",
+      "path": "/brands/zapier.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/zapier.svg"
+    },
+    {
+      "name": "make",
+      "path": "/brands/make.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/make.svg"
+    },
+    {
+      "name": "n8n",
+      "path": "/brands/n8n.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/n8n.svg"
+    },
+    {
+      "name": "google-gemini",
+      "path": "/brands/google-gemini.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/google-gemini.svg"
+    },
+    {
+      "name": "anthropic",
+      "path": "/brands/anthropic.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/anthropic.svg"
+    },
+    {
+      "name": "hubspot",
+      "path": "/brands/hubspot.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/hubspot.svg"
+    },
+    {
+      "name": "notion",
+      "path": "/brands/notion.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/notion.svg"
+    }
+  ],
+  "unsupported": "Brands without a verified local source remain on an accessible local monogram until an official logo asset is reviewed and added."
+}

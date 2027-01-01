@@ -220,7 +220,7 @@ test("Persian software directory keeps brand marks within the fixed logo tile", 
   }
 });
 
-test("Persian and English software cards resolve a vendor logo or a real fallback", async ({ page }) => {
+test("Persian and English software cards use locally stored logos or stable local monograms", async ({ page }) => {
   for (const route of ["/software", "/en/software"]) {
     await page.goto(route);
     const cards = page.locator(".software-directory-card");
@@ -229,10 +229,9 @@ test("Persian and English software cards resolve a vendor logo or a real fallbac
       await card.scrollIntoViewIfNeeded();
       const mark = card.locator(".software-directory-logo");
       await expect.poll(async () => {
-        const fallbackCount = await mark.locator(".brand-logo-fallback").count();
-        if (fallbackCount === 1) return true;
-        return await mark.locator("img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0).catch(() => false);
-      }, { timeout: 12000 }).toBe(true);
+        if (await mark.locator(".brand-logo-fallback").count() === 1) return true;
+        return await mark.locator("img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0 && image.getAttribute("src")?.startsWith("/brands/")).catch(() => false);
+      }, { timeout: 8000 }).toBe(true);
       const box = await mark.locator("img, [role=img]").boundingBox();
       expect(box).not.toBeNull();
       expect(box!.width).toBeLessThanOrEqual(40.5);
