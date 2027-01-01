@@ -6,7 +6,7 @@ permissions:
   contents: write
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   lockfile-and-quality:
     if: github.actor != 'github-actions[bot]'
