@@ -1,9 +1,43 @@
 "use client";
 
-import {useEffect, useRef, useState} from "react";
+import {useEffect, useRef, useSyncExternalStore} from "react";
 import {usePathname} from "next/navigation";
 
 type ConsentChoice = "accepted" | "rejected" | null;
+
+let memoryChoice: ConsentChoice = null;
+const consentEvent = "fardachi-consent-change";
+
+function getConsentSnapshot(): ConsentChoice {
+  if (typeof window === "undefined") return null;
+  try {
+    const saved = window.localStorage.getItem(consentKey);
+    if (saved === "accepted" || saved === "rejected") return saved;
+  } catch {
+    return memoryChoice;
+  }
+  return memoryChoice;
+}
+
+function subscribeConsent(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(consentEvent, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(consentEvent, callback);
+  };
+}
+
+function persistConsent(choice: ConsentChoice) {
+  memoryChoice = choice;
+  try {
+    if (choice) window.localStorage.setItem(consentKey, choice);
+    else window.localStorage.removeItem(consentKey);
+  } catch {
+    // Keep the choice in memory for this session if storage is unavailable.
+  }
+  window.dispatchEvent(new Event(consentEvent));
+}
 
 declare global {
   interface Window {
@@ -21,8 +55,7 @@ export default function GoogleAnalytics() {
   const pathnameRef = useRef(pathname);
   const lastPageRef = useRef("");
   const loadedRef = useRef(false);
-  const [consent, setConsent] = useState<ConsentChoice>(null);
-  const [ready, setReady] = useState(false);
+  const consent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, () => null);
   const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
 
   pathnameRef.current = pathname;
@@ -38,16 +71,6 @@ export default function GoogleAnalytics() {
     });
     lastPageRef.current = pagePath;
   };
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(consentKey);
-      if (saved === "accepted" || saved === "rejected") setConsent(saved);
-    } catch {
-      // If storage is unavailable, ask again on the next visit.
-    }
-    setReady(true);
-  }, []);
 
   useEffect(() => {
     if (!measurementId || consent !== "accepted") {
@@ -114,30 +137,20 @@ export default function GoogleAnalytics() {
   }, [pathname, consent]);
 
   const choose = (choice: Exclude<ConsentChoice, null>) => {
-    try {
-      window.localStorage.setItem(consentKey, choice);
-    } catch {
-      // Consent applies for this session even if persistent storage is blocked.
-    }
-    setConsent(choice);
+    persistConsent(choice);
   };
 
   const reopenSettings = () => {
-    try {
-      window.localStorage.removeItem(consentKey);
-    } catch {
-      // The in-memory choice is still reset.
-    }
     window.gtag?.("consent", "update", {
       analytics_storage: "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    setConsent(null);
+    persistConsent(null);
   };
 
-  if (!measurementId || !ready) return null;
+  if (!measurementId) return null;
 
   const panelStyle = {
     position: "fixed" as const,
