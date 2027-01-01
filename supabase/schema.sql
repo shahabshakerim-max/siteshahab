@@ -150,7 +150,7 @@ create or replace function public.confirm_newsletter_token(p_token_hash text)
 returns boolean
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_token_id uuid;
@@ -180,7 +180,7 @@ create or replace function public.unsubscribe_newsletter_token(p_token_hash text
 returns boolean
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = pg_catalog, pg_temp
 as $$
 declare
   v_token_id uuid;
