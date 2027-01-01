@@ -676,3 +676,13 @@
 - Vercel deployment `dpl_D4skPhoWCxHNYBFtprAEoifTLyEM` از branch `mail`، SHA فوق، target=production، state=READY؛ alias `siteshahab.vercel.app` فعال و `aliasError=null`.
 - QA محدود به Playwright Chromium در viewportهای شبیه‌سازی‌شده است؛ دستگاه فیزیکی و بازبینی بصری مستقل انجام نشده.
 - فقط branch `mail`؛ `main` و PR #34 دست‌نخورده/merge نشده؛ هزینه پولی صفر.
+
+
+### 2027-01-01 — ممیزی تکمیلی خبرنامه و بررسی پیش‌نیازهای ارسال
+- HEAD شاخه `mail` هنگام ممیزی: commit مستندات مادر `7e1ee216020a00ac9ee3a549f8cf1101d5e32798`. فقط branch `mail` خوانده/به‌روزرسانی شد؛ `main` و PR #34 دست‌نخورده ماندند.
+- Supabase project `lqzyclhoagkpezftgqyn` در وضعیت ACTIVE_HEALTHY و PostgreSQL 17.12 بود. جدول `newsletter_subscribers` ستون‌های id/email/name/status/consent_at/created_at/unsubscribed_at، unique email و check وضعیت‌های pending/active/unsubscribed دارد؛ توکن امن تأیید/لغو یا زمان انقضا/مصرف ندارد. تنها policy عمومی، INSERT رکورد pending با consent_at معتبر است. شمار رکوردها صفر بود.
+- migration history سرور شامل نسخه `20261227172200` با نام `create_newsletter_subscribers` است، اما فایل متناظر در درخت `supabase/migrations` شاخه mail یافت نشد؛ قبل از DDL جدید باید این drift بررسی و منبع migration بازسازی شود. هیچ migration یا SQL تغییردهنده اجرا نشد.
+- فهرست نام متغیرهای Vercel Production/Preview/Development: `RATE_LIMIT_SECRET`, `ADMIN_EMAIL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`. متغیرهای `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_REPLY_TOKEN` غایب‌اند. مقادیر env خوانده/افشا نشدند.
+- حساب Resend متصل: دامنه تأییدشده/ثبت‌شده صفر؛ API key موجود فقط Onboarding است و برای سایت استفاده نمی‌شود؛ quota اعلامی ۱۰۰ ایمیل روزانه و ۳۰۰۰ ماهانه، مصرف فعلی صفر. تا تأیید دامنه واقعی و تنظیم server-only کلیدها، ارسال عمومی و double opt-in عملیاتی نمی‌شود؛ هیچ کلید تازه ساخته و هیچ ایمیلی ارسال نشد.
+- نتیجه: مانع اصلی فعلی زیرساخت ارسال است، نه UI. متن فرم فعلی شفاف است که فقط درخواست pending ثبت می‌شود و تا فعال‌شدن تأیید هیچ ایمیلی ارسال نمی‌شود. برای تکمیل چرخه لازم است دامنه فرستنده در Resend تأیید و سپس کلید ارسال و service-role key فقط در Vercel ذخیره شوند؛ پس از آن پیاده‌سازی token hashing، expiry، single-use confirmation، idempotent unsubscribe، re-subscribe و تست mock/E2E انجام می‌شود.
+- تغییرات این نوبت فقط مستندات بود: `PROJECT_CONTEXT.md` در commit `7e1ee216020a00ac9ee3a549f8cf1101d5e32798` به‌روز شد؛ هیچ کد، schema، داده مشترک یا Production deployment تغییر نکرد. هزینه خارجی صفر.
