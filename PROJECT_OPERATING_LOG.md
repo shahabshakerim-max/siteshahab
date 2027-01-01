@@ -723,3 +723,13 @@
 - Preview آخرین commit قبلی `3615c84...` در Vercel با وضعیت READY ساخته شد؛ build شامل ۴۲۶ صفحه و npm audit با صفر vulnerability بود. مرور مستقیم URL به علت محدودیت DNS/network محیط ابزار ممکن نشد؛ QA بصری مستقل تأیید نشده است.
 - هشدار غیربلوکه‌کننده npm درباره deprecated بودن ESLint `9.39.5` در لاگ Vercel دیده شد؛ ارتقای نسخه تا بررسی سازگاری `eslint-config-next` و peer dependencies به تعویق افتاد.
 - فقط branch `mail` مجاز است؛ main و PR #34 دست‌نخورده می‌مانند؛ هزینه خارجی صفر.
+
+
+### 2027-01-01 — تعمیر مرجع SQL خبرنامه
+- بازبینی `supabase/schema.sql` روی branch mail نشان داد بلوک newsletter در اثر درج قبلی در وسط عبارت check، از نظر نحوی خراب شده بود: تعریف جدول token و policyها در هم ادغام شده بودند.
+- وضعیت live Supabase جداگانه بررسی شد: project `lqzyclhoagkpezftgqyn` برابر ACTIVE_HEALTHY؛ migrationهای `20270101054717` و `20270101054838` ثبت شده‌اند؛ هر دو جدول subscribers و tokens موجود، RLS فعال و ستون‌ها مطابق انتظار بودند. تعداد ردیف‌های هر دو جدول صفر است.
+- فایل canonical اصلاح شد تا تعریف newsletter_subscribers شامل unsubscribed_at باشد؛ newsletter_tokens با token_hash hex-64، expiry و consumed_at؛ indexهای لازم؛ RLS و revoke عمومی؛ grant INSERT-only برای anon/authenticated؛ و policy نهایی با pending، consent تازه و email normalized ثبت شوند. policy قدیمی/تکراری حذف و فقط policy نهایی نگه داشته شد.
+- تغییر Git فقط در `supabase/schema.sql` ثبت شد: commit `090052058d6f9186652420b7d5be618ff1861752`. هیچ DDL یا داده‌ای در Supabase Production تغییر نکرد.
+- CI جدید روی branch mail باید پس از این commit اجرا شود؛ اگر lockfile workflow commit جداگانه تولید کرد، نتیجه quality check باید با آخرین SHA نهایی دوباره بررسی شود.
+- منابع فنی بررسی‌شده: Supabase API keys و migration guidance؛ برای backend جدید ترجیح با secret key server-only است و legacy service_role صرفاً برای سازگاری موجود قابل قبول است. هیچ secret در مخزن یا چت قرار نگرفت.
+- ارسال خبرنامه همچنان خاموش است: دامنه فرستنده، Resend API key و کلید secret/service-role در Vercel موجود نیستند. هیچ ایمیلی ارسال نشده است.
