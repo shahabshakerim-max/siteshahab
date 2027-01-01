@@ -1270,3 +1270,12 @@ ROI = بازده سرمایه‌گذاری
 - `eslint-config-next@16.5.3` طبق مستندات رسمی Next.js از ESLint 10 پشتیبانی می‌کند و Node runtime پروژه (`^22.13.0`) در محدوده سازگار است.
 - `package-lock.json` باید با package.json همگام بماند. lockfile workflow فقط dependency manifests و تغییر خود workflow را می‌بیند؛ کیفیت کامل در site-check اجرا می‌شود.
 - برخی پلاگین‌های وابسته ممکن است peer range قدیمی‌تری اعلام کنند؛ warning به‌تنهایی دلیل rollback نیست، اما lint/build/E2E باید روی نسخه دقیق اجرا شوند.
+
+
+## ۳۰) آخرین baseline تأییدشده کیفیت — ۲۰۲۷-۰۱-۰۱
+- آخرین quality run موفق: GitHub Actions run `53104404686` روی commit `40b11c9347c60dd5f1f298f0cbfc887ce2e8fb59`.
+- مراحل npm ci، ESLint 10.17.0، Next production build، نصب Chromium و Playwright E2E موفق شدند.
+- Vercel Preview برای همان commit: deployment `dpl_3evxoBWXjkinrxXtcJp1MXa5FUfq`، وضعیت READY، alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app`، aliasError=null. ۴۲۶ صفحه استاتیک تولید شد و npm audit صفر آسیب‌پذیری گزارش کرد.
+- این فقط Preview است؛ alias اصلی Production تغییر نکرده و لانچ عمومی/انتشار Production انجام نشده است.
+- بازدید مستقیم Preview از محیط ابزار به‌دلیل محدودیت شبکه موفق نشد؛ QA مرورگری بر پایه Playwright CI تأیید شده، نه بازبینی دستی بصری بیرونی.
+- warningهای peer dependency از برخی پلاگین‌های ESLint که هنوز peer range را تا ESLint 9 محدود کرده‌اند، در npm install باقی‌اند؛ Next.js 16.5.3 رسماً ESLint 10 را پشتیبانی می‌کند و lint/build/E2E همگی موفق بوده‌اند.
