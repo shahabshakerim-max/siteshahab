@@ -8,7 +8,7 @@ import ArchiveList from "@/components/ArchiveList";
 
 function getArchiveYear(date:string){const normalized=date.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d).toString());const match=normalized.match(/(?:13|14|20)\d{2}/);return match?match[0].replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]):"نامشخص";}
 function getArchiveMonth(date:string){const months=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند","ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];return months.find(m=>date.includes(m))??"نامشخص";}
-export const metadata:Metadata={title:"اخبار هوش مصنوعی در هتلداری و گردشگری",description:"اخبار هوش مصنوعی در هتلداری و گردشگری، مرتب‌شده از جدیدترین به قدیمی‌ترین."};
+export const metadata:Metadata={title:"اخبار هوش مصنوعی در هتلداری و گردشگری",description:"اخبار هوش مصنوعی در هتلداری و گردشگری، مرتب‌شده از جدیدترین به قدیمی‌ترین.",alternates:{canonical:"/news"}};
 export default function NewsPage(){return <section className="container section page-section">
   <div className="page-intro"><span className="eyebrow">رصد صنعت</span><h1>اخبار AI در <span>گردشگری.</span></h1><p>خبرها بر اساس تاریخ انتشار، از جدیدترین به قدیمی‌ترین مرتب شده‌اند. هر خبر در فرداچی به فارسی توضیح داده می‌شود؛ پیوند منبع اصلی برای بررسی و استناد است، نه جایگزین پوشش خبری ما.</p></div>
   <div className="filter-note">در هر گزارش، موضوع، زمینه صنعت، نکات کلیدی و پیامدهای کاربردی را تا حد اطلاعات قابل تأیید پوشش می‌دهیم. منبع اصلی برای شفافیت و راستی‌آزمایی درج می‌شود.</div>
