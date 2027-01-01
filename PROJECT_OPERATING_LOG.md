@@ -792,3 +792,9 @@
 - build روی Vercel موفق شد: `npm ci`، Next.js production build، TypeScript، تولید ۴۲۶ صفحه استاتیک و `npm audit` با ۰ vulnerability. هشدارهای peer dependency سه پلاگین ESLint با ESLint 10 باقی است؛ build را متوقف نکردند.
 - برای SHA فوق GitHub Actions run جدیدی در فهرست runهای `push` برنگشت؛ بنابراین CI مستقل برای این commit هنوز تأیید نشده و نباید موفق اعلام شود. Vercel build جایگزین lint و Playwright E2E نیست.
 - این deployment فقط Preview است؛ Production alias تغییر نکرد. main و PR #34 دست‌نخورده ماندند؛ هیچ ایمیلی ارسال نشد و هزینه‌ای ایجاد نشد.
+
+
+### 2027-01-01 — ممیزی sitemap و مسیرهای ناوبری
+- بررسی tree شاخه `mail` نشان داد `/about` و `/contact` فارسی در sitemap غایب‌اند، با وجود آنکه `/en/about` و `/en/contact` درج شده بودند. هر دو URL فارسی با اولویت 0.5 و تغییر سالانه به `src/app/sitemap.ts` افزوده شدند.
+- بررسی ساختار ناوبری: ۱۴ slug از `englishSectors` با کلیدهای داده جزئیات صفحه انگلیسی تطبیق داده شد؛ هیچ صفحه جزئیات مفقودی نبود. شش پیوند تخصصی فارسی نیز با `sectorGuides` موجود منطبق‌اند. مسیرهای پلاگین redirect هستند و به sitemap افزوده نشدند.
+- تغییر کد در commit `71714b0e19110edce1d6b53200ef06413d57ec7c` انجام شد؛ docs در commitهای بعدی همگام می‌شوند. هنوز CI و Preview این تغییر کد تأیید نشده‌اند.
