@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "policy": "Only locally stored SVG assets are rendered as vendor logos. Unsupported brands use a stable text monogram; no remote favicon or third-party image request is made.",
+  "sourceRepository": "https://github.com/simple-icons/simple-icons",
+  "sourceCommit": "bdb4f106a53f2468024038146b41b590200caa87",
+  "license": "CC0-1.0",
+  "assets": [
+    {
+      "name": "zapier",
+      "path": "/brands/zapier.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/zapier.svg"
+    },
+    {
+      "name": "make",
+      "path": "/brands/make.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/make.svg"
+    },
+    {
+      "name": "n8n",
+      "path": "/brands/n8n.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/n8n.svg"
+    },
+    {
+      "name": "google-gemini",
+      "path": "/brands/google-gemini.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/google-gemini.svg"
+    },
+    {
+      "name": "anthropic",
+      "path": "/brands/anthropic.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/anthropic.svg"
+    },
+    {
+      "name": "hubspot",
+      "path": "/brands/hubspot.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/hubspot.svg"
+    },
+    {
+      "name": "notion",
+      "path": "/brands/notion.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/notion.svg"
+    },
+    {
+      "name": "oracle",
+      "path": "/brands/oracle.svg",
+      "source": "https://raw.githubusercontent.com/iconify/icon-sets/97d33fed6379802615e4999e47a9ca1239d7a9bc/json/logos.json#icons.oracle"
+    },
+    {
+      "name": "openai",
+      "path": "/brands/openai.svg",
+      "source": "https://raw.githubusercontent.com/iconify/icon-sets/97d33fed6379802615e4999e47a9ca1239d7a9bc/json/logos.json#icons.openai"
+    },
+    {
+      "name": "microsoft-power-bi",
+      "path": "/brands/microsoft-power-bi.svg",
+      "source": "https://raw.githubusercontent.com/iconify/icon-sets/97d33fed6379802615e4999e47a9ca1239d7a9bc/json/logos.json#icons.microsoft-power-bi"
+    },
+    {
+      "name": "slack",
+      "path": "/brands/slack.svg",
+      "source": "https://raw.githubusercontent.com/iconify/icon-sets/97d33fed6379802615e4999e47a9ca1239d7a9bc/json/logos.json#icons.slack"
+    },
+    {
+      "name": "firecrawl",
+      "path": "/brands/firecrawl.svg",
+      "source": "https://raw.githubusercontent.com/iconify/icon-sets/97d33fed6379802615e4999e47a9ca1239d7a9bc/json/logos.json#icons.firecrawl"
+    },
+    {
+      "name": "mida",
+      "path": "/brands/mida.svg",
+      "source": "https://raw.githubusercontent.com/iconify/icon-sets/97d33fed6379802615e4999e47a9ca1239d7a9bc/json/logos.json#icons.mida"
+    }
+  ],
+  "unsupported": "Brands without a verified local source remain on an accessible local monogram until an official logo asset is reviewed and added.",
+  "additionalSourceRepository": "https://github.com/iconify/icon-sets",
+  "additionalSourceCommit": "97d33fed6379802615e4999e47a9ca1239d7a9bc",
+  "additionalLicense": "CC0-1.0"
+}

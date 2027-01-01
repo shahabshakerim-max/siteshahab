@@ -14,6 +14,8 @@ function isAdmin(request: Request) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+const validPath=(path:string)=>/^\/(knowledge|projects)\/[a-z0-9-]+$/.test(path);
+
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
   if (requestUrl.searchParams.get("pending") === "1") {
@@ -21,45 +23,60 @@ export async function GET(request: Request) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) return NextResponse.json({ error: "تنظیمات مدیریتی ناقص است." }, { status: 503 });
     const admin = createAdminClient(url, key, { auth: { persistSession: false } });
-    const { data, error } = await admin.from("article_comments").select("id,content_path,author_name,body,created_at").eq("status", "pending").order("created_at", { ascending: true }).limit(100);
+    const { data, error } = await admin.from("article_comments").select("id,content_path,author_name,body,parent_id,user_id,created_at").eq("status", "pending").order("created_at", { ascending: true }).limit(100);
     if (error) return NextResponse.json({ error: "خواندن صف بررسی دیدگاه‌ها ممکن نشد." }, { status: 503 });
     return NextResponse.json({ comments: data || [] }, { headers: { "Cache-Control": "no-store" } });
   }
   const path = requestUrl.searchParams.get("path") || "";
-  if (!/^\/(knowledge|projects)\/[a-z0-9-]+$/.test(path)) {
-    return NextResponse.json({ error: "مسیر مطلب معتبر نیست." }, { status: 400 });
-  }
+  if (!validPath(path)) return NextResponse.json({ error: "مسیر مطلب معتبر نیست." }, { status: 400 });
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.from("article_comments")
-      .select("id,author_name,body,created_at").eq("content_path", path)
-      .eq("status", "approved").order("created_at", { ascending: false }).limit(50);
+    const [{data:{user}}, {data,error}] = await Promise.all([
+      supabase.auth.getUser(),
+      supabase.from("article_comments").select("id,parent_id,author_name,body,created_at").eq("content_path", path).eq("status", "approved").order("created_at", { ascending: true }).limit(100)
+    ]);
     if (error) return NextResponse.json({ error: "خواندن دیدگاه‌ها ممکن نشد." }, { status: 503 });
-    return NextResponse.json({ comments: data || [] }, { headers: { "Cache-Control": "no-store" } });
+    const meta=user?.user_metadata||{};
+    const metadataName=typeof meta.display_name==="string"?meta.display_name.trim():"";
+    const displayName=[meta.first_name,meta.last_name].filter((x)=>typeof x==="string"&&x.trim()).join(" ").trim() || metadataName || "کاربر فرداچی";
+    return NextResponse.json({ comments: data || [], authenticated:Boolean(user), displayName:user?displayName:"" }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "سامانه دیدگاه در دسترس نیست." }, { status: 503 });
   }
 }
 
 export async function POST(request: Request) {
-  let body: { path?: unknown; name?: unknown; comment?: unknown; website?: unknown };
+  let body: { path?: unknown; comment?: unknown; parentId?: unknown; website?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 }); }
   if (typeof body.website === "string" && body.website.trim()) return NextResponse.json({ success: true });
   const path = typeof body.path === "string" ? body.path.trim() : "";
-  const name = typeof body.name === "string" ? body.name.trim() : "";
   const comment = typeof body.comment === "string" ? body.comment.trim() : "";
-  if (!/^\/(knowledge|projects)\/[a-z0-9-]+$/.test(path) || name.length < 2 || name.length > 80 || comment.length < 10 || comment.length > 2000) {
-    return NextResponse.json({ error: "نام، متن دیدگاه و مسیر مطلب را بررسی کنید." }, { status: 400 });
+  const parentId = typeof body.parentId === "string" && body.parentId.trim() ? body.parentId.trim() : null;
+  if (!validPath(path) || comment.length < 10 || comment.length > 2000 || (parentId&&!/^[0-9a-f-]{36}$/i.test(parentId))) {
+    return NextResponse.json({ error: "مسیر مطلب یا متن دیدگاه معتبر نیست." }, { status: 400 });
   }
   try {
     const supabase = await createClient();
-    const { error } = await supabase.from("article_comments").insert({
-      content_path: path, author_name: name, body: comment, status: "pending"
+    const {data:{user},error:userError}=await supabase.auth.getUser();
+    if(userError||!user)return NextResponse.json({error:"برای ثبت دیدگاه ابتدا وارد حساب کاربری خود شوید."},{status:401});
+    const oneHourAgo=new Date(Date.now()-60*60*1000).toISOString();
+    const {count:recentCount,error:rateError}=await supabase.from("article_comments").select("id",{count:"exact",head:true}).eq("user_id",user.id).gte("created_at",oneHourAgo);
+    if(rateError)return NextResponse.json({error:"کنترل محدودیت ارسال دیدگاه در دسترس نیست."},{status:503});
+    if((recentCount??0)>=5)return NextResponse.json({error:"برای جلوگیری از ارسال ناخواسته، در هر ساعت حداکثر ۵ دیدگاه می‌توانید ثبت کنید."},{status:429});
+    if(parentId){
+      const {data:parent,error:parentError}=await supabase.from("article_comments").select("id").eq("id",parentId).eq("content_path",path).eq("status","approved").maybeSingle();
+      if(parentError||!parent)return NextResponse.json({error:"دیدگاه موردنظر برای پاسخ معتبر یا منتشرشده نیست."},{status:400});
+    }
+    const meta=user.user_metadata||{};
+    const metadataName=typeof meta.display_name==="string"?meta.display_name.trim():"";
+    const authorName=([meta.first_name,meta.last_name].filter((x)=>typeof x==="string"&&x.trim()).join(" ").trim() || metadataName || user.email?.split("@")[0] || "کاربر فرداچی").slice(0,80);
+    const {error}=await supabase.from("article_comments").insert({
+      content_path:path,user_id:user.id,parent_id:parentId,author_name:authorName,body:comment,status:"pending"
     });
-    if (error) return NextResponse.json({ error: "ثبت دیدگاه انجام نشد." }, { status: 503 });
-    return NextResponse.json({ success: true, message: "دیدگاهت ثبت شد و بعد از بررسی نمایش داده می‌شود." });
+    if(error)return NextResponse.json({error:"ثبت دیدگاه انجام نشد."},{status:503});
+    return NextResponse.json({success:true,message:"دیدگاه شما ثبت شد و پس از بررسی مدیر سایت نمایش داده می‌شود."});
   } catch {
-    return NextResponse.json({ error: "سامانه دیدگاه در دسترس نیست." }, { status: 503 });
+    return NextResponse.json({error:"سامانه دیدگاه در دسترس نیست."},{status:503});
   }
 }
 

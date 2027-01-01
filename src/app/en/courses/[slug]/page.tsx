@@ -1,4 +1,4 @@
-import Link from "next/link";import {notFound} from "next/navigation";import {ArrowRight,BookOpen,CheckCircle2,ExternalLink} from "lucide-react";import {englishCourses} from "@/lib/english-content";
+import Link from "next/link";import {notFound} from "next/navigation";import {ArrowRight,BookOpen} from "lucide-react";import {englishCourses} from "@/lib/english-content";
 type Props={params:Promise<{slug:string}>};
 export async function generateStaticParams(){return Object.keys(englishCourses).map(slug=>({slug}));}
 export async function generateMetadata({params}:Props){const {slug}=await params;const c=englishCourses[slug];return {title:c?c.title+" | Fardachi":"Course not found",description:c?.description};}

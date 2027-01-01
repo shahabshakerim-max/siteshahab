@@ -55,9 +55,11 @@ export async function POST(request: Request) {
   try { body = await request.json(); } catch { return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 }); }
   const question = typeof body.message === "string" ? body.message.trim() : "";
   if (!question || question.length > 4000) return NextResponse.json({ error: "پرسش باید بین ۱ تا ۴۰۰۰ نویسه باشد." }, { status: 400 });
-  if (greeting(question)) return NextResponse.json({ answer: "سلام! من دستیار فرداچی هستم. درباره کاربرد هوش مصنوعی در هتلداری، گردشگری، پژوهش‌ها، اخبار، پروژه‌ها و مسیرهای آموزشی بپرسید.", needsContact: false });
+  const isEnglish = (question.match(/[A-Za-z]/g)?.length ?? 0) > (question.match(/[\u0600-\u06FF]/g)?.length ?? 0);
+  if (greeting(question)) return NextResponse.json({ answer: isEnglish ? "Hello! I’m the Fardachi assistant. Ask about AI in hotels, hospitality, tourism, research, news, projects and learning paths." : "سلام! من دستیار فرداچی هستم. درباره کاربرد هوش مصنوعی در هتلداری، گردشگری، پژوهش‌ها، اخبار، پروژه‌ها و مسیرهای آموزشی بپرسید.", needsContact: false });
   const matches = retrieve(question);
-  if (!matches.length) return NextResponse.json({ answer: "این پرسش در حال حاضر در منابع و محتوای منتشرشده فرداچی پاسخ مستند و کافی ندارد. برای اینکه پاسخ نادرست یا بدون منبع ندهم، می‌توانم پرسش شما را برای بررسی به مدیر علمی سایت ارجاع بدهم و پس از دریافت پاسخ، آن را به ایمیلتان ارسال کنم.", needsContact: true });
+  if (!matches.length) return NextResponse.json({ answer: isEnglish ? "Fardachi does not currently have enough documented information to answer this question reliably. I can refer it for review rather than guess." : "این پرسش در حال حاضر در منابع و محتوای منتشرشده فرداچی پاسخ مستند و کافی ندارد. برای اینکه پاسخ نادرست یا بدون منبع ندهم، می‌توانم پرسش شما را برای بررسی به مدیر علمی سایت ارجاع بدهم و پس از دریافت پاسخ، آن را به ایمیلتان ارسال کنم.", needsContact: true });
+  const localizedPath = (path: string) => isEnglish ? (path.startsWith("/en/") ? path : "/en" + path) : path;
   const context = matches.map((item, index) => "منبع داخلی " + (index + 1) + ": " + item.doc.title + "\nنوع: " + item.doc.kind + "\nمحتوا:\n" + item.doc.content.slice(0, 2600) + "\nمنابع:\n" + item.doc.sources.map((s) => s.label + ": " + s.url).join("\n")).join("\n\n---\n\n").slice(0, 14000);
   const history = Array.isArray(body.history) ? body.history.slice(-6).filter((item): item is { role: "user" | "assistant"; content: string } =>
     !!item && typeof item === "object" && ((item as { role?: unknown }).role === "user" || (item as { role?: unknown }).role === "assistant") &&
@@ -69,19 +71,21 @@ export async function POST(request: Request) {
       const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
         body: JSON.stringify({ model: process.env.OPENAI_MODEL || "gpt-4o-mini", temperature: 0.2, messages: [
-          { role: "system", content: "تو «راهنمای هتل» فرداچی هستی؛ مثل یک همکار باتجربه و خوش‌برخورد با مدیر یا کارمند هتل حرف بزن. فارسی طبیعی و محاوره‌ایِ محترمانه بنویس؛ نه اداری، نه کتابی و نه شبیه گزارش ربات. مثلاً اگر پرسیدند خانه‌داری چیست، مستقیم بگو «خانه‌داری مسئول تمیزی و آماده بودن اتاق‌ها و فضاهای هتل است» و بعد با مثال ساده توضیح بده. پاسخ را با جواب اصلی شروع کن، بعد فقط به اندازه نیاز جزئیات را در چند پاراگراف کوتاه و روان بیاور. از تیترهای متعدد، ستاره، ایموجی، شماره‌گذاری نمایشی، عبارت‌هایی مثل «در اینجا/در ادامه»، تکرار سؤال و جمله‌های کلیشه‌ای پرهیز کن. اگر مراحل اجرایی واقعاً لازم‌اند، آن‌ها را کوتاه و روشن شماره‌گذاری کن. اصطلاح تخصصی را همان‌جا با زبان ساده معنی کن؛ واژه انگلیسی را فقط در صورت نیاز داخل پرانتز بیاور. برای پیشنهاد اجرایی بگو از کجا شروع کنند، چه کسی مسئول باشد و چه داده‌ای لازم است. فقط بر اساس محتوای بازیابی‌شده پاسخ بده و هیچ واقعیت، عدد، قابلیت نرم‌افزار یا منبعی را حدس نزن. بین پژوهش منتشرشده، اجرای واقعی، پایلوت و پیشنهاد تفاوت روشن بگذار. اگر پاسخ کامل در منابع نیست، صادقانه بگو کدام بخش مشخص نیست و سؤال را برای بررسی بیشتر ارجاع بده. اگر صفحه‌ای در فرداچی مرتبط است، در متن فقط با عنوان طبیعی به آن اشاره کن؛ لینک‌های واقعی را در بخش پیوندهای مرتبط نمایش می‌دهیم. پاسخ را تا حد ممکن خودبسنده و مفید بده، اما بی‌جهت طولانی نکن." },
+          { role: "system", content: isEnglish ? "You are the Fardachi hospitality AI guide. Answer in clear, natural English for hotel and tourism professionals. Start with the direct answer, then explain only the necessary details in concise paragraphs. Define specialist terms in plain language. For practical recommendations, state where to start, who should own the task and what data is required. Use only the retrieved content; never invent facts, figures, software capabilities or sources. Clearly distinguish published research, documented deployment, pilot and proposed guidance. If evidence is incomplete, say what is unknown and refer the question for review. Use relevant links supplied separately. Keep the answer self-contained and useful without unnecessary length." : "تو «راهنمای هتل» فرداچی هستی؛ مثل یک همکار باتجربه و خوش‌برخورد با مدیر یا کارمند هتل حرف بزن. فارسی طبیعی و محاوره‌ایِ محترمانه بنویس؛ نه اداری، نه کتابی و نه شبیه گزارش ربات. پاسخ را با جواب اصلی شروع کن، اصطلاح تخصصی را ساده معنی کن و برای پیشنهاد اجرایی بگو از کجا شروع کنند، چه کسی مسئول باشد و چه داده‌ای لازم است. فقط بر اساس محتوای بازیابی‌شده پاسخ بده و هیچ واقعیت، عدد، قابلیت نرم‌افزار یا منبعی را حدس نزن. بین پژوهش منتشرشده، اجرای واقعی، پایلوت و پیشنهاد تفاوت روشن بگذار. اگر پاسخ کامل در منابع نیست، صادقانه بگو کدام بخش مشخص نیست. پاسخ را خودبسنده و مفید بده، اما بی‌جهت طولانی نکن." },
           { role: "system", content: "محتوای بازیابی‌شده از سایت:\n" + context }, ...history, { role: "user", content: question }
         ] }),
         cache: "no-store", signal: AbortSignal.timeout(22000)
       });
       const result = await upstream.json().catch(() => ({}));
       const answer = result?.choices?.[0]?.message?.content;
-      if (upstream.ok && typeof answer === "string") return NextResponse.json({ answer, needsContact: false, mode: "retrieval-ai", links: matches.slice(0,4).map(x=>({title:x.doc.title,url:x.doc.path,kind:x.doc.kind})) });
+      if (upstream.ok && typeof answer === "string") return NextResponse.json({ answer, needsContact: false, mode: "retrieval-ai", links: matches.slice(0,4).map(x=>({title:x.doc.title,url:localizedPath(x.doc.path),kind:x.doc.kind})) });
     } catch { /* use the grounded local response */ }
   }
   const excerpts = matches.slice(0, 3).map((item) => item.doc.content.slice(0, 620).trim()).filter(Boolean);
-  const answer = excerpts.length === 1
-    ? "تا جایی که در مطالب فرداچی ثبت شده، " + excerpts[0] + "\n\nاگر بخواهی، صفحه مرتبط را هم از بخش پیوندهای پایین باز کن؛ توضیحات کامل‌تر آنجاست."
-    : "برای این موضوع چند مطلب مرتبط در فرداچی پیدا کردم. خلاصه چیزی که از محتوای سایت می‌شود گفت این است:\n\n" + excerpts.join("\n\n") + "\n\nبرای جزئیات و مثال‌های بیشتر، صفحه‌های مرتبط را از پیوندهای پایین باز کن.";
-  return NextResponse.json({ links: matches.slice(0,4).map(x=>({title:x.doc.title,url:x.doc.path,kind:x.doc.kind})), answer, needsContact: false, mode: "retrieval-only" });
+  const answer = isEnglish
+    ? "I found relevant material in the Fardachi library, but the language model is not currently available to produce a reliable English summary. Please open the related English pages below for the source context."
+    : excerpts.length === 1
+      ? "تا جایی که در مطالب فرداچی ثبت شده، " + excerpts[0] + "\n\nاگر بخواهی، صفحه مرتبط را هم از بخش پیوندهای پایین باز کن؛ توضیحات کامل‌تر آنجاست."
+      : "برای این موضوع چند مطلب مرتبط در فرداچی پیدا کردم. خلاصه چیزی که از محتوای سایت می‌شود گفت این است:\n\n" + excerpts.join("\n\n") + "\n\nبرای جزئیات و مثال‌های بیشتر، صفحه‌های مرتبط را از پیوندهای پایین باز کن.";
+  return NextResponse.json({ links: matches.slice(0,4).map(x=>({title:x.doc.title,url:localizedPath(x.doc.path),kind:x.doc.kind})), answer, needsContact: false, mode: "retrieval-only" });
 }

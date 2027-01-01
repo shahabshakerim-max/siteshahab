@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AudioLines, Download, LoaderCircle, RefreshCw, Volume2 } from "lucide-react";
 
@@ -28,6 +28,10 @@ function formatTime(seconds: number) {
 
 export default function PersianAudioPlayer() {
   const pathname = usePathname();
+  return <PersianAudioPlayerForPath key={pathname} pathname={pathname} />;
+}
+
+function PersianAudioPlayerForPath({ pathname }: { pathname: string }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [audioUrl, setAudioUrl] = useState("");
@@ -36,16 +40,6 @@ export default function PersianAudioPlayer() {
   const [message, setMessage] = useState("");
   const [duration, setDuration] = useState(0);
   const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    setStatus("idle");
-    setAudioUrl("");
-    setTranslation("");
-    setShowTranslation(false);
-    setMessage("");
-    setDuration(0);
-    setCurrent(0);
-  }, [pathname]);
 
   async function createAudio() {
     if (status === "loading") return;

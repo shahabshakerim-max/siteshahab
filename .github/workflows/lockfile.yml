@@ -1,0 +1,39 @@
+name: Generate deterministic dependency lockfile
+on:
+  push:
+    branches: [mail]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/lockfile.yml
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  lockfile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: mail
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Generate deterministic lockfile
+        run: |
+          npm install --package-lock-only --package-lock=true --ignore-scripts
+          test -s package-lock.json
+      - name: Commit lockfile when changed
+        run: |
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update deterministic npm dependency lockfile"
+            git push origin mail
+          fi

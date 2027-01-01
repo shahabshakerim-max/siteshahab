@@ -34,7 +34,7 @@ Use `.agents/skills/design-taste-frontend/SKILL.md` and `.agents/skills/web-inte
 - Run Playwright E2E smoke tests for the homepage and critical routes.
 - Check desktop and mobile layouts; investigate console errors, failed requests, broken links and overflow.
 - Do not claim production success until the deployment is READY and the live domain has been checked.
-- All production changes go directly to `main`, as directed by the project owner.
+- All project changes and production deployments must target branch `mail` only. Never commit to, merge into, or deploy from `main` unless the owner explicitly changes this rule.
 
 ## Reference sources
 - Vercel Web Interface Guidelines: https://github.com/vercel-labs/web-interface-guidelines
@@ -53,3 +53,19 @@ Use `.agents/skills/design-taste-frontend/SKILL.md` and `.agents/skills/web-inte
 - Discussion belongs to the specific article/lesson/project. Public submissions must be moderated, escaped, validated server-side, rate-limited and protected against spam; only approved comments are public. Never expose admin credentials or pending content.
 - For every substantial content or UI change, verify the live links, images, responsive layout, accessibility, performance and relevant security controls.
 - Detailed editorial acceptance criteria: SEO_EDITORIAL_POLICY.md sections 11–15.
+
+
+## Persistent project workflow and canonical design
+- The sole active visual system is the current light Fardachi design documented in `DESIGN_SYSTEM.md`. Treat the current homepage/header/footer composition as the canonical mother template; all routes reuse shared components and design tokens.
+- Do not create parallel themes, alternate page templates, duplicate hero systems, or theme selectors. Do not delete content routes or functional page components merely because they are not the homepage; remove only demonstrably unused visual alternatives after reference checks.
+- Before every change, record the target branch, file paths, current commit, reason, and rollback reference. After every change, append the resulting commit SHA, deployment ID/state, and verification scope to `PROJECT_OPERATING_LOG.md`.
+- Keep `PROJECT_OPERATING_LOG.md` as the persistent source of truth for branch policy, canonical template, important file paths, known issues, deployment history, and next checks.
+- Verify navigation links in both the primary desktop header and the mobile drawer. Utility links About and Contact must remain visible; never hide the only instance with broad CSS selectors.
+- A successful build is not visual QA. Report separately what was source-checked, build-checked, live-domain-checked, and browser-interaction-tested.
+
+
+## Single canonical project memory
+- At the start of every task, read `PROJECT_CONTEXT.md` from branch `mail`. It is the single consolidated source of truth and embeds the project history plus snapshots of engineering, brand, design and SEO policies.
+- Do not require reading multiple policy/history files just to recover project context. Open a separate specialist document only when the exact code/content area being changed requires it.
+- Every material decision, rule change, deployment and QA result must be recorded in `PROJECT_CONTEXT.md` in a dated entry. Keep this master file current; secondary docs are supporting copies.
+- All edits remain on branch `mail`; the zero-cost-only and simultaneous Persian/English rules in `PROJECT_CONTEXT.md` are mandatory.

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type {Metadata} from "next";
-import {ArrowLeft,Building2,DoorOpen,Sparkles,Utensils,ChartNoAxesCombined,Wallet,Users, Wrench,ShieldCheck,MonitorCog,CalendarDays,Leaf,MapPinned,BookOpen} from "lucide-react";
+import {ArrowLeft,Building2,DoorOpen,Sparkles,Utensils,ChartNoAxesCombined,Wallet,Users, Wrench,ShieldCheck,MonitorCog,CalendarDays,Leaf,MapPinned} from "lucide-react";
 import {industryArticles,sectorGuides} from "@/lib/industry-data";
 
-export const metadata:Metadata={title:"نقشه جامع مدیریت هتلداری | ساختار آکادمیک و عملیاتی هتل",description:"دسته‌بندی جامع دانش هتلداری بر اساس تقسیم‌بندی رایج دانشگاهی و سازمانی: مدیریت، فرانت‌آفیس، خانه‌داری، غذا و نوشیدنی، فروش و بازاریابی، درآمد، مالی، منابع انسانی، مهندسی، امنیت و فناوری.",alternates:{canonical:"/hotel-management"}};
+export const metadata:Metadata={title:"مدیریت هتلداری؛ ساختار واحدها و وظایف هتل",description:"راهنمای جامع ساختار هتل و وظایف واحدها؛ از پذیرش و خانه‌داری تا غذا و نوشیدنی، فروش، مدیریت درآمد، منابع انسانی، مالی، فناوری و کاربرد هوش مصنوعی.",alternates:{canonical:"/hotel-management"}};
 
 const departments=[
 {no:"01",title:"مدیریت عمومی و راهبری هتل",en:"Executive Management & Hotel Administration",icon:Building2,desc:"هدایت کل مجموعه، تعیین استراتژی، هماهنگی مدیران، کیفیت خدمات و پاسخ‌گویی به مالکان و ذی‌نفعان.",topics:["مدیریت عمومی هتل و وظایف مدیرعامل / مدیرکل","ساختار سازمانی، شرح شغل و حدود اختیار","برنامه‌ریزی استراتژیک و بودجه عملیاتی","مدیریت کیفیت خدمات و استانداردهای برند","مدیریت عملکرد، بهره‌وری و داشبورد مدیریتی","مدیریت ریسک، تداوم کسب‌وکار و مدیریت بحران","اخلاق حرفه‌ای، حاکمیت شرکتی و مسئولیت اجتماعی"],ai:"تحلیل عملکرد کل هتل، خلاصه‌سازی گزارش مدیران، پیش‌بینی ریسک، مدیریت دانش و پشتیبانی تصمیم‌گیری؛ با حفظ مسئولیت نهایی مدیر." ,links:[["پروژه‌ها و راهکارهای اجرایی","/projects"],["پژوهش‌ها و مقاله‌ها","/knowledge"]]},
@@ -41,19 +41,19 @@ const departmentArticleMap:Record<string,string[]>={
 };
 
 const departmentGuideMap:Record<string,string[]>={
-"01":["hotel-operations"],
-"02":["guest-experience"],
+"01":["hotel-ai-governance"],
+"02":["front-office-ai","guest-experience"],
 "03":["hotel-operations"],
 "04":["restaurant-fnb"],
 "05":["destination-marketing"],
 "06":["revenue-management"],
-"07":["hotel-operations"],
-"08":["hotel-operations"],
+"07":["hotel-finance-ai"],
+"08":["hotel-hr-ai"],
 "09":["hotel-operations"],
-"10":["hotel-operations"],
-"11":["hotel-operations"],
-"12":["destination-marketing"],
-"13":["guest-experience"],
+"10":["hotel-security-ai"],
+"11":["hospitality-data-ai"],
+"12":["hotel-events-ai","destination-marketing"],
+"13":["hotel-wellness-ai","guest-experience"],
 "14":["smart-destination","destination-marketing"]
 };
 
@@ -71,7 +71,7 @@ export default function HotelManagementMap(){return <main className="container s
 <div className="hotel-map-note"><b>یک نکته مهم درباره چارت هتل:</b><p>هیچ چارت سازمانی واحدی برای تمام هتل‌های جهان وجود ندارد. نام واحدها و خطوط گزارش‌دهی با اندازه، برند، سطح خدمات و مدل کسب‌وکار تغییر می‌کند. این نقشه، ساختار مرجع آموزشی و طبقه‌بندی دانش است؛ نه ادعای اینکه همه هتل‌ها دقیقاً ۱۴ معاونت مستقل دارند.</p></div>
 <div className="hotel-map-foundations"><div><span className="eyebrow">منطق سازمان‌دهی</span><h2>هتل را از دو زاویه بشناسیم</h2></div>{foundations.map(([title,desc])=><article key={title}><b>{title}</b><p>{desc}</p></article>)}</div>
 <div className="hotel-map-heading"><div><span className="eyebrow">MASTER TAXONOMY</span><h2>۱۴ حوزه اصلی دانش هتلداری</h2><p>هر کارت، یک خانواده تخصصی است. زیرموضوع‌ها مسیر مطالعه و آموزش را مشخص می‌کنند.</p></div><a href="#academic-sources">مبنای علمی دسته‌بندی <ArrowLeft size={15}/></a></div>
-<div className="hotel-department-grid">{departments.map(d=>{const Icon=d.icon;return <article className="hotel-department-card" id={"dept-"+d.no} key={d.no}><div className="hotel-department-top"><span>{d.no}</span><Icon size={25}/></div><h3>{d.title}</h3><small>{d.en}</small><p>{d.desc}</p><h4>زیرموضوع‌ها و درس‌ها</h4><ul>{d.topics.map(t=><li key={t}>{t}</li>)}</ul><div className="hotel-ai-application"><b>پیوند با هوش مصنوعی و فناوری</b><p>{d.ai}</p></div><div className="hotel-related-learning"><b>راهنماهای تخصصی این واحد</b>{sectorGuides.filter(g=>(departmentGuideMap[d.no]??[]).includes(g.slug)).map(g=><Link href={"/industry/"+g.slug} key={g.slug}><span>آموزش حوزه · روش‌ها و مراحل اجرا</span><strong>{g.title}</strong></Link>)}<b className="hotel-related-subtitle">مقاله‌ها و پژوهش‌های مرتبط</b>{industryArticles.filter(a=>(departmentArticleMap[d.no]??[]).includes(a.slug)).map(a=><Link href={"/knowledge/"+a.slug} key={a.slug}><span>{a.kind} · {a.status}</span><strong>{a.title}</strong></Link>)}</div><div className="hotel-department-links">{d.links.map(([label,href])=><Link href={href} key={href+label}>{label}<ArrowLeft size={14}/></Link>)}</div></article>})}</div>
+<div className="hotel-department-grid">{departments.map(d=>{const Icon=d.icon;return <article className="hotel-department-card" id={"dept-"+d.no} key={d.no}><div className="hotel-department-top"><span>{d.no}</span><Icon size={25}/></div><h3>{d.title}</h3><small>{d.en}</small><p>{d.desc}</p><h4>زیرموضوع‌ها و درس‌ها</h4><ul>{d.topics.map(t=><li key={t}>{t}</li>)}</ul><div className="hotel-ai-application"><b>پیوند با هوش مصنوعی و فناوری</b><p>{d.ai}</p></div><div className="hotel-related-learning"><b>راهنماهای تخصصی این واحد</b>{sectorGuides.filter(g=>(departmentGuideMap[d.no]??[]).includes(g.slug)).map(g=><Link href={"/industry/"+g.slug} key={g.slug}><span>آموزش حوزه · روش‌ها و مراحل اجرا</span><strong>{g.title}</strong></Link>)}<b className="hotel-related-subtitle">مقاله‌ها و پژوهش‌های مرتبط</b>{industryArticles.filter(a=>(departmentArticleMap[d.no]??[]).includes(a.slug)).map(a=><Link href={"/knowledge/"+a.slug} key={a.slug}><span>{a.kind} · {a.status}</span><strong>{a.title}</strong></Link>)}</div>{d.no==="01"&&<div className="hotel-roadmap-feature"><span className="eyebrow">نقشه راه پیشنهادی مدیریت عمومی</span><h4>اجرای ۹۰ روزه هوش مصنوعی در هتل</h4><p>از انتخاب مسئله و ثبت خط مبنا تا اجرای پایلوت، ارزیابی ریسک و تصمیم‌گیری برای توسعه؛ با گام‌های روشن و کنترل انسانی.</p><Link href="/knowledge/hotel-ai-pilot-blueprint">مطالعه نقشه راه ۹۰ روزه <ArrowLeft size={15}/></Link></div>}<div className="hotel-department-links">{d.links.map(([label,href])=><Link href={href} key={href+label}>{label}<ArrowLeft size={14}/></Link>)}</div></article>})}</div>
 <section className="hotel-crosscut"><span className="eyebrow">قابلیت‌های بین‌بخشی</span><h2>موضوعاتی که فقط متعلق به یک واحد نیستند</h2><div className="hotel-crosscut-grid">{[["هوش مصنوعی و اتوماسیون","در همه واحدها، اما با مالک فرایند مشخص و نظارت انسانی."],["پایداری و ESG","انرژی، آب، پسماند، زنجیره تأمین و مسئولیت اجتماعی."],["قانون، استاندارد و انطباق","قانون کار، ایمنی، حفاظت داده، حقوق مصرف‌کننده و استانداردهای برند."],["کیفیت و تجربه مهمان","از تبلیغ و رزرو تا اقامت، غذا، شکایت و ارتباط پس از خروج."],["داده و سنجش عملکرد","تعریف KPI، کیفیت داده، گزارش‌دهی و تصمیم‌گیری مبتنی بر شواهد."],["مدیریت پروژه و تغییر","طراحی پایلوت، مدیریت تغییر، آموزش کارکنان و ارزیابی بازگشت سرمایه."]].map(([t,d])=><article key={t}><b>{t}</b><p>{d}</p></article>)}</div></section>
 <section className="hotel-map-article-links"><div><span className="eyebrow">اتصال نقشه به کتابخانه دانش</span><h2>محتوا بر اساس واحد هتل دسته‌بندی شده است</h2><p>مقاله‌های موجود در کارت هر واحد قرار گرفته‌اند؛ یک مقاله ممکن است به چند واحد مرتبط باشد، چون فرایندهای هتل به یکدیگر وابسته‌اند. برای دیدن مسیر هر بخش از فهرست ۱۴‌گانه بالا استفاده کنید.</p></div><div className="hotel-map-index">{departments.map(d=><a href={"#dept-"+d.no} key={d.no}><span>{d.no}</span>{d.title}<ArrowLeft size={13}/></a>)}</div></section>
 <section id="academic-sources" className="hotel-map-sources"><span className="eyebrow">مبنای دانشگاهی و حرفه‌ای</span><h2>این ساختار بر چه مبنایی تنظیم شده است؟</h2><p>طبقه‌بندی، تلفیقی از ساختار متداول بخش‌های هتل و حوزه‌های آموزشی مدیریت مهمان‌نوازی است. این منابع، الگوهای مرجع را نشان می‌دهند؛ اما هیچ‌کدام یک چارت اجباری و یکسان برای همه هتل‌ها تعیین نمی‌کنند.</p><ul><li><a href="https://catalog.cornell.edu/programs/hotel-management-bs/" target="_blank" rel="noreferrer">Cornell University – Hotel Administration BS: حسابداری و مالی، منابع انسانی، غذا و نوشیدنی، عملیات، بازاریابی خدمات و راهبرد.</a></li><li><a href="https://ahlei.servsafebrands.com/academic-overview/college-and-university-overview/curriculum-series" target="_blank" rel="noreferrer">AHLEI – Hospitality Curriculum: تخصص‌های Rooms Division، Food & Beverage، Marketing & Sales و Accounting & Finance.</a></li><li><a href="https://cbseacademic.nic.in/web_material/Curriculum/Vocational/2018/Tourism/XII/Introduction%20to%20Hospitality%20.pdf" target="_blank" rel="noreferrer">CBSE Academic – Introduction to Hospitality: نمودار سازمانی هتل و واحدهای اصلی آن.</a></li><li><a href="https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/references-and-resources/tourism/Hospitality_English_12_07_2024.pdf" target="_blank" rel="noreferrer">Hong Kong Education Bureau – Hospitality: تقسیم‌بندی Rooms Division، Engineering، Security، HR، F&B، Sales & Marketing و Accounts.</a></li><li><a href="https://info.ehl.edu/hubfs/web/docs/EHL_Course_Catalogue_EN.pdf" target="_blank" rel="noreferrer">EHL Hospitality Business School – سرفصل‌های Rooms Division، مدیریت درآمد، بازاریابی بین‌المللی، تحلیل داده و مدیریت استعداد.</a></li></ul></section>
