@@ -3,7 +3,7 @@ import type {Metadata} from "next";
 import {ArrowLeft,Building2,DoorOpen,Sparkles,Utensils,ChartNoAxesCombined,Wallet,Users, Wrench,ShieldCheck,MonitorCog,CalendarDays,Leaf,MapPinned} from "lucide-react";
 import {industryArticles,sectorGuides} from "@/lib/industry-data";
 
-export const metadata:Metadata={title:"نقشه جامع مدیریت هتلداری | ساختار آکادمیک و عملیاتی هتل",description:"دسته‌بندی جامع دانش هتلداری بر اساس تقسیم‌بندی رایج دانشگاهی و سازمانی: مدیریت، فرانت‌آفیس، خانه‌داری، غذا و نوشیدنی، فروش و بازاریابی، درآمد، مالی، منابع انسانی، مهندسی، امنیت و فناوری.",alternates:{canonical:"/hotel-management"}};
+export const metadata:Metadata={title:"مدیریت هتلداری؛ ساختار واحدها و وظایف هتل | فرداچی",description:"راهنمای جامع ساختار هتل و وظایف واحدها؛ از پذیرش و خانه‌داری تا غذا و نوشیدنی، فروش، مدیریت درآمد، منابع انسانی، مالی، فناوری و کاربرد هوش مصنوعی.",alternates:{canonical:"/hotel-management"}};
 
 const departments=[
 {no:"01",title:"مدیریت عمومی و راهبری هتل",en:"Executive Management & Hotel Administration",icon:Building2,desc:"هدایت کل مجموعه، تعیین استراتژی، هماهنگی مدیران، کیفیت خدمات و پاسخ‌گویی به مالکان و ذی‌نفعان.",topics:["مدیریت عمومی هتل و وظایف مدیرعامل / مدیرکل","ساختار سازمانی، شرح شغل و حدود اختیار","برنامه‌ریزی استراتژیک و بودجه عملیاتی","مدیریت کیفیت خدمات و استانداردهای برند","مدیریت عملکرد، بهره‌وری و داشبورد مدیریتی","مدیریت ریسک، تداوم کسب‌وکار و مدیریت بحران","اخلاق حرفه‌ای، حاکمیت شرکتی و مسئولیت اجتماعی"],ai:"تحلیل عملکرد کل هتل، خلاصه‌سازی گزارش مدیران، پیش‌بینی ریسک، مدیریت دانش و پشتیبانی تصمیم‌گیری؛ با حفظ مسئولیت نهایی مدیر." ,links:[["پروژه‌ها و راهکارهای اجرایی","/projects"],["پژوهش‌ها و مقاله‌ها","/knowledge"]]},
