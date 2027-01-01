@@ -686,3 +686,14 @@
 - حساب Resend متصل: دامنه تأییدشده/ثبت‌شده صفر؛ API key موجود فقط Onboarding است و برای سایت استفاده نمی‌شود؛ quota اعلامی ۱۰۰ ایمیل روزانه و ۳۰۰۰ ماهانه، مصرف فعلی صفر. تا تأیید دامنه واقعی و تنظیم server-only کلیدها، ارسال عمومی و double opt-in عملیاتی نمی‌شود؛ هیچ کلید تازه ساخته و هیچ ایمیلی ارسال نشد.
 - نتیجه: مانع اصلی فعلی زیرساخت ارسال است، نه UI. متن فرم فعلی شفاف است که فقط درخواست pending ثبت می‌شود و تا فعال‌شدن تأیید هیچ ایمیلی ارسال نمی‌شود. برای تکمیل چرخه لازم است دامنه فرستنده در Resend تأیید و سپس کلید ارسال و service-role key فقط در Vercel ذخیره شوند؛ پس از آن پیاده‌سازی token hashing، expiry، single-use confirmation، idempotent unsubscribe، re-subscribe و تست mock/E2E انجام می‌شود.
 - تغییرات این نوبت فقط مستندات بود: `PROJECT_CONTEXT.md` در commit `7e1ee216020a00ac9ee3a549f8cf1101d5e32798` به‌روز شد؛ هیچ کد، schema، داده مشترک یا Production deployment تغییر نکرد. هزینه خارجی صفر.
+
+
+### 2027-01-01 — ایجاد لایه توکن امن خبرنامه بدون فعال‌سازی ایمیل
+- شاخه `mail` از HEAD مستندات قبلی ادامه یافت. migration افزایشی `newsletter_token_security` در Supabase Production با نسخه واقعی `20270101054717` با موفقیت اعمال شد.
+- جدول `newsletter_tokens`: FK به subscribers با cascade، purpose محدود به confirm/unsubscribe، token_hash یکتا و hex-64، expires_at، consumed_at، created_at؛ دو index برای جست‌وجوی توکن زنده و تاریخچه subscriber. هیچ توکن واقعی یا ردیف مشترکی ایجاد نشد.
+- دسترسی جدول tokens برای public/anon/authenticated revoke شد و RLS فعال است. روی subscribers تمام مجوزهای عمومی revoke و فقط INSERT به anon/authenticated اعطا شد؛ policy واحد فقط pending + consent تازه + email نرمال‌شده را می‌پذیرد. service_role دسترسی مدیریتی server-only دارد.
+- Post-migration checks: migration در history دیده شد؛ schema و grants مطابق انتظار؛ subscribers=0، tokens=0. هیچ ایمیل ارسال نشد.
+- منبع migration در ابتدا با timestamp متفاوت ایجاد شد و پس از مشاهده نسخه واقعی Supabase به `20270101054717_newsletter_token_security.sql` تغییر نام یافت؛ فایل نامنطبق حذف شد.
+- `supabase/schema.sql` به‌روزرسانی شد. endpoint `src/app/api/newsletter/route.ts` پاسخ duplicate را عمومی کرد تا وضعیت عضویت افشا نشود؛ کد همچنان فقط pending insert دارد و تأیید/لغو/ارسال هنوز پیاده‌سازی نشده است.
+- Commitهای مرتبط: `83c8520c488ded0a0df497cc72eeceeb3134eb4b`, `1bdc2a8cf0fdbd129e2228c861ecb99e2955a095`, `491e1add1b2b2af774c43b4c66ba96912e6f00d1`, `1365775c6263e269dd43a77047ffd1e3fa506e7c`.
+- دامنه هنوز مشخص نیست؛ Resend هنوز domain ندارد و Vercel envهای ارسال و service-role موجود نیستند. بنابراین confirmation/unsubscribe endpoint تا آماده‌شدن credentialها و طراحی fail-closed تکمیل/فعال نشد. هزینه خارجی صفر.
