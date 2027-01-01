@@ -1183,3 +1183,12 @@ ROI = بازده سرمایه‌گذاری
 - Playwright در CI موفق است؛ این تست مشخصاً موبایل/تبلت کوچک را پوشش می‌دهد، نه دسکتاپ ۱۰۲۴ پیکسل. بازدید بصری مستقل Production در این مرحله انجام‌شده ادعا نمی‌شود.
 - هشدار peer dependency مربوط به ESLint 10 و `eslint-plugin-import` در نصب Vercel مشاهده شد، اما build موفق شد؛ به‌عنوان backlog نگهداری باقی بماند.
 - فقط branch `mail` تغییر کرد؛ `main` و PR #34 merge نشدند؛ هزینه پولی صفر؛ Production deployment به معنی لانچ عمومی رسمی نیست.
+
+
+## ۱۹) وضعیت خبرنامه و اصلاح متن رضایت — ۲۰۲۷-۰۱-۰۱
+- ممیزی تأیید کرد API `/api/newsletter` فقط درخواست را با وضعیت `pending` ذخیره می‌کند؛ چرخه تأیید ایمیل، فعال‌سازی، ارسال و لغو عضویت هنوز پیاده‌سازی/پیکربندی نشده است.
+- متن رضایت فارسی و انگلیسی اصلاح شد تا دیگر وعده لغو عضویت ندهد و صریحاً بگوید پیش از فعال‌شدن تأیید ایمیل، هیچ ایمیلی ارسال نمی‌شود. فایل‌ها: `src/components/NewsletterForm.tsx`, `src/components/EnglishNewsletterForm.tsx`; تست E2E در `tests/e2e/site-smoke.spec.ts` این افشاگری انگلیسی را assert می‌کند.
+- آخرین کد/تست SHA: `56791dab6526bebf88ce71da6c3896238222e8ca`; CI run `53091929205` موفق: audit، lint، production build، Chromium و Browser smoke tests.
+- Vercel Production deployment `dpl_DTp8skWw9cBp9qP7qWPzCZrobNFD` از branch `mail` و SHA دقیق بالا READY؛ alias اصلی `siteshahab.vercel.app` تأیید و `aliasError=null`.
+- این تغییر فقط شفافیت متن و آزمون است؛ خبرنامه هنوز ارسال نمی‌کند. فعال‌سازی واقعی نیازمند طراحی امن double opt-in، توکن تأیید/لغو، مدیریت وضعیت‌ها و تنظیمات معتبر ارسال ایمیل است. متغیرهای ایمیل/دسترسی مدیریتی لازم در Vercel هنوز کامل نیستند؛ تا پیکربندی و آزمون end-to-end، هیچ ادعای ارسال یا لغو فعال نشود.
+- فقط branch `mail` تغییر کرد؛ `main` و PR #34 merge نشده‌اند؛ هزینه پولی صفر.
