@@ -666,3 +666,13 @@
 - Vercel deployment `dpl_DTp8skWw9cBp9qP7qWPzCZrobNFD`: target=production، source branch `mail`، SHA `56791dab6526bebf88ce71da6c3896238222e8ca`، state=READY، alias `siteshahab.vercel.app` فعال، `aliasError=null`.
 - قابلیت خبرنامه همچنان فقط ثبت درخواست pending است؛ ارسال، double opt-in، فعال‌سازی و لغو عضویت فعال نیستند. راه‌اندازی واقعی به پیاده‌سازی امن چرخه تأیید/لغو و تنظیمات ایمیل سرور نیاز دارد؛ از ارسال ایمیل تا تکمیل آن خودداری شود.
 - branch فقط `mail`؛ `main` و PR #34 merge نشده؛ هزینه پولی صفر. این deployment به معنی لانچ عمومی رسمی نیست.
+
+
+### 2027-01-01 — رفع ناهماهنگی breakpoint و انتشار آزمون دسکتاپ
+- CI اولیه گسترش‌یافته (run `53092522310`) در آزمون زیرمنو fail شد و مشخص کرد hover از ۱۱۰۱ پیکسل آغاز می‌شود، در حالی که layout hamburger تا ۱۲۸۰ پیکسل ادامه دارد. این یک تعارض واقعی رفتار بود، نه صرفاً assertion اشتباه.
+- `src/components/Header.tsx`: breakpoint hover به `min-width: 1281px` تغییر کرد؛ commit `c734d9f98572ce1b41b65d91ba53bf796d319760`.
+- `tests/e2e/site-smoke.spec.ts`: آزمون mobile/tablet/compact widths در ۳۹۰، ۷۶۸، ۱۰۲۴، ۱۲۸۰ و desktop در ۱۳۶۶ پیکسل در هر دو زبان؛ desktop hover و keyboard focus؛ commit `6c0d28e50195ee3c83d57084652f29c5f5b68054`.
+- CI runs `53093063102` و `53093066814` هر دو success؛ lint، build، dependency audit، Chromium و browser smoke tests موفق.
+- Vercel deployment `dpl_D4skPhoWCxHNYBFtprAEoifTLyEM` از branch `mail`، SHA فوق، target=production، state=READY؛ alias `siteshahab.vercel.app` فعال و `aliasError=null`.
+- QA محدود به Playwright Chromium در viewportهای شبیه‌سازی‌شده است؛ دستگاه فیزیکی و بازبینی بصری مستقل انجام نشده.
+- فقط branch `mail`؛ `main` و PR #34 دست‌نخورده/merge نشده؛ هزینه پولی صفر.
