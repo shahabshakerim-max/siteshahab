@@ -906,3 +906,10 @@
 - تحلیل لاگ: کلیک Power BI روی دسکتاپ به مقصد نرفت. علت محتمل و مستقیم در کد، گرفتن pointer capture روی خود viewport در هر pointerdown بود؛ این کار pointerup را از anchor به والد منتقل و چرخه click لینک را مختل می‌کرد. capture حذف شد تا کلیک معمولی به anchor برسد؛ drag با pointermove داخل viewport همچنان کار می‌کند. لمس نیز پس از pointerup حالت توقف را آزاد می‌کند.
 - آزمون ناوبری به‌جای تکرار بررسی یکسان anchorهای تکراری در دو کپی marquee، مقصدهای یکتا را در یک ارزیابی DOM بررسی می‌کند؛ تست واقعی کلیک Power BI همچنان با click عادی و بدون force حفظ شده است.
 - تغییرات روی branch mail هستند. CI کامل و Preview READY برای commit جدید لازم است؛ Production، main و PR #34 تغییری ندارند.
+
+
+### ۲۰۲۷-۰۱-۰۱ — حذف تداخل pointer با کلیک واقعی لوگوها
+- CI #219 (run 53128009668) روی commit `860052fa516457a1080e134288d6757755077cea`: install، lint و build موفق؛ Playwright برابر ۱۰۹ passed، ۴ skipped و دو شکست کلیک Power BI در موبایل و دسکتاپ. یک تست ناوبری موبایل نیز flaky بود.
+- حذف pointer capture در اصلاح قبلی مشکل را رفع نکرد. این بار drag سفارشی ماوس و click-capture کاملاً حذف شدند تا هیچ handler والد در چرخه native pointer/click لینک دخالت نکند. نوار همچنان با scrollLeft به‌صورت خودکار حرکت می‌کند، روی pointer hover/focus متوقف می‌شود و با اسکرول افقی بومی، ترک‌پد و swipe لمسی قابل جابه‌جایی است.
+- تست E2E کلیک واقعی Power BI اکنون برای هر دو مسیر فارسی و انگلیسی اجرا می‌شود و href و مقصد نهایی کارت را کنترل می‌کند؛ force-click یا skip اضافه نشده است.
+- تغییرات فقط در branch mail انجام می‌شود؛ main، PR #34 و Production alias دست‌نخورده‌اند. نتیجه CI و Preview commit جدید باید بررسی شود.

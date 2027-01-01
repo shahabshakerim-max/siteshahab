@@ -440,10 +440,12 @@ test("homepage rotating software logos resolve to matching directory cards in bo
     const missingTargets = await page.evaluate((ids) => ids.filter((id) => document.querySelectorAll("#" + CSS.escape(id)).length !== 1), hrefs.map((href) => href.split("#")[1]));
     expect(missingTargets, "Missing directory targets for " + route).toEqual([]);
     await expect(page.locator(route === "/" ? "#plugins" : "#integrations")).toHaveCount(1);
+
+    await page.goto(route);
+    const powerBiLink = page.locator("a.brand-marquee-item").filter({ hasText: "Power BI" }).first();
+    await expect(powerBiLink).toHaveAttribute("href", route === "/" ? "/software#catalog-19" : "/en/software#catalog-19");
+    await powerBiLink.click();
+    await expect(page).toHaveURL((url) => url.pathname === (route === "/" ? "/software" : "/en/software") && url.hash === "#catalog-19");
+    await expect(page.locator("#catalog-19")).toBeVisible();
   }
-  await page.goto("/");
-  const link = page.locator("a.brand-marquee-item").filter({ hasText: "Power BI" }).first();
-  await link.click();
-  await expect(page).toHaveURL((url) => url.pathname === "/software" && url.hash === "#catalog-19");
-  await expect(page.locator("#catalog-19")).toBeVisible();
 });

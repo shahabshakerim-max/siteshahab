@@ -66,11 +66,6 @@ export default function IndustryLogoMarquee() {
   const pathname = usePathname();
   const localePrefix = pathname.startsWith("/en") ? "/en" : "";
   const viewportRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
-  const moved = useRef(false);
-  const startX = useRef(0);
-  const startScroll = useRef(0);
-  const pointerId = useRef<number | null>(null);
   const [interacting, setInteracting] = useState(false);
 
   useEffect(() => {
@@ -85,45 +80,14 @@ export default function IndustryLogoMarquee() {
     return () => window.clearInterval(timer);
   }, [interacting]);
 
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") {
-      setInteracting(true);
-      return;
-    }
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    dragging.current = true;
-    moved.current = false;
-    pointerId.current = event.pointerId;
-    startX.current = event.clientX;
-    startScroll.current = viewport.scrollLeft;
-    viewport.classList.add("is-dragging");
-    setInteracting(true);
-  };
-  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging.current || pointerId.current !== event.pointerId) return;
-    const delta = event.clientX - startX.current;
-    if (Math.abs(delta) > 4) moved.current = true;
-    if (viewportRef.current) viewportRef.current.scrollLeft = startScroll.current - delta;
-  };
-  const onPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") {
-      setInteracting(false);
-      return;
-    }
-    if (!dragging.current || pointerId.current !== event.pointerId) return;
-    dragging.current = false;
-    pointerId.current = null;
-    viewportRef.current?.classList.remove("is-dragging");
-    setInteracting(false);
-  };
+
 
   return (
     <section className="container brand-marquee-section" aria-label="برندهای هتل، نرم‌افزار و ابزارهای معرفی‌شده">
       <div className="brand-marquee-heading">
         <span className="eyebrow">اکوسیستم هتلداری و فناوری</span>
         <h2>برندها و ابزارهای قابل بررسی</h2>
-        <p>لوگوی برندها از منابع تصویری رسمی یا مجموعه نشان‌های برند؛ برای مشاهده معرفی و جزئیات هر برند در فهرست نرم‌افزارها و ابزارها روی لوگو کلیک کنید. برای جابه‌جایی، نوار را با ماوس بکشید یا روی موبایل لمس و حرکت دهید.</p>
+        <p>لوگوی برندها از منابع تصویری رسمی یا مجموعه نشان‌های برند؛ برای مشاهده معرفی و جزئیات هر برند در فهرست نرم‌افزارها و ابزارها روی لوگو کلیک کنید. برای جابه‌جایی، از اسکرول افقی، ترک‌پد یا حرکت لمسی استفاده کنید؛ کلیک روی هر کارت مستقیماً آن را باز می‌کند.</p>
       </div>
       <div
         ref={viewportRef}
@@ -132,16 +96,10 @@ export default function IndustryLogoMarquee() {
         aria-label="نوار خودکار و قابل کشیدن لوگوها"
         tabIndex={0}
         dir="ltr"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onPointerLeave={() => { if (!dragging.current) setInteracting(false); }}
-        onMouseEnter={() => setInteracting(true)}
-        onMouseLeave={() => { if (!dragging.current) setInteracting(false); }}
+        onPointerEnter={() => setInteracting(true)}
+        onPointerLeave={() => setInteracting(false)}
         onFocus={() => setInteracting(true)}
         onBlur={() => setInteracting(false)}
-        onClickCapture={(event) => { if (moved.current) { event.preventDefault(); event.stopPropagation(); moved.current = false; } }}
       >
         <div className="brand-marquee-track">
           {[0, 1].map((set) => (
