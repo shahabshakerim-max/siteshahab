@@ -925,3 +925,11 @@
 - تحلیل log: تست واحد هم integrity تمام anchorها و هم دو کلیک Power BI در دو زبان را در یک timeout ۳۰ ثانیه‌ای اجرا می‌کرد. تست integrity جدا شد و کلیک فارسی و انگلیسی هرکدام تست مستقل گرفتند؛ مقصد href، URL نهایی و نمایش کارت همچنان assert می‌شود.
 - accessibility label با رفتار واقعی اسکرول native همسان شد و import بلااستفاده حذف شد. هیچ تستی حذف یا force-click نشده است.
 - commit بعدی و CI تازه لازم است؛ Production تغییر نمی‌کند.
+
+
+### ۲۰۲۷-۰۱-۰۱ — آماده‌سازی اتصال GA4 با رضایت اختیاری
+- Measurement ID ارائه‌شده توسط مالک: `G-SRYL4NMHHL`. شناسه GTM ارائه‌شده ثبت شد اما نصب نمی‌شود؛ GA4 مستقیم و با یک مسیر رهگیری پیاده‌سازی می‌شود.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` در Vercel با target=production ساخته شد تا Preview/E2E داده واقعی تولید نکنند. مقدار در `.env.example` به‌صورت placeholder مستند شد.
+- کامپوننت رضایت دو‌زبانه، بارگذاری مشروط Google tag، امکان تغییر انتخاب، و page_view برای مسیرهای داخلی با deduplication اضافه می‌شود.
+- وضعیت قبل از این تغییر: branch mail روی `f5e6de5fa9b440e1f28aff66b88472176fe07824`؛ CI #222 برای همان commit install/lint/build موفق اما E2E ناموفق بود (۱۱۵ passed، ۴ skipped، یک failure: کلیک Power BI در mobile به‌علت ناپایداری marquee). این شکست از Analytics نیست و باید جداگانه بررسی شود.
+- commit نهایی و نتیجه CI/Preview پس از تکمیل چرخه ثبت خواهد شد؛ Production فعلاً منتشر نمی‌شود.

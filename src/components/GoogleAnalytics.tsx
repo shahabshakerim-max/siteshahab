@@ -1,0 +1,215 @@
+"use client";
+
+import {useEffect, useRef, useState} from "react";
+import {usePathname} from "next/navigation";
+
+type ConsentChoice = "accepted" | "rejected" | null;
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    __fardachiGaLoaded?: boolean;
+  }
+}
+
+const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const consentKey = "fardachi-analytics-consent-v1";
+
+export default function GoogleAnalytics() {
+  const pathname = usePathname() ?? "/";
+  const pathnameRef = useRef(pathname);
+  const lastPageRef = useRef("");
+  const loadedRef = useRef(false);
+  const [consent, setConsent] = useState<ConsentChoice>(null);
+  const [ready, setReady] = useState(false);
+  const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
+
+  pathnameRef.current = pathname;
+
+  const sendPageView = (path: string) => {
+    if (!window.gtag) return;
+    const pagePath = path + window.location.search;
+    if (lastPageRef.current === pagePath) return;
+    window.gtag("event", "page_view", {
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+    lastPageRef.current = pagePath;
+  };
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(consentKey);
+      if (saved === "accepted" || saved === "rejected") setConsent(saved);
+    } catch {
+      // If storage is unavailable, ask again on the next visit.
+    }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!measurementId || consent !== "accepted") {
+      if (consent === "rejected") {
+        window.gtag?.("consent", "update", {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+      }
+      return;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    if (!window.gtag) {
+      window.gtag = (...args: unknown[]) => {
+        window.dataLayer?.push(args);
+      };
+      window.gtag("consent", "default", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, {send_page_view: false});
+    }
+    window.gtag("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+
+    const handleLoad = () => {
+      window.__fardachiGaLoaded = true;
+      loadedRef.current = true;
+      sendPageView(pathnameRef.current);
+    };
+
+    const existing = document.getElementById("fardachi-ga4-script") as HTMLScriptElement | null;
+    if (window.__fardachiGaLoaded) {
+      loadedRef.current = true;
+      sendPageView(pathnameRef.current);
+      return;
+    }
+    if (existing) {
+      existing.addEventListener("load", handleLoad, {once: true});
+      return () => existing.removeEventListener("load", handleLoad);
+    }
+
+    const script = document.createElement("script");
+    script.id = "fardachi-ga4-script";
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.addEventListener("load", handleLoad, {once: true});
+    document.head.appendChild(script);
+    return () => script.removeEventListener("load", handleLoad);
+  }, [consent]);
+
+  useEffect(() => {
+    if (consent === "accepted" && loadedRef.current) sendPageView(pathname);
+  }, [pathname, consent]);
+
+  const choose = (choice: Exclude<ConsentChoice, null>) => {
+    try {
+      window.localStorage.setItem(consentKey, choice);
+    } catch {
+      // Consent applies for this session even if persistent storage is blocked.
+    }
+    setConsent(choice);
+  };
+
+  const reopenSettings = () => {
+    try {
+      window.localStorage.removeItem(consentKey);
+    } catch {
+      // The in-memory choice is still reset.
+    }
+    window.gtag?.("consent", "update", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    setConsent(null);
+  };
+
+  if (!measurementId || !ready) return null;
+
+  const panelStyle = {
+    position: "fixed" as const,
+    insetInline: "16px",
+    bottom: "16px",
+    zIndex: 1000,
+    maxWidth: "720px",
+    marginInline: "auto",
+    padding: "16px",
+    border: "1px solid #d9e2e9",
+    borderRadius: "14px",
+    background: "#ffffff",
+    color: "#172b3b",
+    boxShadow: "0 8px 32px rgba(20, 40, 60, 0.16)",
+    fontSize: "14px",
+    lineHeight: 1.7,
+  };
+
+  const buttonStyle = {
+    minHeight: "42px",
+    padding: "8px 14px",
+    borderRadius: "8px",
+    border: "1px solid #cbd6df",
+    background: "#f6f8fa",
+    color: "#172b3b",
+    cursor: "pointer",
+    fontWeight: 600,
+  };
+
+  if (consent === null) {
+    return (
+      <section dir={isEnglish ? "ltr" : "rtl"} lang={isEnglish ? "en" : "fa"} role="dialog" aria-label={isEnglish ? "Analytics privacy choices" : "تنظیم رضایت تحلیل بازدید"}>
+        <div style={panelStyle}>
+          <p style={{margin: "0 0 10px"}}>
+            {isEnglish
+              ? "Fardachi can use Google Analytics to understand which pages are useful. Analytics is optional and will load only if you accept. You can change your choice later."
+              : "فرداچی برای شناخت صفحات مفیدتر می‌تواند از گوگل آنالیتیکس استفاده کند. این ابزار اختیاری است و فقط با موافقت شما بارگذاری می‌شود. هر زمان بخواهید می‌توانید انتخابتان را تغییر دهید."}
+          </p>
+          <div style={{display: "flex", flexWrap: "wrap", gap: "8px"}}>
+            <button type="button" style={{...buttonStyle, background: "#073b68", color: "#ffffff", borderColor: "#073b68"}} onClick={() => choose("accepted")}>
+              {isEnglish ? "Accept analytics" : "موافقت با آمار بازدید"}
+            </button>
+            <button type="button" style={buttonStyle} onClick={() => choose("rejected")}>
+              {isEnglish ? "Reject" : "رد کردن"}
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={reopenSettings}
+      aria-label={isEnglish ? "Change analytics privacy choice" : "تغییر تنظیمات حریم خصوصی آمار"}
+      style={{
+        position: "fixed",
+        insetInlineStart: "12px",
+        bottom: "12px",
+        zIndex: 999,
+        border: "1px solid #d9e2e9",
+        borderRadius: "999px",
+        padding: "6px 10px",
+        background: "#ffffff",
+        color: "#40566a",
+        fontSize: "12px",
+        cursor: "pointer",
+        boxShadow: "0 2px 10px rgba(20,40,60,.10)",
+      }}
+    >
+      {isEnglish ? "Privacy settings" : "تنظیمات حریم خصوصی"}
+    </button>
+  );
+}
