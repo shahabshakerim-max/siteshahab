@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-type BrandLogoProps = { src: string; name: string; width?: number; height?: number };
+type BrandLogoProps = { src: string; name: string; websiteUrl?: string; width?: number; height?: number };
 
 export default function BrandLogo({ src, name, width = 40, height = 40 }: BrandLogoProps) {
   const [failed, setFailed] = useState(!src);
