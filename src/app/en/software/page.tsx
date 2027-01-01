@@ -1,4 +1,4 @@
-import Link from "next/link";import Image from "next/image";import {ArrowRight,ExternalLink} from "lucide-react";import BrandLogo from "@/components/BrandLogo";
+import Link from "next/link";import {ExternalLink} from "lucide-react";import BrandLogo from "@/components/BrandLogo";
 export const metadata={title:"Hospitality Software & AI Tools | Fardachi",description:"A unified directory of hotel software, AI tools, hospitality apps and integrations."};
 const items=[
 ["Oracle OPERA Cloud","Hotel PMS","Reservations, room inventory, front desk, housekeeping, billing and operational reporting.","https://www.oracle.com/hospitality/hotel-property-management/","https://cdn.simpleicons.org/oracle"],
@@ -43,4 +43,22 @@ const domesticItems=[
 ["Nexoura","Iranian hotel management","Hotel booking, room capacity, front desk, services, payments and reporting with multilingual support. Confirm integration options with the provider.","https://nexoura.ir/p/سامانه-مدیریت-و-رزرو-هتل","https://nexoura.ir/favicon.ico"]
 ];
 const directoryItems=[...domesticItems,...items,...pluginItems];
-export default function EnglishSoftwarePage(){return <><section className="software-hero"><div className="software-hero-image"><Image src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=3000&q=90" alt="Contemporary hotel reception interior" fill priority sizes="100vw"/></div><div className="software-hero-shade"/><div className="container software-hero-copy"><span className="eyebrow">HOSPITALITY SOFTWARE · AI TOOLS</span><h1>Understand the software.<br/><span>Implement it with purpose.</span></h1><p>A unified directory of hotel systems, AI tools, connected apps and hospitality integrations — with practical descriptions and official links.</p><div className="software-hero-actions"><Link href="#software-catalog" className="button button-light">Explore directory <ArrowRight size={17}/></Link><Link href="#integrations" className="software-hero-link">Apps & integrations</Link></div></div></section><section id="software-catalog" className="container section"><div className="section-heading"><div><span className="eyebrow">SOFTWARE DIRECTORY</span><h2>Hotel software, AI tools and connected apps</h2><p>A single directory for hotel platforms, AI tools, ChatGPT-connected apps and operational integrations. Brand marks do not imply partnership or endorsement.</p></div></div><div className="software-grid">{directoryItems.map((x)=><article className="software-card" id={x[0] === "ALL Accor" ? "integrations" : undefined} key={x[0]}><div className="software-card-head"><span className="software-logo"><BrandLogo src={x[4]} name={x[0]} width={64} height={64}/></span><span className="software-type">{x[1]}</span></div><h3>{x[0]}</h3><p>{x[2]}</p><div className="software-card-actions"><a href={x[3]} target="_blank" rel="noreferrer">Official website and documentation <ExternalLink size={14}/></a></div></article>)}</div><p className="software-disclaimer">A PMS is not AI by itself. App availability, features, languages, pricing, regional access and compatibility vary by plan and contract. Verify current capabilities, permissions, data access and integration support with each vendor before use.</p></section></>}
+export default function EnglishSoftwarePage(){return <main className="software-directory" dir="ltr">
+  <section className="software-directory-hero"><div className="container">
+    <span className="eyebrow">HOSPITALITY SOFTWARE & PLUGINS</span>
+    <h1>Hotel software & plugins</h1>
+    <p>A unified directory of hotel systems, AI tools, guest-experience platforms and connected apps. Each listing includes a brand mark, a concise description and its official website.</p>
+    <div className="software-directory-count">{directoryItems.length} tools and platforms in one directory</div>
+  </div></section>
+  <section className="container section software-directory-section" aria-label="Software and plugin directory">
+    <div className="software-directory-grid">
+      {directoryItems.map((x,index)=><article className="software-directory-card" key={x[0]} id={index === domesticItems.length + items.length ? "integrations" : "catalog-" + (index+1)}>
+        <div className="software-directory-card-top"><span className="software-directory-logo"><BrandLogo src={x[4]} name={x[0]} width={40} height={40}/></span>
+          <span className="software-directory-kind">{index < domesticItems.length ? "Regional hotel software" : index < domesticItems.length + items.length ? "Hospitality software" : "Connected app & plugin"}</span></div>
+        <div className="software-directory-copy"><span className="software-directory-type">{x[1]}</span><h2>{x[0]}</h2><p>{x[2]}</p></div>
+        <Link className="software-directory-link" href={x[3]} target="_blank" rel="noopener noreferrer">Official website <ExternalLink size={15}/></Link>
+      </article>)}
+    </div>
+    <p className="software-directory-note">Brand names and marks do not imply partnership or endorsement. Features, languages, pricing, regional availability and integration permissions vary by provider and plan; verify current details with the official vendor.</p>
+  </section>
+</main>;}
