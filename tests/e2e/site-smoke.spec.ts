@@ -220,17 +220,24 @@ test("Persian software directory keeps brand marks within the fixed logo tile", 
   }
 });
 
-test("Persian and English software cards render a brand image or accessible fallback", async ({ page }) => {
-  await page.goto("/software");
-  await expect(page.locator(".software-directory-logo img, .software-directory-logo [role=img]")).toHaveCount(36);
-  await page.goto("/en/software");
-  const englishMarks = page.locator(".software-directory-logo img, .software-directory-logo [role=img]");
-  await expect(englishMarks).toHaveCount(36);
-  for (const mark of await englishMarks.all()) {
-    const box = await mark.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.width).toBeLessThanOrEqual(40.5);
-    expect(box!.height).toBeLessThanOrEqual(40.5);
+test("Persian and English software cards resolve a vendor logo or a real fallback", async ({ page }) => {
+  for (const route of ["/software", "/en/software"]) {
+    await page.goto(route);
+    const cards = page.locator(".software-directory-card");
+    await expect(cards).toHaveCount(36);
+    for (const card of await cards.all()) {
+      await card.scrollIntoViewIfNeeded();
+      const mark = card.locator(".software-directory-logo");
+      await expect.poll(async () => {
+        const fallbackCount = await mark.locator(".brand-logo-fallback").count();
+        if (fallbackCount === 1) return true;
+        return await mark.locator("img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0).catch(() => false);
+      }, { timeout: 12000 }).toBe(true);
+      const box = await mark.locator("img, [role=img]").boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeLessThanOrEqual(40.5);
+      expect(box!.height).toBeLessThanOrEqual(40.5);
+    }
   }
 });
 
