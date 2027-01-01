@@ -351,14 +351,17 @@ test("responsive navigation works across phone, tablet and compact desktop width
         await expect(toggle).toHaveAttribute("aria-expanded", "true");
         await expect(group.locator(".nav-dropdown")).toHaveClass(/show/);
         await expect(group.locator(".nav-dropdown a").first()).toBeVisible();
-        await toggle.press("Escape");
+        // Toggle the submenu closed without dismissing the whole mobile navigation.
+        await toggle.click();
         await expect(toggle).toHaveAttribute("aria-expanded", "false");
       }
 
       const languageSwitch = page.locator(".language-switch");
       await expect(languageSwitch).toHaveAttribute("href", route === "/" ? "/en" : "/");
-      await page.getByRole("button", { name: "بستن منوی اصلی" }).click();
+      // Escape intentionally closes the entire responsive navigation.
+      await nav.press("Escape");
       await expect(nav).not.toHaveClass(/is-open/);
+      await expect(openButton).toBeVisible();
     }
   }
 });
