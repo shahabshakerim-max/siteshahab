@@ -425,3 +425,24 @@ test("sitemap includes public Persian about and contact pages", async ({ page })
   expect(xml).toContain("https://siteshahab.vercel.app/about");
   expect(xml).toContain("https://siteshahab.vercel.app/contact");
 });
+
+
+test("homepage rotating software logos open their matching directory cards", async ({ page }) => {
+  await page.goto("/");
+  const marquee = page.locator(".brand-marquee-set").first();
+  const cases = [
+    ["Oracle Hospitality OPERA Cloud", "/software#catalog-7"],
+    ["Mews", "/software#catalog-8"],
+    ["Power BI", "/software#catalog-19"],
+    ["HubSpot", "/software#catalog-29"],
+    ["Firecrawl", "/software#catalog-36"],
+  ];
+  for (const [name, href] of cases) {
+    const link = marquee.locator("a.brand-marquee-item").filter({ hasText: name }).first();
+    await expect(link).toHaveAttribute("href", href);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(href.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "$"));
+    await expect(page.locator(href.split("#")[1])).toBeVisible();
+    await page.goto("/");
+  }
+});
