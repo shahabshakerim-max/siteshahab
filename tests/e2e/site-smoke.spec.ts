@@ -320,3 +320,11 @@ test("Persian and English news archives are ordered newest first", async ({ page
   await expect(englishHeadlines.nth(0)).toHaveText("New hospitality research argues AI readiness alone is not enough");
   await expect(englishHeadlines.nth(1)).toHaveText("Media report describes wider AI use in Alibaba.ir travel operations");
 });
+
+
+test("Persian and English knowledge archives put the newest dated guides first", async ({ page }) => {
+  await page.goto("/knowledge");
+  await expect(page.locator(".article-card h3").first()).toHaveText("راهنمای جامع دیجیتال مارکتینگ و هوش مصنوعی برای هتل‌ها");
+  await page.goto("/en/knowledge");
+  await expect(page.locator(".article-card h3").first()).toHaveText("AI and digital marketing for hotels: a practical playbook");
+});
