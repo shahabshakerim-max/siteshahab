@@ -785,3 +785,10 @@
 - این تصمیم در PROJECT_CONTEXT.md نیز ثبت شد. commit به‌روزرسانی آن فایل: 98c7125d86efb411031b06e92e034e5cc5e9297a.
 - baseline کنترل کیفیت پیش از تغییر مستندات: HEAD برابر 0fab0f3d00ac68ecd250441d3d84ba6a21747d26، GitHub Actions run 53105129916 با conclusion=success؛ Vercel Preview dpl_6jhb3b98xxMCZCiVu7iVdX5K8GL1 با state=READY و aliasError=null. این نتایج به commit جدید مستندات تعمیم داده نمی‌شوند؛ CI و Preview باید برای HEAD جدید دوباره اجرا شوند.
 - Production alias، branch main و PR #34 تغییر نکردند؛ هیچ هزینه یا ارسال ایمیلی انجام نشد.
+
+
+### 2027-01-01 — نتیجه Preview پس از ثبت تصمیم خبرنامه
+- برای commit مستندات `b4412cbe9f8b558e15a6a22dfbed3bb9ac6b8a18`، Vercel Preview با deployment `dpl_2hPgXxTPL71Qi3MStDPEEdrsZcKM` ساخته شد و وضعیت نهایی `READY`، `readyState=READY` و `aliasError=null` است؛ alias شاخه mail برابر `siteshahab-git-mail-shahabshakerim-7527.vercel.app` است.
+- build روی Vercel موفق شد: `npm ci`، Next.js production build، TypeScript، تولید ۴۲۶ صفحه استاتیک و `npm audit` با ۰ vulnerability. هشدارهای peer dependency سه پلاگین ESLint با ESLint 10 باقی است؛ build را متوقف نکردند.
+- برای SHA فوق GitHub Actions run جدیدی در فهرست runهای `push` برنگشت؛ بنابراین CI مستقل برای این commit هنوز تأیید نشده و نباید موفق اعلام شود. Vercel build جایگزین lint و Playwright E2E نیست.
+- این deployment فقط Preview است؛ Production alias تغییر نکرد. main و PR #34 دست‌نخورده ماندند؛ هیچ ایمیلی ارسال نشد و هزینه‌ای ایجاد نشد.
