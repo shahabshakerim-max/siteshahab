@@ -1173,3 +1173,13 @@ ROI = بازده سرمایه‌گذاری
 - آزمون بازشدن منوی اصلی، دسترسی به تماس/همکاری، باز و بسته‌شدن هر پنج زیرمنو با Escape، پیوند تغییر زبان و بستن drawer را بررسی می‌کند.
 - commit تست: `d9423a8647de037e5f5a3805e38338e795b4c6ee` روی `mail`؛ نتیجه CI و انتشار هنوز باید جداگانه بررسی شود.
 - خبرنامه همچنان فقط درخواست pending ذخیره می‌کند؛ double opt-in، لغو عضویت و ارسال واقعی تا فراهم‌شدن تنظیمات ایمیل و پیاده‌سازی امن فعال نیست.
+
+
+## ۱۸) اصلاح و انتشار ناوبری واکنش‌گرا — ۲۰۲۷-۰۱-۰۱
+- اصلاح state update زیرمنو در `src/components/Header.tsx` با تابع updater برای جلوگیری از اتکا به مقدار closure قدیمی؛ commit: `643d60cf77ae251c48b940f1b3ea79d2b8f0debc`.
+- آزمون E2E در `tests/e2e/site-smoke.spec.ts` برای پنج زیرمنو، دو زبان، viewportهای ۳۹۰ و ۷۶۸ پیکسل؛ هر زیرمنو از navigation تازه آزمایش می‌شود تا اثر focus/scroll آزمون قبلی دخالت نکند؛ commit: `8ae02233c81af5ccf65dfee66903dfcf329f42ef`.
+- CI runهای `53090311832` و `53090314149` برای commitهای فوق هر دو conclusion=success؛ آخرین branch HEAD هنگام انتشار `8ae02233c81af5ccf65dfee66903dfcf329f42ef` بود.
+- Vercel Production deployment `dpl_HDMjkExRWQRAVv81JW57mh15mK5x` از branch `mail` و SHA دقیق بالا به وضعیت `READY` رسید؛ build completed؛ alias اصلی `siteshahab.vercel.app` در deployment و فهرست aliasها تأیید شد؛ `aliasError=null`.
+- Playwright در CI موفق است؛ این تست مشخصاً موبایل/تبلت کوچک را پوشش می‌دهد، نه دسکتاپ ۱۰۲۴ پیکسل. بازدید بصری مستقل Production در این مرحله انجام‌شده ادعا نمی‌شود.
+- هشدار peer dependency مربوط به ESLint 10 و `eslint-plugin-import` در نصب Vercel مشاهده شد، اما build موفق شد؛ به‌عنوان backlog نگهداری باقی بماند.
+- فقط branch `mail` تغییر کرد؛ `main` و PR #34 merge نشدند؛ هزینه پولی صفر؛ Production deployment به معنی لانچ عمومی رسمی نیست.
