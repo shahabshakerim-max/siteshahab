@@ -777,3 +777,11 @@
 - Vercel Preview `dpl_3geicmWMqrznYVSuUD5inyymXWwz` از همین SHA ایجاد شد؛ READY، alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app`، aliasError=null، ۴۲۶ static pages. npm ci و audit صفر آسیب‌پذیری داشتند.
 - web.open روی URL deployment و alias به‌علت محدودیت دسترسی شبکه ابزار Internal Error داد؛ Playwright CI مرورگر Chromium دسکتاپ و موبایل را با موفقیت اجرا کرد. بازبینی بصری دستی بیرونی انجام‌شده تلقی نمی‌شود.
 - Production alias، main و PR #34 دست‌نخورده ماندند. هیچ ایمیلی ارسال نشد؛ feature خبرنامه تا زمان وجود sender domain و secret server-side خاموش باقی می‌ماند.
+
+
+### 2027-01-01 — ثبت تصمیم خبرنامه در backlog پس از آنلاین‌شدن
+- مالک محصول انتخاب سرویس ارسال و دامنه فرستنده خبرنامه را به بعد از آنلاین‌شدن سایت موکول کرده است؛ این موضوع نباید مانع تکمیل و آماده‌سازی سایت شود.
+- تا آن زمان ارسال ایمیل خاموش می‌ماند؛ provider/domain انتخاب یا خریداری نمی‌شود، secret جدیدی تنظیم نمی‌شود و هیچ ایمیلی ارسال نمی‌شود. پس از لانچ، انتخاب provider و دامنه، تأیید DNS، تنظیم secretهای server-side، تکمیل و آزمون confirmation/unsubscribe و سپس فعال‌سازی ارسال در backlog قرار دارد.
+- این تصمیم در PROJECT_CONTEXT.md نیز ثبت شد. commit به‌روزرسانی آن فایل: 98c7125d86efb411031b06e92e034e5cc5e9297a.
+- baseline کنترل کیفیت پیش از تغییر مستندات: HEAD برابر 0fab0f3d00ac68ecd250441d3d84ba6a21747d26، GitHub Actions run 53105129916 با conclusion=success؛ Vercel Preview dpl_6jhb3b98xxMCZCiVu7iVdX5K8GL1 با state=READY و aliasError=null. این نتایج به commit جدید مستندات تعمیم داده نمی‌شوند؛ CI و Preview باید برای HEAD جدید دوباره اجرا شوند.
+- Production alias، branch main و PR #34 تغییر نکردند؛ هیچ هزینه یا ارسال ایمیلی انجام نشد.
