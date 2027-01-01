@@ -178,6 +178,7 @@ test("English contact and newsletter pages have independent forms", async ({ pag
   await page.goto("/en/newsletter");
   await expect(page.getByRole("heading", { name: "Subscribe" })).toBeVisible();
   await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(page.getByText(/No emails will be sent before then/)).toBeVisible();
 });
 
 test("English assistant and sign-in pages use English interfaces", async ({ page }) => {
