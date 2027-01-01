@@ -697,3 +697,12 @@
 - `supabase/schema.sql` به‌روزرسانی شد. endpoint `src/app/api/newsletter/route.ts` پاسخ duplicate را عمومی کرد تا وضعیت عضویت افشا نشود؛ کد همچنان فقط pending insert دارد و تأیید/لغو/ارسال هنوز پیاده‌سازی نشده است.
 - Commitهای مرتبط: `83c8520c488ded0a0df497cc72eeceeb3134eb4b`, `1bdc2a8cf0fdbd129e2228c861ecb99e2955a095`, `491e1add1b2b2af774c43b4c66ba96912e6f00d1`, `1365775c6263e269dd43a77047ffd1e3fa506e7c`.
 - دامنه هنوز مشخص نیست؛ Resend هنوز domain ندارد و Vercel envهای ارسال و service-role موجود نیستند. بنابراین confirmation/unsubscribe endpoint تا آماده‌شدن credentialها و طراحی fail-closed تکمیل/فعال نشد. هزینه خارجی صفر.
+
+
+### 2027-01-01 — توابع اتمیک مصرف توکن خبرنامه
+- migration `20270101054838_newsletter_atomic_token_actions` در Supabase Production با موفقیت اعمال شد.
+- `confirm_newsletter_token(text)`: hash توکن confirm را بررسی، ردیف token/subscriber را lock، توکن را consume و subscriber pending را active می‌کند؛ توکن‌های تأیید تکراری را نیز باطل می‌کند.
+- `unsubscribe_newsletter_token(text)`: hash توکن unsubscribe را بررسی، ردیف token را lock، توکن را consume و subscriber را unsubscribed می‌کند؛ توکن‌های تأیید باز را باطل می‌کند.
+- هر دو تابع SECURITY DEFINER با search_path محدود و privilege فقط برای service_role (به‌علاوه postgres مالک) هستند؛ بررسی routine_privileges دسترسی public/anon/authenticated را نشان نداد.
+- فایل migration `supabase/migrations/20270101054838_newsletter_atomic_token_actions.sql` و schema کامل `supabase/schema.sql` در GitHub ثبت شد. توابع هنوز از routeهای Next.js استفاده نمی‌شوند؛ ایمیل، confirmation و unsubscribe end-to-end فعال نیست.
+- commitها: migration `fd4b099c10d8f832b8d9a5da6fb029a3ae76d3d1`، schema `dcabb979891ce36b9ba3f1d3170abc5a498dd21f`.
