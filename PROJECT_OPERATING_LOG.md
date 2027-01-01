@@ -758,3 +758,14 @@
 - lockfile generator run `53104354067` برای SHA `18b71c39...` با موفقیت تمام شد؛ commit bot جدید `b71c616b1cd7e51fb3357a47718798a51a059cf3` ثبت شد و package-lock اکنون ESLint `10.17.0` را pin کرده است.
 - یک quality run روی SHA نهایی پس از lockfile باید تا پایان lint/build/Playwright بررسی شود؛ GitHub pushهای GITHUB_TOKEN را برای trigger مجدد workflow اجرا نمی‌کند، بنابراین پس از این ثبت مستنداتی با token عادی، site-check روی آخرین HEAD اجرا خواهد شد.
 - هشدار احتمالی peer dependency از `eslint-plugin-react@7.37.5` در برابر ESLint 10 طبق مستندات Next.js شناخته‌شده است؛ این config نسخه 16.5.3 پشتیبانی رسمی ESLint 10 دارد. هیچ package دیگری بی‌دلیل تغییر نکرد.
+
+
+### 2027-01-01 — تأیید نهایی CI و Vercel Preview پس از ارتقای ESLint
+- شاخه mail در زمان اجرای نهایی روی commit `40b11c9347c60dd5f1f298f0cbfc887ce2e8fb59` بود.
+- GitHub Actions run `53104404686`: conclusion=success. npm ci، ESLint 10.17.0، Next.js production build، نصب Chromium و Playwright E2E همگی success شدند.
+- Vercel Preview deployment `dpl_3evxoBWXjkinrxXtcJp1MXa5FUfq` از branch mail و SHA فوق ساخته شد؛ state=READY و alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app`، aliasError=null. ۴۲۶ صفحه استاتیک تولید شد و npm audit خروجی ۰ vulnerabilities داشت.
+- Vercel install هشدار peer metadata برای eslint-plugin-import@2.32.0، eslint-plugin-jsx-a11y@6.10.2 و eslint-plugin-react@7.37.5 نشان داد که peer rangeهایشان ESLint 10 را فهرست نمی‌کنند؛ مستندات Next.js 16.5.3 این وضعیت را برای بعضی پلاگین‌ها به‌عنوان warning شناخته‌شده ذکر می‌کند و lint/build/E2E موفق شدند. فعلاً dependencyها به‌صورت بی‌دلیل override یا downgrade نشدند.
+- Next build در محیط Vercel tsconfig.json را در محیط build برای jsx=react-jsx و include مربوط به .next/dev/types تنظیم کرد؛ این تغییر build-time است و در GitHub commit نشده است.
+- دسترسی مستقیم web ابزار به URL Preview به‌علت محدودیت شبکه ناموفق بود؛ Playwright CI روی desktop/mobile Chromium موفق است. QA دستی بصری بیرونی ادعا نمی‌شود.
+- Preview است و Production alias `siteshahab.vercel.app` تغییر نکرده؛ main و PR #34 بدون merge باقی ماندند؛ هزینه خارجی صفر.
+- این entry قبل از commit اسناد ثبت شده؛ پس از commit جدید، workflow کیفیت باید روی آخرین SHA دوباره بررسی شود.
