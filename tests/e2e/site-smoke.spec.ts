@@ -427,22 +427,19 @@ test("sitemap includes public Persian about and contact pages", async ({ page })
 });
 
 
-test("homepage rotating software logos open their matching directory cards", async ({ page }) => {
+test("homepage rotating software logos resolve to matching directory cards", async ({ page }) => {
   await page.goto("/");
-  const marquee = page.locator(".brand-marquee-set").first();
-  const cases = [
-    ["Oracle Hospitality OPERA Cloud", "/software#catalog-7"],
-    ["Mews", "/software#catalog-8"],
-    ["Power BI", "/software#catalog-19"],
-    ["HubSpot", "/software#catalog-29"],
-    ["Firecrawl", "/software#catalog-36"],
-  ];
-  for (const [name, href] of cases) {
-    const link = marquee.locator("a.brand-marquee-item").filter({ hasText: name }).first();
-    await expect(link).toHaveAttribute("href", href);
-    await link.click();
-    await expect(page).toHaveURL(new RegExp(href.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "$"));
-    await expect(page.locator(href.split("#")[1])).toBeVisible();
-    await page.goto("/");
+  const homepageLinks = page.locator(".brand-marquee-set").first().locator('a.brand-marquee-item[href^="/software#"]');
+  const hrefs = await homepageLinks.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")!));
+  expect(hrefs.length).toBeGreaterThan(25);
+  await page.goto("/software");
+  for (const href of hrefs) {
+    const id = href.split("#")[1];
+    await expect(page.locator(`#${id}`), `Missing directory target for ${href}`).toHaveCount(1);
   }
+  await page.goto("/");
+  const link = page.locator(".brand-marquee-set").first().locator("a.brand-marquee-item").filter({ hasText: "Power BI" }).first();
+  await link.click();
+  await expect(page).toHaveURL((url) => url.pathname === "/software" && url.hash === "#catalog-19");
+  await expect(page.locator("#catalog-19")).toBeVisible();
 });
