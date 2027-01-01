@@ -798,3 +798,6 @@
 - بررسی tree شاخه `mail` نشان داد `/about` و `/contact` فارسی در sitemap غایب‌اند، با وجود آنکه `/en/about` و `/en/contact` درج شده بودند. هر دو URL فارسی با اولویت 0.5 و تغییر سالانه به `src/app/sitemap.ts` افزوده شدند.
 - بررسی ساختار ناوبری: ۱۴ slug از `englishSectors` با کلیدهای داده جزئیات صفحه انگلیسی تطبیق داده شد؛ هیچ صفحه جزئیات مفقودی نبود. شش پیوند تخصصی فارسی نیز با `sectorGuides` موجود منطبق‌اند. مسیرهای پلاگین redirect هستند و به sitemap افزوده نشدند.
 - تغییر کد در commit `71714b0e19110edce1d6b53200ef06413d57ec7c` انجام شد؛ docs در commitهای بعدی همگام می‌شوند. هنوز CI و Preview این تغییر کد تأیید نشده‌اند.
+
+- آزمون رگرسیون Playwright در `tests/e2e/site-smoke.spec.ts` اضافه شد: دریافت `/sitemap.xml` باید HTTP 200 بدهد و URLهای `/about` و `/contact` فارسی را شامل شود؛ `/about` نیز به فهرست critical routes افزوده شد. commit آزمون: `6a69d7d8c45507dcf30647d1acfaf108714d18ca`.
+- پیش از افزودن آزمون رگرسیون، commit کد sitemap `e19d9a00920dd542551756e0d2cae96a282c3ccc` با CI run `53106631252` (lint، build، Chromium و Playwright E2E) موفق و Preview `dpl_4MKabYLXjkmpsosCKfGykHbbfJBF` در وضعیت READY با aliasError=null تأیید شد. CI و Preview برای commit آزمون جدید باید دوباره اجرا شوند.
