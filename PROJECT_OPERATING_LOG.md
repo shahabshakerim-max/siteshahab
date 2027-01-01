@@ -878,3 +878,9 @@
 - خطای جدید از انتخابگر محدودشده به `.brand-marquee-set` و attribute selector بود که در اجرای واقعی صفر لینک برگرداند؛ این شکست به‌تنهایی اثبات نمی‌کند لینک‌های کاربر خراب‌اند. انتخابگر تست به لینک‌های واقعی `a.brand-marquee-item` تغییر می‌کند و hrefهای مسیر software را از کل نوار استخراج می‌کند؛ سپس anchor مقصدها در هر دو زبان بررسی می‌شوند.
 - Preview مربوط به commit قبلی با ID `dpl_BmRBDfZTSnz8WmV5PxjtygjGzG6k` و وضعیت READY است، اما CI آن شکست خورده و این نسخه برای تأیید نهایی مناسب نیست.
 - اصلاح بعدی باید با CI کامل و Preview تازه تأیید شود. فقط branch mail تغییر می‌کند؛ main، PR #34 و Production alias دست‌نخورده‌اند.
+
+
+### رفع خطای lint در تست ناوبری — ۲۰۲۷-۰۱-۰۱
+- CI شماره ۲۱۵ روی commit `44beffab02c140c309575335b864619fd5b6cd69` قبل از اجرای build متوقف شد؛ علت، escape اشتباه `/` در regex تست Playwright بود (Parsing error در خط ۴۳۶)، نه کد اجرایی سایت.
+- فیلتر regex با دو شرط ساده `includes` برای مسیرهای `/software#` و `/en/software#` جایگزین شد تا parser ambiguity حذف شود. اجرای کامل lint/build/Playwright دوباره الزامی است.
+- Preview همان commit در زمان ثبت این یادداشت هنوز BUILDING بود؛ نتیجه نهایی فقط با CI و deployment جدید اعلام می‌شود. فقط branch mail مجاز است.

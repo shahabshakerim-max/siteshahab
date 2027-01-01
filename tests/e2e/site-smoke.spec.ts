@@ -433,7 +433,7 @@ test("homepage rotating software logos resolve to matching directory cards in bo
     const homepageLinks = page.locator("a.brand-marquee-item");
     const hrefs = await homepageLinks.evaluateAll((links) => links
       .map((link) => (link as HTMLAnchorElement).getAttribute("href") ?? "")
-      .filter((href) => /(?:^|\\/)software#/.test(href)));
+      .filter((href) => href.includes("/software#") || href.includes("/en/software#")));
     expect(hrefs.length).toBeGreaterThan(25);
     const directoryPath = route === "/" ? "/software" : "/en/software";
     await page.goto(directoryPath);
