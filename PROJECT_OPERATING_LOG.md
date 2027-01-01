@@ -1002,3 +1002,10 @@
 - Preview commit قبلی `fc8d29feb22adabf6c46f672568370f67262b8a1` در Vercel READY شد؛ HTML چهار مسیر اصلی در Preview پاسخ HTTP 200 و canonical خودارجاع داشت.
 - ممیزی GSC Wizard به آدرس Production متصل است؛ در گزارش جاری `/software` و `/news` همچنان canonical null ثبت شده‌اند. این نتیجه با HTML Preview یکی نیست و نباید به‌عنوان تأیید Production یا خطای نسخه آزمایشی تعبیر شود.
 - تغییر متادیتای جدید نیازمند CI کامل و Preview تازه است. هیچ Production deployment یا انتشار عمومی در این مرحله انجام نشد؛ branch `main` و PR #34 دست‌نخورده‌اند.
+
+
+### ۲۰۲۷-۰۱-۰۱ — QA نسخه Preview و اصلاح عنوان تکراری
+- CI run `53150201799` روی commit `ff6f45f01a0b20cde6a443f68ebc226370d7e9ed` موفق شد؛ lint، build و Playwright همگی پاس شدند.
+- Vercel Preview deployment `dpl_6eZ6iD59MgpngiYAECU3nNzPWQPR` به READY رسید. مسیرهای `/`، `/software`، `/news` و `/hotel-management` همگی HTTP 200 دادند؛ canonical خودارجاع بر دامنه اصلی و meta verification گوگل در هر چهار صفحه تأیید شد.
+- QA HTML نشان داد title صفحه مدیریت هتلداری دوبار برند را نشان می‌دهد؛ علت، وجود نام برند در title صفحه و template ریشه `%s | فرداچی` بود. نام برند از title اختصاصی صفحه حذف شد تا template فقط یک بار آن را اضافه کند.
+- اصلاح title در commit `f3e6a6835a63476d81688460e13c8761d9fd7e42` روی branch `mail` ثبت شد و نیازمند CI و Preview تازه است. Production، `main` و PR #34 تغییری نکردند.
