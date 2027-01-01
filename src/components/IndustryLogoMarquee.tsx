@@ -6,15 +6,15 @@ import { ExternalLink } from "lucide-react";
 
 type Brand = { name: string; domain: string; kind: string; logo: string; href: string };
 const brands: Brand[] = [
-  { name: "Oracle Hospitality Integration Platform", domain: "oracle.com", kind: "اتصال و API هتلداری", logo: "https://cdn.simpleicons.org/oracle", href: "/software#software-oracle-hospitality-integration-platform" },
+  { name: "Oracle Hospitality Integration Platform", domain: "oracle.com", kind: "اتصال و API هتلداری", logo: "/brands/oracle.svg", href: "/software#software-oracle-hospitality-integration-platform" },
   { name: "SiteMinder", domain: "siteminder.com", kind: "مدیریت کانال و توزیع", logo: "https://cdn.simpleicons.org/siteminder", href: "/software#software-siteminder" },
   { name: "Duetto", domain: "duettocloud.com", kind: "مدیریت درآمد هتل", logo: "https://duettocloud.com/favicon.ico", href: "/software#software-duetto" },
   { name: "IDeaS", domain: "ideas.com", kind: "مدیریت درآمد هتل", logo: "https://ideas.com/favicon.ico", href: "/software#software-ideas" },
   { name: "Revinate", domain: "revinate.com", kind: "CRM و بازاریابی هتل", logo: "https://revinate.com/favicon.ico", href: "/software#software-revinate" },
   { name: "TrustYou", domain: "trustyou.com", kind: "تحلیل بازخورد مهمان", logo: "https://trustyou.com/favicon.ico", href: "/software#software-trustyou" },
-  { name: "Oracle MICROS", domain: "oracle.com", kind: "فناوری رستوران و F&B", logo: "https://cdn.simpleicons.org/oracle", href: "/software#software-oracle-micros" },
-  { name: "Power BI", domain: "powerbi.microsoft.com", kind: "تحلیل داده و داشبورد", logo: "https://cdn.simpleicons.org/powerbi", href: "/software#software-power-bi" },
-  { name: "Zapier", domain: "zapier.com", kind: "اتوماسیون گردش‌کار", logo: "https://cdn.simpleicons.org/zapier", href: "/software#software-zapier" },
+  { name: "Oracle MICROS", domain: "oracle.com", kind: "فناوری رستوران و F&B", logo: "/brands/oracle.svg", href: "/software#software-oracle-micros" },
+  { name: "Power BI", domain: "powerbi.microsoft.com", kind: "تحلیل داده و داشبورد", logo: "/brands/microsoft-power-bi.svg", href: "/software#software-power-bi" },
+  { name: "Zapier", domain: "zapier.com", kind: "اتوماسیون گردش‌کار", logo: "/brands/zapier.svg", href: "/software#software-zapier" },
 
   { name: "Radisson Hotel Group", domain: "radissonhotels.com", kind: "مطالعه موردی هتل و بازاریابی AI", logo: "https://cdn.simpleicons.org/radissonhotels", href: "/knowledge/radisson-commercial-ai" },
   { name: "Point Hotel Brisbane", domain: "pointhotel.com.au", kind: "مطالعه موردی تجربه مهمان", logo: "https://pointhotel.com.au/favicon.ico", href: "/knowledge/hotel-guest-messaging" },
@@ -24,7 +24,7 @@ const brands: Brand[] = [
   { name: "رومکسا", domain: "roomexa.ir", kind: "PMS بومی هتلداری", logo: "https://roomexa.ir/favicon.ico", href: "/software#domestic-roomexa" },
   { name: "میدا", domain: "mida-co.ir", kind: "سامانه رزرو و مدیریت اقامت", logo: "https://mida-co.ir/favicon.ico", href: "/software#domestic-mida" },
   { name: "نکسورا", domain: "nexoura.ir", kind: "سامانه مدیریت و رزرو", logo: "https://nexoura.ir/favicon.ico", href: "/software#domestic-nexoura" },
-  { name: "Oracle Hospitality OPERA Cloud", domain: "oracle.com", kind: "PMS و فناوری هتل", logo: "https://cdn.simpleicons.org/oracle", href: "/software#software-oracle-hospitality-opera-cloud" },
+  { name: "Oracle Hospitality OPERA Cloud", domain: "oracle.com", kind: "PMS و فناوری هتل", logo: "/brands/oracle.svg", href: "/software#software-oracle-hospitality-opera-cloud" },
   { name: "Mews", domain: "mews.com", kind: "PMS ابری", logo: "https://cdn.simpleicons.org/mews", href: "/software#software-mews" },
   { name: "Cloudbeds", domain: "cloudbeds.com", kind: "PMS و مدیریت توزیع", logo: "https://cdn.simpleicons.org/cloudbeds", href: "/software#software-cloudbeds" },
   { name: "HiJiffy", domain: "hijiffy.com", kind: "هوش مصنوعی ارتباط با مهمان", logo: "https://hijiffy.com/favicon.ico", href: "/software#software-hijiffy" },
@@ -32,17 +32,17 @@ const brands: Brand[] = [
   { name: "ALL Accor", domain: "all.accor.com", kind: "وفاداری و خدمات سفر", logo: "https://cdn.simpleicons.org/accor", href: "/software#plugin-all-accor" },
   { name: "Tripsy", domain: "tripsy.app", kind: "برنامه‌ریزی سفر", logo: "https://tripsy.app/favicon.ico", href: "/software#plugin-tripsy" },
   { name: "OpenTable", domain: "opentable.com", kind: "رزرو رستوران", logo: "https://cdn.simpleicons.org/opentable", href: "/software#plugin-opentable" },
-  { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", logo: "https://cdn.simpleicons.org/hubspot", href: "/software#plugin-hubspot" },
-  { name: "Notion", domain: "notion.so", kind: "مدیریت دانش", logo: "https://cdn.simpleicons.org/notion", href: "/software#plugin-notion" },
-  { name: "Slack", domain: "slack.com", kind: "همکاری تیمی", logo: "https://cdn.simpleicons.org/slack", href: "/software#plugin-slack" },
+  { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", logo: "/brands/hubspot.svg", href: "/software#plugin-hubspot" },
+  { name: "Notion", domain: "notion.so", kind: "مدیریت دانش", logo: "/brands/notion.svg", href: "/software#plugin-notion" },
+  { name: "Slack", domain: "slack.com", kind: "همکاری تیمی", logo: "/brands/slack.svg", href: "/software#plugin-slack" },
   { name: "Supermetrics", domain: "supermetrics.com", kind: "گزارش‌گیری بازاریابی", logo: "https://cdn.simpleicons.org/supermetrics", href: "/software#plugin-supermetrics" },
   { name: "Canva", domain: "canva.com", kind: "طراحی محتوای بازاریابی", logo: "https://cdn.simpleicons.org/canva", href: "/software#plugin-canva" },
-  { name: "Make", domain: "make.com", kind: "اتوماسیون", logo: "https://cdn.simpleicons.org/make", href: "/software#plugin-make" },
-  { name: "n8n", domain: "n8n.io", kind: "اتوماسیون و اتصال API", logo: "https://cdn.simpleicons.org/n8n", href: "/software#plugin-n8n" },
-  { name: "Firecrawl", domain: "firecrawl.dev", kind: "پژوهش و داده وب", logo: "https://cdn.simpleicons.org/firecrawl", href: "/software#plugin-firecrawl" },
+  { name: "Make", domain: "make.com", kind: "اتوماسیون", logo: "/brands/make.svg", href: "/software#plugin-make" },
+  { name: "n8n", domain: "n8n.io", kind: "اتوماسیون و اتصال API", logo: "/brands/n8n.svg", href: "/software#plugin-n8n" },
+  { name: "Firecrawl", domain: "firecrawl.dev", kind: "پژوهش و داده وب", logo: "/brands/firecrawl.svg", href: "/software#plugin-firecrawl" },
   { name: "Claude", domain: "claude.ai", kind: "دستیار هوش مصنوعی", logo: "https://cdn.simpleicons.org/claude", href: "/software#ai-claude" },
-  { name: "ChatGPT", domain: "chatgpt.com", kind: "دستیار هوش مصنوعی", logo: "https://cdn.simpleicons.org/openai", href: "/software#ai-chatgpt" },
-  { name: "Gemini", domain: "gemini.google.com", kind: "دستیار هوش مصنوعی", logo: "https://cdn.simpleicons.org/googlegemini", href: "/software#ai-gemini" },
+  { name: "ChatGPT", domain: "chatgpt.com", kind: "دستیار هوش مصنوعی", logo: "/brands/openai.svg", href: "/software#ai-chatgpt" },
+  { name: "Gemini", domain: "gemini.google.com", kind: "دستیار هوش مصنوعی", logo: "/brands/google-gemini.svg", href: "/software#ai-gemini" },
 ];
 
 function BrandCard({ brand, decorative = false }: { brand: Brand; decorative?: boolean }) {
@@ -52,7 +52,7 @@ function BrandCard({ brand, decorative = false }: { brand: Brand; decorative?: b
   return (
     <a className="brand-marquee-item" href={brand.href} title={`مشاهده معرفی ${brand.name} در فرداچی`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
       <span className="brand-marquee-logo">
-        {failed ? <span className="brand-marquee-fallback" aria-label={`نشان متنی ${brand.name}`}>{brand.name.includes("سیکاس") || brand.name.includes("مسافر") ? "مسافر" : brand.name.slice(0, 2)}</span> : <Image src={logoSrc} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => { if (logoSrc !== googleLogo) setLogoSrc(googleLogo); else setFailed(true); }} />}
+        {failed ? <span className="brand-marquee-fallback" aria-label={`نشان متنی ${brand.name}`}>{brand.name.includes("سیکاس") || brand.name.includes("مسافر") ? "مسافر" : brand.name.slice(0, 2)}</span> : <Image src={logoSrc} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => { if (!logoSrc.startsWith("/brands/") && logoSrc !== googleLogo) setLogoSrc(googleLogo); else setFailed(true); }} />}
       </span>
       <span>{brand.name}</span>
       <small>{brand.kind}</small>
