@@ -2009,3 +2009,14 @@ main img{-webkit-user-drag:none;user-drag:none}
 .software-directory-copy p{line-height:2.05;overflow-wrap:anywhere}
 .software-directory-link{flex:none}
 @media(max-width:600px){.software-directory-card{min-height:0}.software-directory-card-top{min-height:54px}.software-directory-copy{margin-top:10px}}
+
+/* 2027-01-01: keep the English software directory on the same stable layout as Persian. */
+.software-directory[dir="ltr"] .software-directory-hero .eyebrow{letter-spacing:1px}
+.software-directory[dir="ltr"] .software-directory-hero h1{line-height:1.25}
+.software-directory[dir="ltr"] .software-directory-kind{text-align:center}
+.software-directory[dir="ltr"] .software-directory-copy h2{overflow-wrap:anywhere}
+.software-directory[dir="ltr"] .software-directory-link{align-self:flex-start}
+@media(max-width:600px){
+  .software-directory[dir="ltr"] .software-directory-hero{padding:42px 0 32px}
+  .software-directory[dir="ltr"] .software-directory-card{min-height:0;padding:17px}
+}
