@@ -1394,3 +1394,8 @@ ROI = بازده سرمایه‌گذاری
 - کلیک لینک‌ها همچنان با وجود حذف pointer capture به مقصد نمی‌رسید. برای حذف ریشه هرگونه رقابت بین pointer handlers سفارشی و چرخه native anchor، drag سفارشی ماوس و click-capture حذف شد. توقف حرکت خودکار فقط با pointer enter/leave و focus/blur کنترل می‌شود؛ اسکرول افقی بومی مرورگر، ترک‌پد و swipe لمسی برای جابه‌جایی باقی می‌مانند. کلیک anchor هیچ‌گاه preventDefault یا stopPropagation نمی‌شود.
 - آزمون Playwright اکنون مقصد و کلیک واقعی Power BI را جداگانه در هر دو زبان فارسی و انگلیسی کنترل می‌کند. تست‌ها حذف یا force-click نشده‌اند.
 - فقط branch mail تغییر می‌کند؛ main، PR #34 و Production alias دست‌نخورده‌اند. CI کامل و Preview تازه برای تأیید لازم است.
+
+
+### اصلاح build پس از حذف drag سفارشی — ۲۰۲۷-۰۱-۰۱
+- اولین Preview commit `062f4c9f2189d292e3d5387a49919a6c248549f5` در مرحله TypeScript شکست خورد؛ یک شرط قدیمی `dragging.current` در تایمر باقی مانده بود، درحالی‌که ref مربوطه حذف شده بود. این خطا در CI build نیز باید رفع و دوباره تأیید شود.
+- شرط stale حذف شد؛ تایمر اکنون فقط با `interacting` و اتصال viewport کنترل می‌شود. این اصلاح صرفاً رفع reference مانده از حذف drag سفارشی است و رفتار native linkها را تغییر نمی‌دهد.

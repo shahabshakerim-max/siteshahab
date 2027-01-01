@@ -913,3 +913,8 @@
 - حذف pointer capture در اصلاح قبلی مشکل را رفع نکرد. این بار drag سفارشی ماوس و click-capture کاملاً حذف شدند تا هیچ handler والد در چرخه native pointer/click لینک دخالت نکند. نوار همچنان با scrollLeft به‌صورت خودکار حرکت می‌کند، روی pointer hover/focus متوقف می‌شود و با اسکرول افقی بومی، ترک‌پد و swipe لمسی قابل جابه‌جایی است.
 - تست E2E کلیک واقعی Power BI اکنون برای هر دو مسیر فارسی و انگلیسی اجرا می‌شود و href و مقصد نهایی کارت را کنترل می‌کند؛ force-click یا skip اضافه نشده است.
 - تغییرات فقط در branch mail انجام می‌شود؛ main، PR #34 و Production alias دست‌نخورده‌اند. نتیجه CI و Preview commit جدید باید بررسی شود.
+
+
+### رفع خطای TypeScript در Preview نوار لوگو — ۲۰۲۷-۰۱-۰۱
+- Vercel Preview برای commit `062f4c9f2189d292e3d5387a49919a6c248549f5` در build با خطای TypeScript متوقف شد: شرط تایمر هنوز به `dragging.current` اشاره داشت، درحالی‌که ref در همان تغییر حذف شده بود.
+- ارجاع منسوخ حذف شد؛ تایمر فقط وضعیت `interacting` و زنده‌بودن viewport را بررسی می‌کند. باید CI و Preview روی commit بعدی مجدداً بررسی شوند.

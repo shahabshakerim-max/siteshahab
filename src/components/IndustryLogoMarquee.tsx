@@ -72,7 +72,7 @@ export default function IndustryLogoMarquee() {
     const viewport = viewportRef.current;
     if (!viewport || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      if (interacting || dragging.current || !viewport.isConnected) return;
+      if (interacting || !viewport.isConnected) return;
       const loopWidth = viewport.scrollWidth / 2;
       if (loopWidth > 0 && viewport.scrollLeft >= loopWidth) viewport.scrollLeft -= loopWidth;
       else viewport.scrollLeft += 0.65;
