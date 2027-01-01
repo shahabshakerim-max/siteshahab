@@ -13,7 +13,7 @@ export default function BrandLogo({ src, name, websiteUrl, width = 40, height = 
   const [imageSrc, setImageSrc] = useState(src);
   const [usedDomainFallback, setUsedDomainFallback] = useState(false);
   const [failed, setFailed] = useState(false);
-  const initials = name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toLocaleUpperCase();
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toLocaleUpperCase();
 
   function handleImageError() {
     if (!usedDomainFallback && websiteUrl) {
