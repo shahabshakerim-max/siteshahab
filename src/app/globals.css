@@ -1097,10 +1097,10 @@ main img{-webkit-user-drag:none;user-drag:none}
  .site-header .nav-dropdown a:hover,.site-header .nav-dropdown a:focus-visible{background:#e2edf4!important}
 }
 /* Continuous brand ticker: three identical groups, no empty track at the loop point */
-.brand-marquee-track{display:flex;align-items:center;width:max-content;gap:0;direction:ltr;will-change:transform;animation:brand-marquee-seamless 78s linear infinite}
+.brand-marquee-track{display:flex;align-items:center;width:max-content;gap:0;direction:ltr;will-change:auto;animation:none}
 .brand-marquee-set{display:flex;align-items:center;gap:14px;flex:none;padding-right:14px}
 .brand-marquee-item{flex:none}
-@keyframes brand-marquee-seamless{from{transform:translateX(0)}to{transform:translateX(-33.333333%)}}
+
 @media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none;transform:none}.brand-marquee-window{overflow-x:auto;mask-image:none}}
 /* Digital marketing and CRM learning hubs */
 .dm-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#082c4e 0%,#0d486c 57%,#0b6b68 100%);color:#fff}

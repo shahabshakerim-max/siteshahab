@@ -86,7 +86,10 @@ export default function IndustryLogoMarquee() {
   }, [interacting]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") return;
+    if (event.pointerType === "touch") {
+      setInteracting(true);
+      return;
+    }
     const viewport = viewportRef.current;
     if (!viewport) return;
     dragging.current = true;
@@ -105,6 +108,7 @@ export default function IndustryLogoMarquee() {
     if (viewportRef.current) viewportRef.current.scrollLeft = startScroll.current - delta;
   };
   const onPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
     if (!dragging.current || pointerId.current !== event.pointerId) return;
     dragging.current = false;
     pointerId.current = null;
@@ -130,6 +134,7 @@ export default function IndustryLogoMarquee() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
+        onPointerLeave={() => { if (!dragging.current) setInteracting(false); }}
         onMouseEnter={() => setInteracting(true)}
         onMouseLeave={() => { if (!dragging.current) setInteracting(false); }}
         onFocus={() => setInteracting(true)}
