@@ -1192,3 +1192,13 @@ ROI = بازده سرمایه‌گذاری
 - Vercel Production deployment `dpl_DTp8skWw9cBp9qP7qWPzCZrobNFD` از branch `mail` و SHA دقیق بالا READY؛ alias اصلی `siteshahab.vercel.app` تأیید و `aliasError=null`.
 - این تغییر فقط شفافیت متن و آزمون است؛ خبرنامه هنوز ارسال نمی‌کند. فعال‌سازی واقعی نیازمند طراحی امن double opt-in، توکن تأیید/لغو، مدیریت وضعیت‌ها و تنظیمات معتبر ارسال ایمیل است. متغیرهای ایمیل/دسترسی مدیریتی لازم در Vercel هنوز کامل نیستند؛ تا پیکربندی و آزمون end-to-end، هیچ ادعای ارسال یا لغو فعال نشود.
 - فقط branch `mail` تغییر کرد؛ `main` و PR #34 merge نشده‌اند؛ هزینه پولی صفر.
+
+
+## ۲۰) تکمیل آزمون ناوبری دسکتاپ و breakpoint — ۲۰۲۷-۰۱-۰۱
+- ممیزی E2E گسترده نشان داد منطق hover در `Header.tsx` روی `min-width:1101px` فعال بود، در حالی که CSS از `max-width:1280px` برای منوی کشویی استفاده می‌کرد؛ در بازه ۱۱۰۱ تا ۱۲۸۰ کلیک روی زیرمنو می‌توانست بلافاصله بسته شود.
+- آستانه JS به `(min-width: 1281px)` هماهنگ شد. فایل: `src/components/Header.tsx`; commit: `c734d9f98572ce1b41b65d91ba53bf796d319760`.
+- E2E اکنون در هر دو زبان حالت کشویی را در ۳۹۰، ۷۶۸، ۱۰۲۴ و ۱۲۸۰ پیکسل بررسی می‌کند؛ حالت دسکتاپ در ۱۳۶۶ پیکسل، نمایش nav، پنهان‌بودن hamburger، hover زیرمنو، وضعیت aria و focus keyboard را بررسی می‌کند. فایل: `tests/e2e/site-smoke.spec.ts`; commit: `6c0d28e50195ee3c83d57084652f29c5f5b68054`.
+- CI run `53093063102` برای اصلاح breakpoint و run `53093066814` برای آخرین آزمون، هر دو success؛ lint، production build، audit، Chromium و browser smoke tests موفق.
+- Vercel Production deployment `dpl_D4skPhoWCxHNYBFtprAEoifTLyEM` از branch `mail` و SHA `6c0d28e50195ee3c83d57084652f29c5f5b68054` به READY رسید؛ alias `siteshahab.vercel.app` تأیید؛ `aliasError=null`.
+- این پوشش آزمون viewportهای یادشده را بررسی می‌کند؛ بازبینی بصری مستقل در مرورگر واقعی/دستگاه‌های فیزیکی انجام‌شده ادعا نمی‌شود.
+- فقط branch `mail` تغییر کرد؛ `main` و PR #34 merge نشده‌اند؛ هزینه پولی صفر؛ deployment به معنی لانچ عمومی رسمی نیست.
