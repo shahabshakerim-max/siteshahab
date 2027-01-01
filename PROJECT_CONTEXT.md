@@ -1212,3 +1212,14 @@ ROI = بازده سرمایه‌گذاری
 - حساب Resend متصل هیچ دامنه‌ای ثبت/تأییدشده ندارد و هیچ API key اختصاصی برای سایت موجود نیست. سهمیه فعلی حساب ۱۰۰ ایمیل روزانه و ۳۰۰۰ ایمیل ماهانه با مصرف صفر گزارش شد؛ تا زمان تأیید دامنه فرستنده، ساخت کلید و تنظیم امن envها، ارسال ایمیل عمومی مجاز/عملیاتی نیست. دامنه پیش‌فرض `vercel.app` نباید بدون تأیید Resend به‌عنوان فرستنده فرض شود.
 - تا رفع موانع، فرم موجود باید شفاف بگوید درخواست فقط pending ثبت می‌شود و هیچ ایمیلی ارسال نمی‌شود. ارسال، تأیید، فعال‌سازی و لغو عضویت را فعال یا انجام‌شده اعلام نکن.
 - هیچ schema، داده مشترک، secret، فرم، ایمیل یا تنظیم Production در این ممیزی تغییر نکرد؛ هیچ ایمیل آزمایشی ارسال نشد؛ هزینه خارجی صفر. ادامه کار پس از آماده‌شدن دامنه تأییدشده و افزودن امن متغیرهای سرور انجام می‌شود.
+
+
+## ۲۲) آماده‌سازی مستقل خبرنامه بدون دامنه فرستنده — ۲۰۲۷-۰۱-۰۱
+- چون هنوز دامنه اختصاصی مشخص نشده، ارسال ایمیل همچنان خاموش است؛ اما بخش مستقل از دامنه پیش رفت.
+- migration امن `20270101054717_newsletter_token_security` در Supabase Production اعمال شد و منبع آن در `supabase/migrations/20270101054717_newsletter_token_security.sql` ثبت شد. جدول `newsletter_tokens` برای hash توکن‌های تأیید/لغو، نوع purpose، انقضا و زمان مصرف ایجاد شد؛ RLS روشن و تمام دسترسی‌های public/anon/authenticated به آن لغو شد؛ دسترسی کامل فقط برای service_role باقی ماند.
+- دسترسی جدول مشترکان محدود شد: anon و authenticated فقط INSERT مجاز دارند؛ policy فقط رکورد pending با ایمیل lowercase/trimmed، consent در یک ساعت اخیر و نام حداکثر ۸۰ نویسه را می‌پذیرد. SELECT/UPDATE/DELETE عمومی وجود ندارد. این تغییر با endpoint فعلی که فقط pending insert می‌کند سازگار است.
+- `supabase/schema.sql` با جدول توکن، indexها، RLS و grants جدید همگام شد؛ migration جدید با نسخه واقعی ثبت‌شده در Supabase نام‌گذاری شد.
+- `src/app/api/newsletter/route.ts` پاسخ duplicate را عمومی و یکسان کرد تا وضعیت/وجود اشتراک ایمیل را افشا نکند؛ همچنان هیچ تأیید یا ایمیلی ارسال نمی‌شود.
+- راستی‌آزمایی پس از migration: نسخه `20270101054717` در history ثبت است؛ جدول توکن و indexها موجود؛ RLS و policy تأیید شد؛ grants نشان داد anon/authenticated فقط INSERT روی subscribers دارند و هیچ grantی روی tokens ندارند؛ تعداد subscribers=0 و tokens=0.
+- هنوز نیاز است: دامنه تأییدشده، کلید ارسال اختصاصی، `RESEND_FROM_EMAIL` و `SUPABASE_SERVICE_ROLE_KEY` در Vercel؛ سپس پیاده‌سازی endpointهای confirmation/unsubscribe و تست E2E. تا آن زمان ثبت pending تنها قابلیت فعال است.
+- commits شاخه mail: migration source `83c8520c488ded0a0df497cc72eeceeb3134eb4b`، schema `1bdc2a8cf0fdbd129e2228c861ecb99e2955a095`، rename migration source `491e1add1b2b2af774c43b4c66ba96912e6f00d1`، duplicate privacy fix `1365775c6263e269dd43a77047ffd1e3fa506e7c`. در این مرحله هنوز CI و deployment برای کد/تغییرات مستندات نهایی نشده است.
