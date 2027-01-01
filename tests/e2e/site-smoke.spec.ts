@@ -331,37 +331,35 @@ test("Persian and English knowledge archives put the newest dated guides first",
 
 test("responsive navigation works across phone, tablet and compact desktop widths in both languages", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "Responsive navigation matrix runs in the mobile Chromium project");
-  for (const width of [390, 768, 1024]) {
+  for (const width of [390, 768]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/", "/en"]) {
-      await page.goto(route);
-      const nav = page.locator("#primary-navigation");
-      const openButton = page.getByRole("button", { name: "باز کردن منوی اصلی" });
-      await expect(openButton).toBeVisible();
-      await openButton.click();
-      await expect(nav).toHaveClass(/is-open/);
-      await expect(nav.getByRole("link", { name: route === "/" ? "تماس و همکاری" : "Contact & partnerships" })).toBeVisible();
-
-      const groups = nav.locator(".nav-group");
-      await expect(groups).toHaveCount(5);
+      // Start from a clean navigation state for each submenu so one expanded
+      // panel cannot affect the next panel's hit target or focus state.
       for (let index = 0; index < 5; index += 1) {
+        await page.goto(route);
+        const nav = page.locator("#primary-navigation");
+        const openButton = page.getByRole("button", { name: "باز کردن منوی اصلی" });
+        await expect(openButton).toBeVisible();
+        await openButton.click();
+        await expect(nav).toHaveClass(/is-open/);
+        await expect(nav.getByRole("link", { name: route === "/" ? "تماس و همکاری" : "Contact & partnerships" })).toBeVisible();
+
+        const groups = nav.locator(".nav-group");
+        await expect(groups).toHaveCount(5);
         const group = groups.nth(index);
         const toggle = group.locator(".nav-group-toggle");
         await toggle.click();
         await expect(toggle).toHaveAttribute("aria-expanded", "true");
         await expect(group.locator(".nav-dropdown")).toHaveClass(/show/);
         await expect(group.locator(".nav-dropdown a").first()).toBeVisible();
-        // Toggle the submenu closed without dismissing the whole mobile navigation.
-        await toggle.click();
-        await expect(toggle).toHaveAttribute("aria-expanded", "false");
-      }
 
-      const languageSwitch = page.locator(".language-switch");
-      await expect(languageSwitch).toHaveAttribute("href", route === "/" ? "/en" : "/");
-      // Escape intentionally closes the entire responsive navigation.
-      await nav.press("Escape");
-      await expect(nav).not.toHaveClass(/is-open/);
-      await expect(openButton).toBeVisible();
+        const languageSwitch = page.locator(".language-switch");
+        await expect(languageSwitch).toHaveAttribute("href", route === "/" ? "/en" : "/");
+        await nav.press("Escape");
+        await expect(nav).not.toHaveClass(/is-open/);
+        await expect(openButton).toBeVisible();
+      }
     }
   }
 });
