@@ -657,3 +657,12 @@
 - محدوده QA: Playwright CI موفق؛ آزمون responsive فعلی viewportهای ۳۹۰ و ۷۶۸ را پوشش می‌دهد. دسکتاپ ۱۰۲۴ در این آزمون پوشش ندارد و بازدید بصری مستقل دامنه زنده انجام‌شده ادعا نمی‌شود.
 - هشدار peer dependency ESLint 10 در برابر peer range پلاگین import هنگام نصب دیده شد؛ build با موفقیت پایان یافت. به‌عنوان کار نگهداری ثبت شود.
 - فقط branch `mail` تغییر کرد؛ `main` دست‌نخورده و PR #34 merge نشده؛ هزینه خارجی صفر؛ این deployment به معنی لانچ عمومی رسمی نیست.
+
+
+### 2027-01-01 — اصلاح شفافیت رضایت خبرنامه و انتشار Production
+- بازبینی فرم‌های خبرنامه نشان داد متن رضایت قبلی در هر دو زبان امکان لغو عضویت را وعده می‌داد، در حالی که endpoint لغو هنوز وجود ندارد. متن فارسی/انگلیسی اصلاح شد: رضایت برای دریافت ایمیل پس از فعال‌شدن تأیید؛ تا آن زمان هیچ ایمیلی ارسال نمی‌شود.
+- فایل‌های تغییرکرده: `src/components/NewsletterForm.tsx`, `src/components/EnglishNewsletterForm.tsx`; تست E2E در `tests/e2e/site-smoke.spec.ts` متن افشای انگلیسی را بررسی می‌کند. commitهای متوالی: `e4c6ddb64373f32efae2c3950f2739e4b11727f9`, `f367a3ef63dcb1d089f950bfe7511653b47ded76`, `56791dab6526bebf88ce71da6c3896238222e8ca`.
+- GitHub Actions run `53091929205` روی آخرین SHA conclusion=success؛ dependency audit، lint، production build، Chromium و Browser smoke tests همگی موفق شدند.
+- Vercel deployment `dpl_DTp8skWw9cBp9qP7qWPzCZrobNFD`: target=production، source branch `mail`، SHA `56791dab6526bebf88ce71da6c3896238222e8ca`، state=READY، alias `siteshahab.vercel.app` فعال، `aliasError=null`.
+- قابلیت خبرنامه همچنان فقط ثبت درخواست pending است؛ ارسال، double opt-in، فعال‌سازی و لغو عضویت فعال نیستند. راه‌اندازی واقعی به پیاده‌سازی امن چرخه تأیید/لغو و تنظیمات ایمیل سرور نیاز دارد؛ از ارسال ایمیل تا تکمیل آن خودداری شود.
+- branch فقط `mail`؛ `main` و PR #34 merge نشده؛ هزینه پولی صفر. این deployment به معنی لانچ عمومی رسمی نیست.
