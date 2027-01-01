@@ -706,3 +706,10 @@
 - هر دو تابع SECURITY DEFINER با search_path محدود و privilege فقط برای service_role (به‌علاوه postgres مالک) هستند؛ بررسی routine_privileges دسترسی public/anon/authenticated را نشان نداد.
 - فایل migration `supabase/migrations/20270101054838_newsletter_atomic_token_actions.sql` و schema کامل `supabase/schema.sql` در GitHub ثبت شد. توابع هنوز از routeهای Next.js استفاده نمی‌شوند؛ ایمیل، confirmation و unsubscribe end-to-end فعال نیست.
 - commitها: migration `fd4b099c10d8f832b8d9a5da6fb029a3ae76d3d1`، schema `dcabb979891ce36b9ba3f1d3170abc5a498dd21f`.
+
+
+### 2027-01-01 — وضعیت نهایی اعتبارسنجی این مرحله
+- آخرین mail HEAD: `06424d93c1c803fb1794158fdbb15beddaaecdfc`; main HEAD: `bf902390c5e2150ccab4b4f2bb6e02435d67ac90`؛ PR #34 باز و merge نشده.
+- تست منفی SQL برای هر دو تابع confirm/unsubscribe با hash نامعتبر: هر دو false؛ هیچ داده‌ای تغییر نکرد.
+- workflow گزارش‌شده برای route commit `5569ee4803b007b30f20f70c0ac9f117f65bb1ff`، job lockfile generator، conclusion=cancelled؛ برای HEAD مستندات workflow اجراشده‌ای برنگشت. در نتیجه CI کامل و browser tests تأیید نشده‌اند.
+- deployment انجام نشد؛ Production دست‌نخورده ماند. ادامه: عیب‌یابی لغو workflow، سپس lint/build/E2E و بررسی endpointها پیش از انتشار. ارسال ایمیل همچنان غیرفعال است.
