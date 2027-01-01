@@ -14,6 +14,8 @@ export default function sitemap():MetadataRoute.Sitemap{
   {url:siteUrl+"/industry",changeFrequency:"weekly",priority:.95,images:[heroImage]},
   {url:siteUrl+"/digital-marketing",changeFrequency:"weekly",priority:.96,images:[heroImage]},
   {url:siteUrl+"/crm",changeFrequency:"weekly",priority:.93,images:[heroImage]},
+  {url:siteUrl+"/about",changeFrequency:"yearly",priority:.5},
+  {url:siteUrl+"/contact",changeFrequency:"yearly",priority:.5},
   ...sectorGuides.map(s=>({url:siteUrl+"/industry/"+s.slug,changeFrequency:"monthly" as const,priority:.85,images:[heroImage]})),
   {url:siteUrl+"/knowledge",changeFrequency:"weekly",priority:.9,images:[heroImage]},
   {url:siteUrl+"/news",changeFrequency:"daily",priority:.85},
