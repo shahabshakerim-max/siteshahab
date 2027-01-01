@@ -958,3 +958,13 @@
 - پیاده‌سازی کد در این commit از مسیر مستقیم Google tag به GTM منتقل می‌شود. Consent اختیاری حفظ می‌شود؛ GTM فقط پس از قبول Analytics بارگذاری می‌شود. Consent Mode ابتدا denied و بعد از موافقت granted است. page_view اولیه از Google tag داخل GTM و page_viewهای ناوبری App Router از dataLayer/gtag ارسال می‌شوند تا دو مسیر نصب هم‌زمان وجود نداشته باشد.
 - نکته تنظیم GTM: Tag موجود باید دقیقاً به `G-BDEEYWFRND` اشاره کند، فقط یک بار روی Initialization - All Pages اجرا شود و تنظیمات اضافی برای ارسال page_view خودکار در تغییر مسیر History ایجاد نشود؛ کد سایت page_viewهای SPA را می‌فرستد.
 - هنوز هیچ Production deployment یا GA4 Realtime verification در این مرحله ادعا نمی‌شود. CI/Preview پس از commit باید بررسی شود.
+
+
+### ۲۰۲۷-۰۱-۰۱ — نتیجه CI و Preview اتصال GTM
+- Commit کد: `9e69e64590bcec726838144200462835efeab6f6` روی branch `mail`؛ فایل اصلی `src/components/GoogleAnalytics.tsx` و تغییرات env مستندشده در سوابق قبلی.
+- CI run `53142249731` / job `164562425771`: completed / success؛ npm ci، lint، build، نصب Chromium و `npm run test:e2e` همگی موفق.
+- Vercel Preview: deployment `dpl_2F1XRNXeje2XyTGxednoh7NTg6qy`، URL `https://siteshahab-6llilzxbw-shahabshakerim-7527.vercel.app`، وضعیت READY؛ commit SHA با کد CI یکسان است. Alias شاخه `siteshahab-git-mail-shahabshakerim-7527.vercel.app` به همین deployment نگاشت شده است.
+- Build Vercel در نصب npm هشدارهای peer dependency درباره ESLint 10 و افزونه‌هایی با peer range تا ESLint 9 نشان داد؛ Build موفق بود و هشدار به‌عنوان backlog فنی ثبت می‌شود.
+- تلاش برای درخواست مستقیم Preview از محیط این نشست به‌دلیل خطای DNS ناموفق بود؛ بنابراین QA بصری/تعامل واقعی مرورگر انجام‌شده تلقی نمی‌شود. تست‌های Playwright در CI موفق‌اند.
+- وضعیت Analytics: کد و Preview آماده‌اند، اما GA4 Realtime هنوز بررسی نشده؛ تا دیدن رویداد واقعی پس از موافقت کاربر، اتصال end-to-end تأییدشده اعلام نشود.
+- Production، branch `main` و PR #34 تغییری نکردند؛ انتشار عمومی نیازمند اجازه صریح جداگانه است.

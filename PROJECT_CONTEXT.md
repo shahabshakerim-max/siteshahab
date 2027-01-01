@@ -1436,3 +1436,12 @@ ROI = بازده سرمایه‌گذاری
 - متغیر `NEXT_PUBLIC_GTM_ID` با مقدار `GTM-PFBFVSPP` فقط برای Production ساخته شد. GTM فقط پس از رضایت analytics بارگذاری می‌شود؛ Consent Mode پیش از بارگذاری با analytics_storage=denied تنظیم و پس از موافقت به granted تغییر می‌کند.
 - App Router page_view برای navigationهای داخلی پس از بارگذاری GTM به‌صورت دستی ارسال می‌شود؛ page_view اولیه بر عهده Google tag داخل Container است. باید در GTM اطمینان حاصل شود Google tag فقط یک‌بار در Initialization اجرا شود و شناسه آن دقیقاً `G-BDEEYWFRND` باشد.
 - وضعیت فعلی این ثبت: تغییر Vercel env انجام شده؛ تغییر کد باید روی branch mail commit شود، CI و Preview بررسی شوند و سپس Production فقط با اجازه صریح انتشار گردد. هنوز دریافت داده در GA4 Realtime تأیید نشده است.
+
+
+## وضعیت نهایی پیاده‌سازی GTM — ۲۰۲۷-۰۱-۰۱
+- آخرین تغییر کد Analytics روی branch `mail`: commit `9e69e64590bcec726838144200462835efeab6f6`، فایل `src/components/GoogleAnalytics.tsx`؛ GTM فقط پس از رضایت صریح Analytics بارگذاری می‌شود.
+- شناسه‌های منتخب: container برابر `GTM-PFBFVSPP` و GA4 برابر `G-BDEEYWFRND`. شناسه‌های قبلی `GTM-PGJH29MH` و `G-LKEL86EK9V` برای پیکربندی جاری سایت کنار گذاشته شده‌اند.
+- CI run `53142249731` (job `164562425771`) با نتیجه success تمام شد؛ مراحل npm ci، lint، build، نصب Chromium و Playwright همگی موفق‌اند.
+- Vercel Preview deployment `dpl_2F1XRNXeje2XyTGxednoh7NTg6qy` از همان SHA ساخته و READY شد؛ branch alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app` نیز به همین deployment اشاره می‌کند.
+- QA مرورگر واقعی/تعامل دستی و GA4 Realtime هنوز تأیید نشده‌اند؛ دسترسی شبکه مرورگر در این نشست برای بازکردن Preview موفق نشد. CI سبز به‌تنهایی اثبات دریافت رویداد Analytics نیست.
+- Production هنوز منتشر نشده و نباید بدون اجازه صریح منتشر شود. قبل از انتشار، تنظیمات Tag در GTM و تست Consent/Realtime باید بررسی شوند.
