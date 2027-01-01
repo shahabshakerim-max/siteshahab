@@ -5,7 +5,8 @@ import BrandLogo from "@/components/BrandLogo";
 
 export const metadata:Metadata={
  title:"نرم‌افزارها و پلاگین‌های هتلداری و گردشگری",
- description:"فهرست یکپارچه نرم‌افزارهای هتلداری، ابزارهای هوش مصنوعی و پلاگین‌های گردشگری همراه با لوگو، معرفی کوتاه و وب‌سایت رسمی."
+ description:"فهرست یکپارچه نرم‌افزارهای هتلداری، ابزارهای هوش مصنوعی و پلاگین‌های گردشگری همراه با لوگو، معرفی کوتاه و وب‌سایت رسمی.",
+ alternates:{canonical:"/software"}
 };
 
 const tools=[
