@@ -328,3 +328,37 @@ test("Persian and English knowledge archives put the newest dated guides first",
   await page.goto("/en/knowledge");
   await expect(page.locator(".article-card h3").first()).toHaveText("AI and digital marketing for hotels: a practical playbook");
 });
+
+test("responsive navigation works across phone, tablet and compact desktop widths in both languages", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes("mobile"), "Responsive navigation matrix runs in the mobile Chromium project");
+  for (const width of [390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/", "/en"]) {
+      await page.goto(route);
+      const nav = page.locator("#primary-navigation");
+      const openButton = page.getByRole("button", { name: "باز کردن منوی اصلی" });
+      await expect(openButton).toBeVisible();
+      await openButton.click();
+      await expect(nav).toHaveClass(/is-open/);
+      await expect(nav.getByRole("link", { name: route === "/" ? "تماس و همکاری" : "Contact & partnerships" })).toBeVisible();
+
+      const groups = nav.locator(".nav-group");
+      await expect(groups).toHaveCount(5);
+      for (let index = 0; index < 5; index += 1) {
+        const group = groups.nth(index);
+        const toggle = group.locator(".nav-group-toggle");
+        await toggle.click();
+        await expect(toggle).toHaveAttribute("aria-expanded", "true");
+        await expect(group.locator(".nav-dropdown")).toHaveClass(/show/);
+        await expect(group.locator(".nav-dropdown a").first()).toBeVisible();
+        await toggle.press("Escape");
+        await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      }
+
+      const languageSwitch = page.locator(".language-switch");
+      await expect(languageSwitch).toHaveAttribute("href", route === "/" ? "/en" : "/");
+      await page.getByRole("button", { name: "بستن منوی اصلی" }).click();
+      await expect(nav).not.toHaveClass(/is-open/);
+    }
+  }
+});
