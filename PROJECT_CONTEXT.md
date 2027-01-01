@@ -1148,3 +1148,12 @@ ROI = بازده سرمایه‌گذاری
 - ترتیب انگلیسی با شناسه مقاله‌های مرجع فارسی همگام می‌شود؛ رکوردهای انگلیسی بدون همتای تاریخ‌دار در انتهای موارد تاریخ‌دار باقی می‌مانند تا تاریخ جعل نشود.
 - آزمون E2E برای اولین مقاله هر دو زبان اضافه شده است.
 - کد در شاخه `mail` commit شده؛ CI نهایی و deployment هنوز نیازمند تأیید هستند.
+
+
+## ۱۵) وضعیت انتشار آرشیوهای دوزبانه — ۲۰۲۷-۰۱-۰۱
+- آخرین commit کد/تست/مستندات شاخه کاری در زمان انتشار: `3ec273c693b11940e3368da1aecd370f06d97c67` روی `mail`.
+- CI run `53085318153` موفق شد؛ dependency audit، lint، production build، Chromium و Browser smoke tests همگی موفق‌اند.
+- Vercel Production deployment `dpl_DQUKAaLubtLeeeQNojjqd29uKcf9` به وضعیت `READY` رسید؛ alias اصلی `siteshahab.vercel.app` در aliasهای deployment ثبت شد و `aliasError=null` است.
+- آرشیو خبر و دانش فارسی/انگلیسی با قاعده جدیدترین‌اول در این نسخه منتشر شده‌اند. QA مرورگر Playwright در CI موفق است؛ دسترسی HTTP مستقیم ابزار به دامنه به علت محدودیت DNS/network ممکن نشد، پس مرور بصری مستقل Production تأیید نشده است.
+- هشدار peer dependency ESLint/plugin غیرمسدودکننده باقی است و در backlog نگهداری شود؛ npm audit در CI موفق بود.
+- فقط `mail` تغییر کرده؛ `main` دست‌نخورده و PR #34 merge نشده است. انتشار Production به معنی لانچ عمومی رسمی نیست.
