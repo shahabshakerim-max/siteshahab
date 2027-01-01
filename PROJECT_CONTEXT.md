@@ -1223,3 +1223,11 @@ ROI = بازده سرمایه‌گذاری
 - راستی‌آزمایی پس از migration: نسخه `20270101054717` در history ثبت است؛ جدول توکن و indexها موجود؛ RLS و policy تأیید شد؛ grants نشان داد anon/authenticated فقط INSERT روی subscribers دارند و هیچ grantی روی tokens ندارند؛ تعداد subscribers=0 و tokens=0.
 - هنوز نیاز است: دامنه تأییدشده، کلید ارسال اختصاصی، `RESEND_FROM_EMAIL` و `SUPABASE_SERVICE_ROLE_KEY` در Vercel؛ سپس پیاده‌سازی endpointهای confirmation/unsubscribe و تست E2E. تا آن زمان ثبت pending تنها قابلیت فعال است.
 - commits شاخه mail: migration source `83c8520c488ded0a0df497cc72eeceeb3134eb4b`، schema `1bdc2a8cf0fdbd129e2228c861ecb99e2955a095`، rename migration source `491e1add1b2b2af774c43b4c66ba96912e6f00d1`، duplicate privacy fix `1365775c6263e269dd43a77047ffd1e3fa506e7c`. در این مرحله هنوز CI و deployment برای کد/تغییرات مستندات نهایی نشده است.
+
+
+## ۲۳) توابع اتمیک تأیید و لغو خبرنامه — ۲۰۲۷-۰۱-۰۱
+- دو تابع PostgreSQL سمت سرور در migration `20270101054838_newsletter_atomic_token_actions` اضافه شد: `confirm_newsletter_token(text)` و `unsubscribe_newsletter_token(text)`.
+- هر دو توکن ۶۴ کاراکتری hex را فقط به شکل hash می‌پذیرند، نوع و expiry و consumed_at را کنترل می‌کنند و ردیف توکن را با `FOR UPDATE` قفل می‌کنند تا مصرف هم‌زمان/تکراری نشود. تأیید فقط subscriber با وضعیت pending را active می‌کند؛ لغو وضعیت را به unsubscribed می‌برد و توکن‌های تأیید باز را باطل می‌کند.
+- توابع SECURITY DEFINER با search_path محدود و نام‌های schema-qualified ساخته شدند؛ EXECUTE از public/anon/authenticated لغو و فقط به service_role اعطا شد. بررسی privilege پس از اجرا فقط postgres و service_role را نشان داد.
+- منبع migration در `supabase/migrations/20270101054838_newsletter_atomic_token_actions.sql` و تعریف کامل توابع در `supabase/schema.sql` ثبت شد.
+- این توابع هنوز از API فراخوانی نمی‌شوند؛ هیچ endpoint تأیید/لغو یا ایمیل ارسال‌کننده‌ای فعال نشده است. تست منفی/مثبت end-to-end پس از پیاده‌سازی سمت سرور و آماده‌شدن فرستنده انجام خواهد شد.
