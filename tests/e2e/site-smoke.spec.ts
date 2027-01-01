@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const criticalRoutes = [
   "/",
+  "/about",
   "/hotel-management",
   "/digital-marketing",
   "/crm",
@@ -389,4 +390,13 @@ test("desktop navigation remains visible and submenu interactions work in both l
 
     await expect(page.locator(".language-switch")).toHaveAttribute("href", route === "/" ? "/en" : "/");
   }
+});
+
+
+test("sitemap includes public Persian about and contact pages", async ({ page }) => {
+  const response = await page.request.get("/sitemap.xml");
+  expect(response.status()).toBe(200);
+  const xml = await response.text();
+  expect(xml).toContain("https://siteshahab.vercel.app/about");
+  expect(xml).toContain("https://siteshahab.vercel.app/contact");
 });
