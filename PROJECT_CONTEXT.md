@@ -1202,3 +1202,13 @@ ROI = بازده سرمایه‌گذاری
 - Vercel Production deployment `dpl_D4skPhoWCxHNYBFtprAEoifTLyEM` از branch `mail` و SHA `6c0d28e50195ee3c83d57084652f29c5f5b68054` به READY رسید؛ alias `siteshahab.vercel.app` تأیید؛ `aliasError=null`.
 - این پوشش آزمون viewportهای یادشده را بررسی می‌کند؛ بازبینی بصری مستقل در مرورگر واقعی/دستگاه‌های فیزیکی انجام‌شده ادعا نمی‌شود.
 - فقط branch `mail` تغییر کرد؛ `main` و PR #34 merge نشده‌اند؛ هزینه پولی صفر؛ deployment به معنی لانچ عمومی رسمی نیست.
+
+
+## ۲۱) ممیزی تکمیلی خبرنامه و موانع فعال‌سازی — ۲۰۲۷-۰۱-۰۱
+- ممیزی مستقیم Supabase تأیید کرد جدول `newsletter_subscribers` فقط ستون‌های `id,email,name,status,consent_at,created_at,unsubscribed_at` دارد؛ وضعیت‌ها `pending/active/unsubscribed` هستند؛ ایمیل unique است؛ هیچ توکن hash/expiry/consumed برای تأیید یا لغو وجود ندارد؛ تنها policy عمومی موجود INSERT برای رکورد pending با زمان رضایت معتبر است.
+- شمار ردیف‌های فعلی خبرنامه صفر است. سیاست RLS فعلی SELECT/UPDATE عمومی را مجاز نمی‌کند؛ دسترسی مدیریتی باید فقط سمت سرور با service-role key انجام شود و هرگز در کلاینت قرار نگیرد.
+- Supabase migration history شامل `20261227172200_create_newsletter_subscribers` است، اما فایل متناظر آن در پوشه `supabase/migrations` شاخه `mail` موجود نیست. این migration drift باید پیش از تغییر schema با بازسازی/ثبت منبع مهاجرت حل شود؛ migration جدید نباید کورکورانه روی وضعیت موجود اعمال شود.
+- Vercel env names در آخرین بررسی فقط شامل `RATE_LIMIT_SECRET`, `ADMIN_EMAIL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` بود؛ `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `SUPABASE_SERVICE_ROLE_KEY` و `ADMIN_REPLY_TOKEN` موجود نیستند. مقادیر محرمانه نباید در مخزن یا چت قرار گیرند.
+- حساب Resend متصل هیچ دامنه‌ای ثبت/تأییدشده ندارد و هیچ API key اختصاصی برای سایت موجود نیست. سهمیه فعلی حساب ۱۰۰ ایمیل روزانه و ۳۰۰۰ ایمیل ماهانه با مصرف صفر گزارش شد؛ تا زمان تأیید دامنه فرستنده، ساخت کلید و تنظیم امن envها، ارسال ایمیل عمومی مجاز/عملیاتی نیست. دامنه پیش‌فرض `vercel.app` نباید بدون تأیید Resend به‌عنوان فرستنده فرض شود.
+- تا رفع موانع، فرم موجود باید شفاف بگوید درخواست فقط pending ثبت می‌شود و هیچ ایمیلی ارسال نمی‌شود. ارسال، تأیید، فعال‌سازی و لغو عضویت را فعال یا انجام‌شده اعلام نکن.
+- هیچ schema، داده مشترک، secret، فرم، ایمیل یا تنظیم Production در این ممیزی تغییر نکرد؛ هیچ ایمیل آزمایشی ارسال نشد؛ هزینه خارجی صفر. ادامه کار پس از آماده‌شدن دامنه تأییدشده و افزودن امن متغیرهای سرور انجام می‌شود.
