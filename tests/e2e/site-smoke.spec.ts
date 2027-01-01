@@ -332,7 +332,7 @@ test("Persian and English knowledge archives put the newest dated guides first",
 
 test("responsive navigation works across phone, tablet and compact desktop widths in both languages", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "Responsive navigation matrix runs in the mobile Chromium project");
-  for (const width of [390, 768]) {
+  for (const width of [390, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/", "/en"]) {
       // Start from a clean navigation state for each submenu so one expanded
@@ -362,5 +362,32 @@ test("responsive navigation works across phone, tablet and compact desktop width
         await expect(openButton).toBeVisible();
       }
     }
+  }
+});
+
+test("desktop navigation remains visible and submenu interactions work in both languages", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes("mobile"), "Responsive navigation matrix runs in the mobile Chromium project");
+  await page.setViewportSize({ width: 1366, height: 900 });
+  for (const route of ["/", "/en"]) {
+    await page.goto(route);
+    const nav = page.locator("#primary-navigation");
+    await expect(nav).toBeVisible();
+    await expect(page.getByRole("button", { name: "باز کردن منوی اصلی" })).toBeHidden();
+    await expect(nav.locator(".nav-group")).toHaveCount(5);
+
+    const firstGroup = nav.locator(".nav-group").first();
+    await firstGroup.hover();
+    await expect(firstGroup.locator(".nav-dropdown")).toBeVisible();
+    await expect(firstGroup.locator(".nav-dropdown a").first()).toBeVisible();
+
+    const secondGroup = nav.locator(".nav-group").nth(1);
+    await secondGroup.locator(".nav-group-toggle").focus();
+    await expect(secondGroup.locator(".nav-dropdown")).toBeVisible();
+    await expect(secondGroup.locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "false");
+    await secondGroup.locator(".nav-group-toggle").click();
+    await expect(secondGroup.locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "true");
+    await expect(secondGroup.locator(".nav-dropdown")).toBeVisible();
+
+    await expect(page.locator(".language-switch")).toHaveAttribute("href", route === "/" ? "/en" : "/");
   }
 });
