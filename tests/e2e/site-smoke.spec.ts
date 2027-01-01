@@ -307,3 +307,16 @@ test("hotel AI operations centre has bilingual data quality, alert and human-app
   await expect(page.getByText("read-only", { exact: false }).first()).toBeVisible();
   await expect(page.getByText("No pilot write-back", { exact: false }).first()).toBeVisible();
 });
+
+
+test("Persian and English news archives are ordered newest first", async ({ page }) => {
+  await page.goto("/news");
+  const persianHeadlines = page.locator(".news-row h2");
+  await expect(persianHeadlines.nth(0)).toHaveText("پژوهش جدید: آمادگی سازمانی به‌تنهایی برای موفقیت هوش مصنوعی در هتلداری کافی نیست");
+  await expect(persianHeadlines.nth(1)).toHaveText("گزارش رسانه‌ای از گسترش کاربرد هوش مصنوعی در عملیات سفر Alibaba.ir");
+
+  await page.goto("/en/news");
+  const englishHeadlines = page.locator(".news-row h2");
+  await expect(englishHeadlines.nth(0)).toHaveText("New hospitality research argues AI readiness alone is not enough");
+  await expect(englishHeadlines.nth(1)).toHaveText("Media report describes wider AI use in Alibaba.ir travel operations");
+});
