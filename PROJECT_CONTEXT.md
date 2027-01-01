@@ -1263,3 +1263,10 @@ ROI = بازده سرمایه‌گذاری
 - `.github/workflows/site-check.yml` تنها مسیر کنترل کیفیت کامل روی push به `mail` و اجرای دستی است: npm ci، ESLint، Next production build، Chromium و Playwright.
 - `.github/workflows/lockfile.yml` فقط با تغییر `package.json` یا `package-lock.json` اجرا می‌شود و فقط lockfile قطعی را می‌سازد/commit می‌کند؛ lint/build/E2E در آن تکرار نمی‌شوند.
 - این تفکیک از اجرای دوگانه Playwright و cancel شدن runهای quality به‌علت pushهای مستنداتی جلوگیری می‌کند. هیچ workflow روی main یا برای انتشار Production خودکار تعریف نشده است.
+
+
+## ۲۹) نسخه پشتیبانی‌شده ESLint
+- پروژه از ESLint دقیقاً `10.17.0` استفاده می‌کند؛ نسخه قبلی 9.39.5 از چرخه پشتیبانی خارج شده بود.
+- `eslint-config-next@16.5.3` طبق مستندات رسمی Next.js از ESLint 10 پشتیبانی می‌کند و Node runtime پروژه (`^22.13.0`) در محدوده سازگار است.
+- `package-lock.json` باید با package.json همگام بماند. lockfile workflow فقط dependency manifests و تغییر خود workflow را می‌بیند؛ کیفیت کامل در site-check اجرا می‌شود.
+- برخی پلاگین‌های وابسته ممکن است peer range قدیمی‌تری اعلام کنند؛ warning به‌تنهایی دلیل rollback نیست، اما lint/build/E2E باید روی نسخه دقیق اجرا شوند.
