@@ -427,15 +427,20 @@ test("sitemap includes public Persian about and contact pages", async ({ page })
 });
 
 
-test("homepage rotating software logos resolve to matching directory cards", async ({ page }) => {
-  await page.goto("/");
-  const homepageLinks = page.locator(".brand-marquee-set").first().locator('a.brand-marquee-item[href^="/software#"]');
-  const hrefs = await homepageLinks.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")!));
-  expect(hrefs.length).toBeGreaterThan(25);
-  await page.goto("/software");
-  for (const href of hrefs) {
-    const id = href.split("#")[1];
-    await expect(page.locator(`#${id}`), `Missing directory target for ${href}`).toHaveCount(1);
+test("homepage rotating software logos resolve to matching directory cards in both languages", async ({ page }) => {
+  for (const route of ["/", "/en"]) {
+    const directoryPath = route === "/" ? "/software" : "/en/software";
+    await page.goto(route);
+    const homepageLinks = page.locator(".brand-marquee-set").first().locator('a.brand-marquee-item[href*="/software#"]');
+    const hrefs = await homepageLinks.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")!));
+    expect(hrefs.length).toBeGreaterThan(25);
+    await page.goto(directoryPath);
+    for (const href of hrefs) {
+      const id = href.split("#")[1];
+      await expect(page.locator("#" + id), "Missing directory target for " + href).toHaveCount(1);
+    }
+    const allAccorTarget = route === "/" ? "#plugins" : "#integrations";
+    await expect(page.locator(allAccorTarget)).toHaveCount(1);
   }
   await page.goto("/");
   const link = page.locator(".brand-marquee-set").first().locator("a.brand-marquee-item").filter({ hasText: "Power BI" }).first();

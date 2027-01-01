@@ -30,7 +30,7 @@ const brands: Brand[] = [
   { name: "Cloudbeds", domain: "cloudbeds.com", kind: "PMS و مدیریت توزیع", logo: "https://cdn.simpleicons.org/cloudbeds", href: "/software#catalog-9" },
   { name: "HiJiffy", domain: "hijiffy.com", kind: "هوش مصنوعی ارتباط با مهمان", logo: "https://hijiffy.com/favicon.ico", href: "/software#catalog-10" },
   { name: "Canary Technologies", domain: "canarytechnologies.com", kind: "تجربه دیجیتال مهمان", logo: "https://canarytechnologies.com/favicon.ico", href: "/software#catalog-11" },
-  { name: "ALL Accor", domain: "all.accor.com", kind: "وفاداری و خدمات سفر", logo: "https://cdn.simpleicons.org/accor", href: "/software#catalog-26" },
+  { name: "ALL Accor", domain: "all.accor.com", kind: "وفاداری و خدمات سفر", logo: "https://cdn.simpleicons.org/accor", href: "/software#plugins" },
   { name: "Tripsy", domain: "tripsy.app", kind: "برنامه‌ریزی سفر", logo: "https://tripsy.app/favicon.ico", href: "/software#catalog-27" },
   { name: "OpenTable", domain: "opentable.com", kind: "رزرو رستوران", logo: "https://cdn.simpleicons.org/opentable", href: "/software#catalog-28" },
   { name: "HubSpot", domain: "hubspot.com", kind: "CRM و بازاریابی", logo: "/brands/hubspot.svg", href: "/software#catalog-29" },
@@ -51,7 +51,7 @@ function BrandCard({ brand, decorative = false, localePrefix = "" }: { brand: Br
   const [failed, setFailed] = useState(false);
   const googleLogo = `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(`https://${brand.domain}`)}&sz=128`;
   return (
-    <a className="brand-marquee-item" href={`${localePrefix}${brand.href}`} title={`مشاهده معرفی ${brand.name} در فهرست نرم‌افزارها و ابزارهای فرداچی`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
+    <a className="brand-marquee-item" href={brand.name === "ALL Accor" && localePrefix ? "/en/software#integrations" : `${localePrefix}${brand.href}`} title={`مشاهده معرفی ${brand.name} در فهرست نرم‌افزارها و ابزارهای فرداچی`} dir="rtl" draggable={false} tabIndex={decorative ? -1 : 0}>
       <span className="brand-marquee-logo">
         {failed ? <span className="brand-marquee-fallback" aria-label={`نشان متنی ${brand.name}`}>{brand.name.includes("سیکاس") || brand.name.includes("مسافر") ? "مسافر" : brand.name.slice(0, 2)}</span> : <Image src={logoSrc} alt={`لوگوی ${brand.name}`} width={42} height={42} unoptimized onError={() => { if (!logoSrc.startsWith("/brands/") && logoSrc !== googleLogo) setLogoSrc(googleLogo); else setFailed(true); }} />}
       </span>
