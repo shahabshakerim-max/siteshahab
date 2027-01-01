@@ -1238,3 +1238,9 @@ ROI = بازده سرمایه‌گذاری
 - دو تابع توکن با hash نامعتبر آزمایش شدند و هر دو `false` برگرداندند؛ هیچ subscriber/token ایجاد یا تغییر نکرد.
 - GitHub Actions برای commit کد route (`5569ee4803b007b30f20f70c0ac9f117f65bb1ff`) فقط workflow «Generate deterministic dependency lockfile» را نشان داد که cancelled است؛ برای آخرین commit مستندات runی گزارش نشد. بنابراین lint/build/E2E برای تغییرات جدید هنوز موفق اعلام نمی‌شود.
 - به علت نبود CI موفق، deployment جدیدی ساخته نشد و Production تغییر نکرد. قبل از هر انتشار، علت لغو workflow و اجرای کامل audit/lint/build/Chromium/browser tests باید رفع و تأیید شود.
+
+
+## ۲۵) اجرای خودکار کنترل کیفیت روی شاخه مجاز — ۲۰۲۷-۰۱-۰۱
+- workflow کامل `.github/workflows/site-check.yml` علاوه بر اجرای دستی، باید با هر push به شاخه `mail` اجرا شود تا lint، build و آزمون‌های Playwright/Chromium روی آخرین HEAD انجام شوند.
+- این workflow فقط روی `mail` اجرا می‌شود؛ هیچ trigger یا مجوزی برای `main` اضافه نمی‌شود. workflow سبک `build.yml` همچنان برای Pull Requestهای هدف‌گرفته به `mail` باقی می‌ماند.
+- نتیجه هر run باید با SHA دقیق ثبت شود. READY بودن Vercel Preview جایگزین CI یا QA مرورگری نیست. هیچ انتشار Production خودکار از این workflow مجاز نیست.
