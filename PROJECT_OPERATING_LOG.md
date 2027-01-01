@@ -871,3 +871,10 @@
 - اصلاح: مقصد فارسی ALL Accor به /software#plugins و مقصد انگلیسی آن به /en/software#integrations تغییر می‌کند. تست E2E به بررسی همه hrefهای نوار در هر دو زبان گسترش یافت و مقصد ویژه را نیز کنترل می‌کند.
 - Preview قبلی dpl_9R5EJwNw1ojXc6gwwdzZa1AmfS2d در وضعیت READY بود؛ این به معنی تأیید تست مرورگر یا انتشار Production نیست.
 - نتیجه نهایی CI/Preview پس از commit اصلاحی ثبت خواهد شد. فقط branch mail مجاز است؛ main، PR #34 و Production alias دست‌نخورده می‌مانند.
+
+
+### اصلاح تست ناوبری لوگوها پس از CI شماره ۲۱۴ — ۲۰۲۷-۰۱-۰۱
+- Commit 211762f54662cc7ba8bbd690825b255aabf2ccf0 روی branch mail، install/lint/build را با موفقیت گذراند؛ Playwright نتیجه ۱۱۰ passed و ۴ skipped داشت اما تست افزوده‌شده ناوبری لوگوها در دسکتاپ و موبایل fail شد.
+- خطای جدید از انتخابگر محدودشده به `.brand-marquee-set` و attribute selector بود که در اجرای واقعی صفر لینک برگرداند؛ این شکست به‌تنهایی اثبات نمی‌کند لینک‌های کاربر خراب‌اند. انتخابگر تست به لینک‌های واقعی `a.brand-marquee-item` تغییر می‌کند و hrefهای مسیر software را از کل نوار استخراج می‌کند؛ سپس anchor مقصدها در هر دو زبان بررسی می‌شوند.
+- Preview مربوط به commit قبلی با ID `dpl_BmRBDfZTSnz8WmV5PxjtygjGzG6k` و وضعیت READY است، اما CI آن شکست خورده و این نسخه برای تأیید نهایی مناسب نیست.
+- اصلاح بعدی باید با CI کامل و Preview تازه تأیید شود. فقط branch mail تغییر می‌کند؛ main، PR #34 و Production alias دست‌نخورده‌اند.
