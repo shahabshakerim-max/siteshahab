@@ -968,3 +968,9 @@
 - تلاش برای درخواست مستقیم Preview از محیط این نشست به‌دلیل خطای DNS ناموفق بود؛ بنابراین QA بصری/تعامل واقعی مرورگر انجام‌شده تلقی نمی‌شود. تست‌های Playwright در CI موفق‌اند.
 - وضعیت Analytics: کد و Preview آماده‌اند، اما GA4 Realtime هنوز بررسی نشده؛ تا دیدن رویداد واقعی پس از موافقت کاربر، اتصال end-to-end تأییدشده اعلام نشود.
 - Production، branch `main` و PR #34 تغییری نکردند؛ انتشار عمومی نیازمند اجازه صریح جداگانه است.
+
+
+## وضعیت Search Console — ۲۰۲۷-۰۱-۰۱
+- فهرست حساب متصل GSC Wizard بررسی شد؛ property مربوط به `https://siteshahab.vercel.app/` در فهرست نیست. بنابراین هیچ گزارش، URL Inspection یا sitemap submission برای این سایت قابل اجرا/تأیید نیست.
+- فایل `src/app/sitemap.ts` در branch `mail` وجود دارد و مسیر sitemap در `src/app/robots.ts` به `https://siteshahab.vercel.app/sitemap.xml` اشاره می‌کند.
+- برای ادامه، مالک باید در Google Search Console مالکیت URL-prefix property برابر `https://siteshahab.vercel.app/` را verify کند؛ سپس property به GSC Wizard اضافه و sitemap ثبت شود. property نامرتبط موجود در اتصال نباید تغییر کند.

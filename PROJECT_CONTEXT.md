@@ -1445,3 +1445,9 @@ ROI = بازده سرمایه‌گذاری
 - Vercel Preview deployment `dpl_2F1XRNXeje2XyTGxednoh7NTg6qy` از همان SHA ساخته و READY شد؛ branch alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app` نیز به همین deployment اشاره می‌کند.
 - QA مرورگر واقعی/تعامل دستی و GA4 Realtime هنوز تأیید نشده‌اند؛ دسترسی شبکه مرورگر در این نشست برای بازکردن Preview موفق نشد. CI سبز به‌تنهایی اثبات دریافت رویداد Analytics نیست.
 - Production هنوز منتشر نشده و نباید بدون اجازه صریح منتشر شود. قبل از انتشار، تنظیمات Tag در GTM و تست Consent/Realtime باید بررسی شوند.
+
+
+## وضعیت Search Console — ۲۰۲۷-۰۱-۰۱
+- فهرست حساب متصل GSC Wizard بررسی شد؛ property مربوط به `https://siteshahab.vercel.app/` در فهرست نیست. بنابراین هیچ گزارش، URL Inspection یا sitemap submission برای این سایت قابل اجرا/تأیید نیست.
+- فایل `src/app/sitemap.ts` در branch `mail` وجود دارد و مسیر sitemap در `src/app/robots.ts` به `https://siteshahab.vercel.app/sitemap.xml` اشاره می‌کند.
+- برای ادامه، مالک باید در Google Search Console مالکیت URL-prefix property برابر `https://siteshahab.vercel.app/` را verify کند؛ سپس property به GSC Wizard اضافه و sitemap ثبت شود. property نامرتبط موجود در اتصال نباید تغییر کند.
