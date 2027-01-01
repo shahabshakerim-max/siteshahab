@@ -1279,3 +1279,10 @@ ROI = بازده سرمایه‌گذاری
 - این فقط Preview است؛ alias اصلی Production تغییر نکرده و لانچ عمومی/انتشار Production انجام نشده است.
 - بازدید مستقیم Preview از محیط ابزار به‌دلیل محدودیت شبکه موفق نشد؛ QA مرورگری بر پایه Playwright CI تأیید شده، نه بازبینی دستی بصری بیرونی.
 - warningهای peer dependency از برخی پلاگین‌های ESLint که هنوز peer range را تا ESLint 9 محدود کرده‌اند، در npm install باقی‌اند؛ Next.js 16.5.3 رسماً ESLint 10 را پشتیبانی می‌کند و lint/build/E2E همگی موفق بوده‌اند.
+
+
+## ۳۱) آخرین commit و Preview نهایی این مرحله — ۲۰۲۷-۰۱-۰۱
+- آخرین commit مستندات/شاخه mail: `3aa119273e217a2137f062fa36858c44b78cd78c`.
+- کنترل کیفیت روی همین SHA با run `53104745742` با موفقیت کامل شد: npm ci، ESLint، build، Chromium و Playwright E2E.
+- آخرین Preview برای همین SHA: deployment `dpl_3geicmWMqrznYVSuUD5inyymXWwz` با وضعیت READY و alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app`; ۴۲۶ صفحه static generated و aliasError=null.
+- دسترسی بیرونی به URL از ابزار مرور وب در این محیط مسدود است؛ تست‌های مرورگری خودکار Playwright موفق‌اند. این Preview Production نیست.
