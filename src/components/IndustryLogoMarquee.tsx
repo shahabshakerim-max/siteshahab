@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -93,7 +93,7 @@ export default function IndustryLogoMarquee() {
         ref={viewportRef}
         className="brand-marquee-window"
         role="region"
-        aria-label="نوار خودکار و قابل کشیدن لوگوها"
+        aria-label="نوار خودکار و قابل اسکرول لوگوها"
         tabIndex={0}
         dir="ltr"
         onPointerEnter={() => setInteracting(true)}

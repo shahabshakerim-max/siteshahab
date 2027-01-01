@@ -918,3 +918,10 @@
 ### رفع خطای TypeScript در Preview نوار لوگو — ۲۰۲۷-۰۱-۰۱
 - Vercel Preview برای commit `062f4c9f2189d292e3d5387a49919a6c248549f5` در build با خطای TypeScript متوقف شد: شرط تایمر هنوز به `dragging.current` اشاره داشت، درحالی‌که ref در همان تغییر حذف شده بود.
 - ارجاع منسوخ حذف شد؛ تایمر فقط وضعیت `interacting` و زنده‌بودن viewport را بررسی می‌کند. باید CI و Preview روی commit بعدی مجدداً بررسی شوند.
+
+
+### ۲۰۲۷-۰۱-۰۱ — CI #221: تفکیک تست کلیک برندها
+- نتیجه run 53130165596 روی commit `dcb4a51126cc27ac5f9c9283fa758997e39adab1`: npm ci، lint، build و نصب Chromium موفق؛ Playwright: ۱۱۰ passed، ۴ skipped، ۱ failed و ۱ flaky. آزمون یکپارچه نوار برند در mobile timeout شد و desktop در retry پاس شد.
+- تحلیل log: تست واحد هم integrity تمام anchorها و هم دو کلیک Power BI در دو زبان را در یک timeout ۳۰ ثانیه‌ای اجرا می‌کرد. تست integrity جدا شد و کلیک فارسی و انگلیسی هرکدام تست مستقل گرفتند؛ مقصد href، URL نهایی و نمایش کارت همچنان assert می‌شود.
+- accessibility label با رفتار واقعی اسکرول native همسان شد و import بلااستفاده حذف شد. هیچ تستی حذف یا force-click نشده است.
+- commit بعدی و CI تازه لازم است؛ Production تغییر نمی‌کند.

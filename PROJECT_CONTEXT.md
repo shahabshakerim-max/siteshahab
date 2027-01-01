@@ -1399,3 +1399,9 @@ ROI = بازده سرمایه‌گذاری
 ### اصلاح build پس از حذف drag سفارشی — ۲۰۲۷-۰۱-۰۱
 - اولین Preview commit `062f4c9f2189d292e3d5387a49919a6c248549f5` در مرحله TypeScript شکست خورد؛ یک شرط قدیمی `dragging.current` در تایمر باقی مانده بود، درحالی‌که ref مربوطه حذف شده بود. این خطا در CI build نیز باید رفع و دوباره تأیید شود.
 - شرط stale حذف شد؛ تایمر اکنون فقط با `interacting` و اتصال viewport کنترل می‌شود. این اصلاح صرفاً رفع reference مانده از حذف drag سفارشی است و رفتار native linkها را تغییر نمی‌دهد.
+
+
+### تفکیک آزمون‌های ناوبری نوار برند — ۲۰۲۷-۰۱-۰۱
+- CI #221 روی commit `dcb4a51126cc27ac5f9c9283fa758997e39adab1`: lint/build موفق، ۱۱۰ passed، ۴ skipped؛ آزمون جامع نوار برند در mobile timeout شد و desktop در retry پاس شد. هر دو مورد timeout سی‌ثانیه‌ای داشتند، چون یک تست همزمان بررسی تمام anchorها و کلیک دو locale را اجرا می‌کرد.
+- آزمون anchor integrity از آزمون کلیک واقعی جدا شد؛ کلیک Power BI فارسی و انگلیسی اکنون دو تست مستقل‌اند تا هر مسیر timeout مستقل داشته باشد. assertionهای href، URL نهایی و visible card حفظ شده‌اند؛ force-click یا skip اعمال نشده است.
+- برچسب accessibility نوار از «قابل کشیدن» به «قابل اسکرول» اصلاح شد تا با رفتار واقعی native scroll هماهنگ باشد. import نوع PointerEvent بلااستفاده حذف شد.
