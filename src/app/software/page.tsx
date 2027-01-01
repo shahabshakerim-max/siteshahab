@@ -176,7 +176,7 @@ export default function SoftwarePage(){
    <div className="software-directory-grid">
     {catalog.map((item,index)=><article className="software-directory-card" key={item.name} id={index === domesticTools.length + tools.length ? "plugins" : `catalog-${index+1}`}>
      <div className="software-directory-card-top">
-      <span className="software-directory-logo"><BrandLogo src={item.logo} name={item.name}/></span>
+      <span className="software-directory-logo"><BrandLogo src={item.logo} name={item.name} width={40} height={40}/></span>
       <span className="software-directory-kind">{item.group}</span>
      </div>
      <div className="software-directory-copy">
