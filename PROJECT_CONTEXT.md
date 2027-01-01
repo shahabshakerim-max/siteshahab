@@ -1251,3 +1251,9 @@ ROI = بازده سرمایه‌گذاری
 - در ۱ ژانویه ۲۰۲۷ بخش خبرنامه این فایل اصلاح شد: تعریف subscribers/tokens، ستون unsubscribed_at، محدودیت token_hash، indexها، RLS/grants و policy نهایی INSERT-only در یک بلوک منسجم قرار گرفتند؛ قطعه SQL ناقص/درهم‌رفته حذف شد.
 - این تغییر فقط فایل مرجع Git است؛ هیچ DDL روی دیتابیس زنده اجرا نشد. ساختار live قبلاً از طریق Supabase introspection سالم تأیید شده است.
 - قبل از هر migration بعدی، schema.sql و migrationهای timestamped را کنار هم بررسی کن؛ هرگز schema snapshot را بدون parse/review دوباره روی دیتابیس Production اجرا نکن.
+
+
+## ۲۷) سخت‌سازی توابع اتمیک خبرنامه — ۲۰۲۷-۰۱-۰۱
+- توابع `public.confirm_newsletter_token(text)` و `public.unsubscribe_newsletter_token(text)` با `SECURITY DEFINER` فقط برای service_role/secret backend قابل اجرا هستند؛ EXECUTE برای public، anon و authenticated باید revoke باقی بماند.
+- چون همه ارجاعات جدول در بدنه توابع schema-qualified هستند، search_path امن‌تر `pg_catalog, pg_temp` است و نباید `public` در search_path قرار گیرد.
+- migration نسخه `20270101070119` این تنظیم را اعمال کرد؛ فایل migration و schema snapshot باید همگام باشند. پس از هر تغییر تابع، privilegeها و proconfig را با SQL read-only بررسی کن.
