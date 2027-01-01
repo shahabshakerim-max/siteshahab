@@ -1257,3 +1257,9 @@ ROI = بازده سرمایه‌گذاری
 - توابع `public.confirm_newsletter_token(text)` و `public.unsubscribe_newsletter_token(text)` با `SECURITY DEFINER` فقط برای service_role/secret backend قابل اجرا هستند؛ EXECUTE برای public، anon و authenticated باید revoke باقی بماند.
 - چون همه ارجاعات جدول در بدنه توابع schema-qualified هستند، search_path امن‌تر `pg_catalog, pg_temp` است و نباید `public` در search_path قرار گیرد.
 - migration نسخه `20270101070119` این تنظیم را اعمال کرد؛ فایل migration و schema snapshot باید همگام باشند. پس از هر تغییر تابع، privilegeها و proconfig را با SQL read-only بررسی کن.
+
+
+## ۲۸) تفکیک Workflowهای GitHub Actions
+- `.github/workflows/site-check.yml` تنها مسیر کنترل کیفیت کامل روی push به `mail` و اجرای دستی است: npm ci، ESLint، Next production build، Chromium و Playwright.
+- `.github/workflows/lockfile.yml` فقط با تغییر `package.json` یا `package-lock.json` اجرا می‌شود و فقط lockfile قطعی را می‌سازد/commit می‌کند؛ lint/build/E2E در آن تکرار نمی‌شوند.
+- این تفکیک از اجرای دوگانه Playwright و cancel شدن runهای quality به‌علت pushهای مستنداتی جلوگیری می‌کند. هیچ workflow روی main یا برای انتشار Production خودکار تعریف نشده است.
