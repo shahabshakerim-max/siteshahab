@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   try { supabase = await createClient(); } catch { return NextResponse.json({ error: "ذخیره‌سازی خبرنامه هنوز فعال نیست." }, { status: 503 }); }
   const { error } = await supabase.from("newsletter_subscribers").insert({ email, name: name || null, consent_at: new Date().toISOString(), status: "pending" });
   if (error) {
-    if (error.code === "23505") return NextResponse.json({ message: "درخواست شما دریافت شد. در حال حاضر تأیید ایمیل فعال نیست و هیچ ایمیلی ارسال نخواهد شد." });
+    if (error.code === "23505") return NextResponse.json({ message: "درخواست شما ثبت شد؛ اما تأیید ایمیل هنوز فعال نیست و تا فعال‌شدن آن خبرنامه‌ای ارسال نخواهد شد." });
     return NextResponse.json({ error: "ثبت عضویت انجام نشد. لطفاً بعداً تلاش کنید." }, { status: 503 });
   }
   return NextResponse.json({ message: "درخواست شما ثبت شد؛ اما تأیید ایمیل هنوز فعال نیست و تا فعال‌شدن آن خبرنامه‌ای ارسال نخواهد شد." });
