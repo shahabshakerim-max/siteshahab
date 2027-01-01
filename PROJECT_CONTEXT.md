@@ -1381,3 +1381,8 @@ ROI = بازده سرمایه‌گذاری
 - تغییر فقط روی branch `mail` انجام شد؛ commit کد `d0386e473a24c15e7ebc749855345981f7814fbb`.
 - گزارش ممیزی GSC Wizard برای URLهای اصلی از نسخه Production خوانده می‌شود و در این نوبت برای `/software` و `/news` هنوز canonical را null گزارش کرد؛ درحالی‌که HTML نسخه Preview canonical صحیح داشت. بنابراین نتیجه Preview را نباید به Production تعمیم داد. پس از هر انتشار مجاز، HTML دامنه اصلی و گزارش تازه باید جداگانه بررسی شوند.
 - داده ساختاریافته تا انتخاب schema معتبر و منطبق با محتوای واقعی اضافه نمی‌شود؛ شاخص نبود structured data فعلاً مورد کم‌اهمیت است.
+
+
+## Preview QA — 2027-01-01
+- Vercel Preview deployment `dpl_6eZ6iD59MgpngiYAECU3nNzPWQPR` for commit `ff6f45f01a0b20cde6a443f68ebc226370d7e9ed` reached READY. HTML checks for `/`, `/software`, `/news`, and `/hotel-management` returned HTTP 200, each with the expected canonical URL on `https://siteshahab.vercel.app`; Google verification meta was present on all four.
+- The rendered hotel-management title exposed a duplicated brand suffix because the page title itself included `| فرداچی` while the root metadata template appends the brand. Corrected the page title in commit `f3e6a6835a63476d81688460e13c8761d9fd7e42`; this correction requires fresh CI and Preview QA. Production remains untouched.
