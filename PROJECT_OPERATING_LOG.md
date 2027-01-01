@@ -621,3 +621,12 @@
 - commitهای مرتبط: helper `481f0e6628ca4f16cdd5724b7eb3330b358d25c6`، صفحه فارسی `60c0d5eb6acf6265f7250999a539e9c75a41077e`، صفحه انگلیسی و تایپ `bfe656a6bae9814ef65b27696eb8787c24c9f64a` و `72454c9c8c59adf03e045e1bf245cf7941fac242`، تست `a47f7fed7481eb015ec4172118547b7afde9d6e8`.
 - CI برای آخرین تغییر کد/تست باید بررسی شود؛ تا موفقیت lint/build/browser و READY/alias deployment، Production را به‌روز اعلام نکن.
 - فقط شاخه `mail` تغییر کرد؛ `main` و PR #34 بدون تغییر/ادغام باقی می‌مانند.
+
+
+### 2027-01-01 — انتشار آرشیوهای دوزبانه و تأیید Production
+- commit نهایی شاخه `mail`: `3ec273c693b11940e3368da1aecd370f06d97c67`؛ شامل مرتب‌سازی سراسری آرشیو خبرها و دانش فارسی/انگلیسی و آزمون‌های E2E متناظر.
+- GitHub Actions run `53085318153`: conclusion=success؛ تمام ۱۲ مرحله از جمله dependency audit، lint، production build، نصب Chromium و Browser smoke tests موفق شدند.
+- Vercel Production deployment: `dpl_DQUKAaLubtLeeeQNojjqd29uKcf9`؛ منبع دقیق branch `mail` و SHA بالا؛ وضعیت `READY`؛ `aliasError=null`؛ alias اصلی `siteshahab.vercel.app` در فهرست aliasهای همین deployment تأیید شد.
+- Build log پیام `Deployment completed` را ثبت کرد. هشدارهای peer dependency مربوط به ESLint/plugin همچنان غیرمسدودکننده‌اند؛ audit آسیب‌پذیری و مراحل CI موفق‌اند.
+- تست‌های Playwright در CI موفق‌اند. دسترسی مستقیم HTTP از محیط ابزار به دامنه به علت محدودیت DNS/network ممکن نشد؛ بنابراین بازدید بصری مستقل Production تأییدشده اعلام نمی‌شود.
+- فقط branch `mail` تغییر کرد؛ `main` و PR #34 دست‌نخورده/merge‌نشده باقی ماندند؛ هزینه پولی صفر. این deployment به معنی لانچ عمومی رسمی سایت نیست.
