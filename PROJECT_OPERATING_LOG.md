@@ -933,3 +933,11 @@
 - کامپوننت رضایت دو‌زبانه، بارگذاری مشروط Google tag، امکان تغییر انتخاب، و page_view برای مسیرهای داخلی با deduplication اضافه می‌شود.
 - وضعیت قبل از این تغییر: branch mail روی `f5e6de5fa9b440e1f28aff66b88472176fe07824`؛ CI #222 برای همان commit install/lint/build موفق اما E2E ناموفق بود (۱۱۵ passed، ۴ skipped، یک failure: کلیک Power BI در mobile به‌علت ناپایداری marquee). این شکست از Analytics نیست و باید جداگانه بررسی شود.
 - commit نهایی و نتیجه CI/Preview پس از تکمیل چرخه ثبت خواهد شد؛ Production فعلاً منتشر نمی‌شود.
+
+
+### ۲۰۲۷-۰۱-۰۱ — پیگیری اتصال GA4 و رفع ناپایداری تست ناوبری لوگو
+- تأیید شد متغیر `NEXT_PUBLIC_GA_MEASUREMENT_ID` در Vercel با مقدار `G-SRYL4NMHHL` فقط در Production موجود است؛ شناسه GTM `GTM-PGJH29MH` ثبت شده اما نصب نمی‌شود تا مسیر رهگیری دوگانه ایجاد نشود.
+- نسخه Production جاری (`dpl_D4skPhoWCxHNYBFtprAEoifTLyEM`, commit `6c0d28e...`) هنوز `GoogleAnalytics.tsx` را وارد layout نکرده؛ بنابراین GA4 روی دامنه اصلی هنوز تأیید نشده است.
+- نسخه Preview روی commit `23d69c8b6663231fb4af9f71cc22003111b6e59c` READY است؛ lint/build موفق، اما Playwright با ۱۱۳ passed و ۴ skipped و ۳ failure در کلیک Power BI متوقف شد. لاگ نشان می‌دهد عنصر در حین حرکت نوار لوگوها هرگز stable نمی‌شود.
+- اصلاح تست: ابتدا focus روی viewport نوار لوگو قرار می‌گیرد تا رفتار موجود برنامه (توقف حرکت هنگام focus) فعال شود؛ سپس کلیک واقعی لینک و بررسی URL/card حفظ می‌شود. هیچ assertion حذف، skip یا force-click نمی‌شود. تغییر تست در commit `ab20836be228ded7ab504e624afa3aa46c2178f7` انجام شد.
+- این اصلاح صرفاً برای پایداری آزمون تعامل کاربر است؛ پس از CI سبز، Preview تازه و سپس بررسی انتشار Production لازم است. تا آن زمان Analytics روی دامنه اصلی فعال اعلام نشود.
