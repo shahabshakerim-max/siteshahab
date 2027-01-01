@@ -1451,3 +1451,9 @@ ROI = بازده سرمایه‌گذاری
 - فهرست حساب متصل GSC Wizard بررسی شد؛ property مربوط به `https://siteshahab.vercel.app/` در فهرست نیست. بنابراین هیچ گزارش، URL Inspection یا sitemap submission برای این سایت قابل اجرا/تأیید نیست.
 - فایل `src/app/sitemap.ts` در branch `mail` وجود دارد و مسیر sitemap در `src/app/robots.ts` به `https://siteshahab.vercel.app/sitemap.xml` اشاره می‌کند.
 - برای ادامه، مالک باید در Google Search Console مالکیت URL-prefix property برابر `https://siteshahab.vercel.app/` را verify کند؛ سپس property به GSC Wizard اضافه و sitemap ثبت شود. property نامرتبط موجود در اتصال نباید تغییر کند.
+
+
+## Search Console — اصلاح روش تأیید مالکیت
+- توکن HTML meta ارائه‌شده توسط مالک برای `https://siteshahab.vercel.app/` در metadata ریشه Next.js قرار داده شد؛ روش HTML file قبلی کنار گذاشته شد.
+- توکن در تگ `google-site-verification` باید در HTML صفحه اصلی Production دیده شود. تا بررسی خروجی Production و تأیید در Search Console، مالکیت verified اعلام نشود.
+- Property نامرتبط `https://almas2.hotelalmas.com/` در تاریخ ۲۰۲۷-۰۱-۰۱ با موفقیت فقط از GSC Wizard unregister شد؛ این عملیات آن را از خود Google Search Console حذف نکرد.
