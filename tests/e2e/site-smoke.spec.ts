@@ -109,11 +109,11 @@ test("comment moderation page keeps its access key private", async ({ page }) =>
 
 test("English software directory includes app integrations without training modules", async ({ page }) => {
   await page.goto("/en/software");
-  await expect(page.getByRole("heading", { name: "Hotel software, AI tools and connected apps" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hotel software & plugins" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "ALL Accor" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Musafir | Cycass" })).toBeVisible();
   await expect(page.locator("#integrations")).toHaveCount(1);
-  await expect(page.locator(".software-grid > .software-card")).toHaveCount(36);
+  await expect(page.locator(".software-directory-grid > .software-directory-card")).toHaveCount(36);
   await expect(page.getByText("Training paths")).toHaveCount(0);
   await expect(page.getByText("Learning steps and practice")).toHaveCount(0);
 });
@@ -224,7 +224,14 @@ test("Persian and English software cards render a brand image or accessible fall
   await page.goto("/software");
   await expect(page.locator(".software-directory-logo img, .software-directory-logo [role=img]")).toHaveCount(36);
   await page.goto("/en/software");
-  await expect(page.locator(".software-logo img, .software-logo [role=img]")).toHaveCount(36);
+  const englishMarks = page.locator(".software-directory-logo img, .software-directory-logo [role=img]");
+  await expect(englishMarks).toHaveCount(36);
+  for (const mark of await englishMarks.all()) {
+    const box = await mark.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.width).toBeLessThanOrEqual(40.5);
+    expect(box!.height).toBeLessThanOrEqual(40.5);
+  }
 });
 
 
