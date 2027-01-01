@@ -748,3 +748,13 @@
 - ممیزی Actions نشان داد `lockfile.yml` با هر push روی mail کل زنجیره audit/lint/build/Playwright را اجرا می‌کرد و `site-check.yml` نیز همان build و E2E را اجرا می‌کرد؛ pushهای پشت‌سرهم اسناد باعث چند اجرای موازی و cancellation می‌شدند.
 - `lockfile.yml` اصلاح شد تا فقط در تغییر `package.json` یا `package-lock.json` اجرا شود و صرفاً lockfile را تولید/commit کند؛ کنترل کیفیت کامل به `site-check.yml` واگذار شد. timeout آن از ۴۰ به ۱۰ دقیقه کاهش یافت. commit: `2b62475362bc4fb75c94bbb5224b7b3a3a5384ee`.
 - اجرای کیفیت نهایی باید روی آخرین HEAD پس از این اصلاح تأیید شود؛ runهای قدیمی که در اثر push جدید cancelled شده‌اند، شکست تست محسوب نمی‌شوند.
+
+
+### 2027-01-01 — ارتقای ESLint و همگام‌سازی lockfile
+- npm/ESLint release data و مستندات رسمی Next.js بررسی شد: ESLint 9.39.5 در EOL است؛ ESLint 10.17.0 نسخه جاری و `eslint-config-next@16.5.3` سازگار با ESLint 10 است. Node 22.13+ پشتیبانی می‌شود.
+- `package.json` از `^9.39.5` ابتدا به `^10.17.0` و سپس به pin دقیق `10.17.0` تغییر کرد. commitهای package manifest: `5e3c7cb28936dd60256feec8f616f40d188fe762` و `e38b7656271cb64d0bff909b2ace5e1871b262b9`.
+- CI روی SHA میانی `5e3c7cb...` و `e38b765...` به علت mismatch مورد انتظار package.json و package-lock شکست خورد؛ log دقیق `npm ci` اعلام کرد lockfile هنوز eslint 9.39.5 را دارد. این failure ناشی از lockfile stale بود، نه lint/build.
+- lockfile workflow اصلاح شد تا فقط روی package.json/package-lock.json یا تغییر workflow اجرا شود، فقط lockfile را بسازد و concurrency را با SHA مجزا کند تا jobهای stale آن را در صف نگه ندارند. commitهای workflow: `2b62475362bc4fb75c94bbb5224b7b3a3a5384ee`, `ddc0db3a66c787c9861231f930b70c1adf15d20d`, `18b71c39d405386940985a9f373c72688d9f65d2`.
+- lockfile generator run `53104354067` برای SHA `18b71c39...` با موفقیت تمام شد؛ commit bot جدید `b71c616b1cd7e51fb3357a47718798a51a059cf3` ثبت شد و package-lock اکنون ESLint `10.17.0` را pin کرده است.
+- یک quality run روی SHA نهایی پس از lockfile باید تا پایان lint/build/Playwright بررسی شود؛ GitHub pushهای GITHUB_TOKEN را برای trigger مجدد workflow اجرا نمی‌کند، بنابراین پس از این ثبت مستنداتی با token عادی، site-check روی آخرین HEAD اجرا خواهد شد.
+- هشدار احتمالی peer dependency از `eslint-plugin-react@7.37.5` در برابر ESLint 10 طبق مستندات Next.js شناخته‌شده است؛ این config نسخه 16.5.3 پشتیبانی رسمی ESLint 10 دارد. هیچ package دیگری بی‌دلیل تغییر نکرد.
