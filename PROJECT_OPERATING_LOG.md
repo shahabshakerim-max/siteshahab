@@ -981,3 +981,7 @@
 - توکن از طریق `metadata.verification.google` در metadata ریشه Next.js تنظیم شد تا تگ `google-site-verification` در HTML صفحه اصلی قرار گیرد؛ روش HTML file استفاده نمی‌شود.
 - پس از deployment باید وجود تگ در HTML عمومی و سپس وضعیت Verification در Search Console بررسی شود. ثبت کد در branch یا Preview به‌تنهایی مالکیت Production را تأیید نمی‌کند.
 - Property نامرتبط Almas از GSC Wizard unregister شد؛ این اقدام Property اصلی Google Search Console را حذف نمی‌کند.
+
+## پاک‌سازی ارجاع نامرتبط از اسناد پروژه — ۲۰۲۷-۰۱-۰۱
+- ارجاع تاریخی به یک property نامرتبط از مرجع مادر پروژه حذف شد تا در اسناد جاری فرداچی باقی نماند.
+- فهرست فعلی GSC Wizard فقط property رسمی فرداچی را نشان می‌دهد؛ هیچ property نامرتبطی در اتصال جاری ثبت نیست.
