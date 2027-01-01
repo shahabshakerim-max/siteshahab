@@ -208,6 +208,18 @@ test("public form APIs validate input and silently discard honeypot submissions"
   expect(invalidNewsletter.status()).toBe(400);
 });
 
+test("Persian software directory keeps brand marks within the fixed logo tile", async ({ page }) => {
+  await page.goto("/software");
+  const marks = page.locator(".software-directory-logo img, .software-directory-logo [role=img]");
+  await expect(marks).toHaveCount(36);
+  for (const mark of await marks.all()) {
+    const box = await mark.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.width).toBeLessThanOrEqual(40.5);
+    expect(box!.height).toBeLessThanOrEqual(40.5);
+  }
+});
+
 test("Persian and English software cards render a brand image or accessible fallback", async ({ page }) => {
   await page.goto("/software");
   await expect(page.locator(".software-directory-logo img, .software-directory-logo [role=img]")).toHaveCount(36);
