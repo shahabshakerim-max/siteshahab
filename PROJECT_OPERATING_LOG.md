@@ -713,3 +713,13 @@
 - تست منفی SQL برای هر دو تابع confirm/unsubscribe با hash نامعتبر: هر دو false؛ هیچ داده‌ای تغییر نکرد.
 - workflow گزارش‌شده برای route commit `5569ee4803b007b30f20f70c0ac9f117f65bb1ff`، job lockfile generator، conclusion=cancelled؛ برای HEAD مستندات workflow اجراشده‌ای برنگشت. در نتیجه CI کامل و browser tests تأیید نشده‌اند.
 - deployment انجام نشد؛ Production دست‌نخورده ماند. ادامه: عیب‌یابی لغو workflow، سپس lint/build/E2E و بررسی endpointها پیش از انتشار. ارسال ایمیل همچنان غیرفعال است.
+
+
+### 2027-01-01 — فعال‌سازی کنترل کیفیت خودکار برای pushهای شاخه mail
+- بررسی HEAD پیش از تغییر: `3615c84d15b366c8732446368b99fb1ef51c731f`. فایل‌های workflow و دو سند مرجع از همین شاخه خوانده شدند.
+- بررسی نشان داد `.github/workflows/site-check.yml` فقط `workflow_dispatch` داشت؛ در نتیجه pushهای عادی به `mail` الزاماً lint/build/Playwright را اجرا نمی‌کردند. workflow کامل شامل npm ci، lint، build، نصب Chromium و E2E است.
+- تغییر محدود: افزودن trigger خودکار `push.branches: [mail]` به همان workflow؛ trigger دستی حفظ می‌شود. هیچ trigger برای main، deployment یا Production اضافه نمی‌شود.
+- این ثبت پیش از اعمال تغییر workflow انجام می‌شود؛ نتیجه CI باید پس از commit با SHA دقیق بررسی و در ادامه همین log ثبت شود.
+- Preview آخرین commit قبلی `3615c84...` در Vercel با وضعیت READY ساخته شد؛ build شامل ۴۲۶ صفحه و npm audit با صفر vulnerability بود. مرور مستقیم URL به علت محدودیت DNS/network محیط ابزار ممکن نشد؛ QA بصری مستقل تأیید نشده است.
+- هشدار غیربلوکه‌کننده npm درباره deprecated بودن ESLint `9.39.5` در لاگ Vercel دیده شد؛ ارتقای نسخه تا بررسی سازگاری `eslint-config-next` و peer dependencies به تعویق افتاد.
+- فقط branch `mail` مجاز است؛ main و PR #34 دست‌نخورده می‌مانند؛ هزینه خارجی صفر.
