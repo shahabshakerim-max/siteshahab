@@ -1231,3 +1231,10 @@ ROI = بازده سرمایه‌گذاری
 - توابع SECURITY DEFINER با search_path محدود و نام‌های schema-qualified ساخته شدند؛ EXECUTE از public/anon/authenticated لغو و فقط به service_role اعطا شد. بررسی privilege پس از اجرا فقط postgres و service_role را نشان داد.
 - منبع migration در `supabase/migrations/20270101054838_newsletter_atomic_token_actions.sql` و تعریف کامل توابع در `supabase/schema.sql` ثبت شد.
 - این توابع هنوز از API فراخوانی نمی‌شوند؛ هیچ endpoint تأیید/لغو یا ایمیل ارسال‌کننده‌ای فعال نشده است. تست منفی/مثبت end-to-end پس از پیاده‌سازی سمت سرور و آماده‌شدن فرستنده انجام خواهد شد.
+
+
+## ۲۴) وضعیت اعتبارسنجی پس از تغییرات خبرنامه — ۲۰۲۷-۰۱-۰۱
+- آخرین HEAD شاخه mail برابر `06424d93c1c803fb1794158fdbb15beddaaecdfc` است؛ main برابر `bf902390c5e2150ccab4b4f2bb6e02435d67ac90` و دست‌نخورده؛ PR #34 همچنان open و merged=false.
+- دو تابع توکن با hash نامعتبر آزمایش شدند و هر دو `false` برگرداندند؛ هیچ subscriber/token ایجاد یا تغییر نکرد.
+- GitHub Actions برای commit کد route (`5569ee4803b007b30f20f70c0ac9f117f65bb1ff`) فقط workflow «Generate deterministic dependency lockfile» را نشان داد که cancelled است؛ برای آخرین commit مستندات runی گزارش نشد. بنابراین lint/build/E2E برای تغییرات جدید هنوز موفق اعلام نمی‌شود.
+- به علت نبود CI موفق، deployment جدیدی ساخته نشد و Production تغییر نکرد. قبل از هر انتشار، علت لغو workflow و اجرای کامل audit/lint/build/Chromium/browser tests باید رفع و تأیید شود.
