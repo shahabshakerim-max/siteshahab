@@ -1244,3 +1244,10 @@ ROI = بازده سرمایه‌گذاری
 - workflow کامل `.github/workflows/site-check.yml` علاوه بر اجرای دستی، باید با هر push به شاخه `mail` اجرا شود تا lint، build و آزمون‌های Playwright/Chromium روی آخرین HEAD انجام شوند.
 - این workflow فقط روی `mail` اجرا می‌شود؛ هیچ trigger یا مجوزی برای `main` اضافه نمی‌شود. workflow سبک `build.yml` همچنان برای Pull Requestهای هدف‌گرفته به `mail` باقی می‌ماند.
 - نتیجه هر run باید با SHA دقیق ثبت شود. READY بودن Vercel Preview جایگزین CI یا QA مرورگری نیست. هیچ انتشار Production خودکار از این workflow مجاز نیست.
+
+
+## ۲۶) مرجع canonical دیتابیس خبرنامه — ۲۰۲۷-۰۱-۰۱
+- `supabase/schema.sql` مرجع بازسازی/مرور ساختار است و باید با وضعیت نهایی migrationهای اعمال‌شده هم‌خوان باشد.
+- در ۱ ژانویه ۲۰۲۷ بخش خبرنامه این فایل اصلاح شد: تعریف subscribers/tokens، ستون unsubscribed_at، محدودیت token_hash، indexها، RLS/grants و policy نهایی INSERT-only در یک بلوک منسجم قرار گرفتند؛ قطعه SQL ناقص/درهم‌رفته حذف شد.
+- این تغییر فقط فایل مرجع Git است؛ هیچ DDL روی دیتابیس زنده اجرا نشد. ساختار live قبلاً از طریق Supabase introspection سالم تأیید شده است.
+- قبل از هر migration بعدی، schema.sql و migrationهای timestamped را کنار هم بررسی کن؛ هرگز schema snapshot را بدون parse/review دوباره روی دیتابیس Production اجرا نکن.
