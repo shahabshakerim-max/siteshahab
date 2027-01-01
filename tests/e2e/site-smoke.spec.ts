@@ -381,11 +381,10 @@ test("desktop navigation remains visible and submenu interactions work in both l
     await expect(firstGroup.locator(".nav-dropdown a").first()).toBeVisible();
 
     const secondGroup = nav.locator(".nav-group").nth(1);
-    await secondGroup.locator(".nav-group-toggle").focus();
-    await expect(secondGroup.locator(".nav-dropdown")).toBeVisible();
-    await expect(secondGroup.locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "false");
-    await secondGroup.locator(".nav-group-toggle").click();
+    await secondGroup.hover();
     await expect(secondGroup.locator(".nav-group-toggle")).toHaveAttribute("aria-expanded", "true");
+    await expect(secondGroup.locator(".nav-dropdown")).toBeVisible();
+    await secondGroup.locator(".nav-group-toggle").focus();
     await expect(secondGroup.locator(".nav-dropdown")).toBeVisible();
 
     await expect(page.locator(".language-switch")).toHaveAttribute("href", route === "/" ? "/en" : "/");
