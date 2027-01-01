@@ -1365,3 +1365,12 @@ ROI = بازده سرمایه‌گذاری
 - توکن HTML meta ارائه‌شده توسط مالک برای `https://siteshahab.vercel.app/` در metadata ریشه Next.js قرار داده شد؛ روش HTML file قبلی کنار گذاشته شد.
 - توکن در تگ `google-site-verification` باید در HTML صفحه اصلی Production دیده شود. تا بررسی خروجی Production و تأیید در Search Console، مالکیت verified اعلام نشود.
 
+
+
+## ممیزی SEO و canonical — ۲۰۲۷-۰۱-۰۱
+- ممیزی زنده چهار مسیر اصلی با پاسخ HTTP 200 انجام شد؛ هر چهار صفحه indexable هستند و هیچ مورد noindex یا تصویر فاقد alt در این چهار مسیر پیدا نشد.
+- دو مشکل medium مربوط به canonical در `/software` و `/news` بود؛ هر دو صفحه اکنون در metadata خود canonical خودارجاع دارند. ریشه سایت و `/hotel-management` از قبل canonical داشتند.
+- ممیزی چهار صفحه ۸ مورد کم‌اهمیت دیگر نشان داد: نبود structured data در هر چهار صفحه و طول title/description صفحه مدیریت هتلداری. این موارد در backlog باقی‌اند؛ فعلاً داده ساختاریافته اضافه نشده تا نوع schema متناسب با محتوای واقعی و قواعد Google انتخاب شود.
+- گزارش sitemap: ۲۴۵ URL، بدون truncation؛ در بازه داده برگشتی Search Console تعداد URLهای دارای impression برابر صفر بود. این شاخص معادل شمارش قطعی همه URLهای ایندکس‌شده نیست.
+- CI مربوط به commit اسناد قبلی `53146266779` با lint، build و Playwright موفق شد. تغییرات canonical جدید هنوز نیازمند CI و deployment مستقل‌اند.
+- این تغییرات فقط روی branch `mail` انجام می‌شوند؛ `main` و PR #34 دست‌نخورده می‌مانند.
