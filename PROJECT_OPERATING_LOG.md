@@ -733,3 +733,12 @@
 - CI جدید روی branch mail باید پس از این commit اجرا شود؛ اگر lockfile workflow commit جداگانه تولید کرد، نتیجه quality check باید با آخرین SHA نهایی دوباره بررسی شود.
 - منابع فنی بررسی‌شده: Supabase API keys و migration guidance؛ برای backend جدید ترجیح با secret key server-only است و legacy service_role صرفاً برای سازگاری موجود قابل قبول است. هیچ secret در مخزن یا چت قرار نگرفت.
 - ارسال خبرنامه همچنان خاموش است: دامنه فرستنده، Resend API key و کلید secret/service-role در Vercel موجود نیستند. هیچ ایمیلی ارسال نشده است.
+
+
+### 2027-01-01 — سخت‌سازی search_path توابع خبرنامه
+- ممیزی SQL زنده نشان داد هر دو تابع `confirm_newsletter_token` و `unsubscribe_newsletter_token` دارای `SECURITY DEFINER`، مجوز EXECUTE فقط برای service_role و RLS/grants محدود بودند؛ اما search_path شامل public بود.
+- migration `20270101070119_tighten_newsletter_function_search_path` روی Supabase Production با موفقیت اعمال شد و هر دو تابع به `search_path=pg_catalog, pg_temp` تغییر یافتند. تمام table refs در بدنه از قبل schema-qualified هستند.
+- تأیید پس از migration: migration در history ثبت شد؛ هر دو تابع همچنان anon_execute=false و authenticated_execute=false و service_role_execute=true؛ search_path جدید برای هر دو تأیید شد. Supabase security issues با severity warning/critical صفر بود؛ یک info finding درباره RLS-enabled/no-policy روی newsletter_tokens باقی است که عمدی است چون هیچ role عمومی مجوز جدول ندارد.
+- migration source در `supabase/migrations/20270101070119_tighten_newsletter_function_search_path.sql` ثبت و `supabase/schema.sql` نیز همگام شد. commitها: schema repair `090052058d6f9186652420b7d5be618ff1861752`، schema hardening `f7c93d8dad526cb479fb1c0b9da6484b21f30a22`، migration file `836350dc37873308452b7544062371ddde56f7b2`.
+- بررسی مستندات رسمی جاری Supabase نشان می‌دهد برای کد سرور باید secret key جدید (در صورت ایجاد) ترجیح داده شود؛ legacy service_role فقط برای سازگاری قابل استفاده است. هیچ کلید secret/service-role در Vercel موجود نیست؛ هیچ secret ایجاد/خوانده/منتقل نشد.
+- دیتابیس زنده ACTIVE_HEALTHY است؛ subscribers=0 و tokens=0؛ هیچ ایمیلی ارسال نشده است.
