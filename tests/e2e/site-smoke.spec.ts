@@ -431,16 +431,14 @@ test("homepage rotating software logos resolve to matching directory cards in bo
   for (const route of ["/", "/en"]) {
     await page.goto(route);
     const homepageLinks = page.locator("a.brand-marquee-item");
-    const hrefs = await homepageLinks.evaluateAll((links) => links
+    const hrefs = await homepageLinks.evaluateAll((links) => [...new Set(links
       .map((link) => (link as HTMLAnchorElement).getAttribute("href") ?? "")
-      .filter((href) => href.includes("/software#") || href.includes("/en/software#")));
+      .filter((href) => href.includes("/software#") || href.includes("/en/software#")))]);
     expect(hrefs.length).toBeGreaterThan(25);
     const directoryPath = route === "/" ? "/software" : "/en/software";
     await page.goto(directoryPath);
-    for (const href of hrefs) {
-      const id = href.split("#")[1];
-      await expect(page.locator("#" + id), "Missing directory target for " + href).toHaveCount(1);
-    }
+    const missingTargets = await page.evaluate((ids) => ids.filter((id) => document.querySelectorAll("#" + CSS.escape(id)).length !== 1), hrefs.map((href) => href.split("#")[1]));
+    expect(missingTargets, "Missing directory targets for " + route).toEqual([]);
     await expect(page.locator(route === "/" ? "#plugins" : "#integrations")).toHaveCount(1);
   }
   await page.goto("/");

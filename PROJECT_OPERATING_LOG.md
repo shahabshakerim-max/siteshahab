@@ -899,3 +899,10 @@
 - اصلاح روی شاخه `mail`: حرکت خودکار فقط با تایمر موجود `scrollLeft` انجام می‌شود؛ انیمیشن transform موازی CSS حذف شد. تعامل لمسی با pointerdown متوقف و با خروج pointer از viewport از سر گرفته می‌شود. drag دسکتاپ و توقف هنگام hover/focus حفظ شدند. هیچ تستی حذف یا ضعیف نشد.
 - فایل‌های تغییر‌یافته: `src/components/IndustryLogoMarquee.tsx`, `src/app/globals.css`, `PROJECT_CONTEXT.md`, `PROJECT_OPERATING_LOG.md`.
 - نتیجه Build/Playwright/Deploy برای commit اصلاحی در انتظار CI است؛ تا پایان آن، اصلاح تأییدشده یا Production اعلام نمی‌شود.
+
+
+### ۲۰۲۷-۰۱-۰۱ — رفع capture کلیک نوار لوگو و بهینه‌سازی آزمون
+- اجرای CI روی commit `01d9ade0c1a3e52467a75f644ac9856496bcca69): install، lint و build موفق؛ Playwright برابر ۱۱۰ passed، ۴ skipped و ۲ failed.
+- تحلیل لاگ: کلیک Power BI روی دسکتاپ به مقصد نرفت. علت محتمل و مستقیم در کد، گرفتن pointer capture روی خود viewport در هر pointerdown بود؛ این کار pointerup را از anchor به والد منتقل و چرخه click لینک را مختل می‌کرد. capture حذف شد تا کلیک معمولی به anchor برسد؛ drag با pointermove داخل viewport همچنان کار می‌کند. لمس نیز پس از pointerup حالت توقف را آزاد می‌کند.
+- آزمون ناوبری به‌جای تکرار بررسی یکسان anchorهای تکراری در دو کپی marquee، مقصدهای یکتا را در یک ارزیابی DOM بررسی می‌کند؛ تست واقعی کلیک Power BI همچنان با click عادی و بدون force حفظ شده است.
+- تغییرات روی branch mail هستند. CI کامل و Preview READY برای commit جدید لازم است؛ Production، main و PR #34 تغییری ندارند.
