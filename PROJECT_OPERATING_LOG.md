@@ -994,3 +994,11 @@
 - گزارش sitemap: ۲۴۵ URL، بدون truncation؛ در بازه داده برگشتی Search Console تعداد URLهای دارای impression برابر صفر بود. این شاخص معادل شمارش قطعی همه URLهای ایندکس‌شده نیست.
 - CI مربوط به commit اسناد قبلی `53146266779` با lint، build و Playwright موفق شد. تغییرات canonical جدید هنوز نیازمند CI و deployment مستقل‌اند.
 - این تغییرات فقط روی branch `mail` انجام می‌شوند؛ `main` و PR #34 دست‌نخورده می‌مانند.
+
+
+## ۲۰۲۷-۰۱-۰۱ — بهینه‌سازی متادیتای مدیریت هتلداری و تفکیک QA محیط‌ها
+- فایل `src/app/hotel-management/page.tsx`: عنوان SEO به «مدیریت هتلداری؛ ساختار واحدها و وظایف هتل | فرداچی» و description به متن کوتاه‌تر و دقیق‌تر درباره واحدهای هتل و کاربرد AI تغییر کرد؛ canonical خودارجاع حفظ شد.
+- Commit کد: `d0386e473a24c15e7ebc749855345981f7814fbb` روی branch `mail`.
+- Preview commit قبلی `fc8d29feb22adabf6c46f672568370f67262b8a1` در Vercel READY شد؛ HTML چهار مسیر اصلی در Preview پاسخ HTTP 200 و canonical خودارجاع داشت.
+- ممیزی GSC Wizard به آدرس Production متصل است؛ در گزارش جاری `/software` و `/news` همچنان canonical null ثبت شده‌اند. این نتیجه با HTML Preview یکی نیست و نباید به‌عنوان تأیید Production یا خطای نسخه آزمایشی تعبیر شود.
+- تغییر متادیتای جدید نیازمند CI کامل و Preview تازه است. هیچ Production deployment یا انتشار عمومی در این مرحله انجام نشد؛ branch `main` و PR #34 دست‌نخورده‌اند.
