@@ -974,3 +974,10 @@
 - فهرست حساب متصل GSC Wizard بررسی شد؛ property مربوط به `https://siteshahab.vercel.app/` در فهرست نیست. بنابراین هیچ گزارش، URL Inspection یا sitemap submission برای این سایت قابل اجرا/تأیید نیست.
 - فایل `src/app/sitemap.ts` در branch `mail` وجود دارد و مسیر sitemap در `src/app/robots.ts` به `https://siteshahab.vercel.app/sitemap.xml` اشاره می‌کند.
 - برای ادامه، مالک باید در Google Search Console مالکیت URL-prefix property برابر `https://siteshahab.vercel.app/` را verify کند؛ سپس property به GSC Wizard اضافه و sitemap ثبت شود. property نامرتبط موجود در اتصال نباید تغییر کند.
+
+
+## Google Search Console ownership verification — ۲۰۲۷-۰۱-۰۱
+- مالک محصول توکن HTML meta verification را برای URL-prefix `https://siteshahab.vercel.app/` ارائه کرد.
+- توکن از طریق `metadata.verification.google` در metadata ریشه Next.js تنظیم شد تا تگ `google-site-verification` در HTML صفحه اصلی قرار گیرد؛ روش HTML file استفاده نمی‌شود.
+- پس از deployment باید وجود تگ در HTML عمومی و سپس وضعیت Verification در Search Console بررسی شود. ثبت کد در branch یا Preview به‌تنهایی مالکیت Production را تأیید نمی‌کند.
+- Property نامرتبط Almas از GSC Wizard unregister شد؛ این اقدام Property اصلی Google Search Console را حذف نمی‌کند.
