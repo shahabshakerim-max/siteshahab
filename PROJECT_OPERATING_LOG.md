@@ -769,3 +769,11 @@
 - دسترسی مستقیم web ابزار به URL Preview به‌علت محدودیت شبکه ناموفق بود؛ Playwright CI روی desktop/mobile Chromium موفق است. QA دستی بصری بیرونی ادعا نمی‌شود.
 - Preview است و Production alias `siteshahab.vercel.app` تغییر نکرده؛ main و PR #34 بدون merge باقی ماندند؛ هزینه خارجی صفر.
 - این entry قبل از commit اسناد ثبت شده؛ پس از commit جدید، workflow کیفیت باید روی آخرین SHA دوباره بررسی شود.
+
+
+### 2027-01-01 — تأیید نهایی آخرین HEAD و Preview
+- پس از ثبت baseline قبلی، اسناد پروژه به commit `3aa119273e217a2137f062fa36858c44b78cd78c` رسیدند.
+- GitHub Actions run `53104745742` برای همین SHA با conclusion=success؛ npm ci، ESLint، Next build، Chromium install و Playwright E2E همگی success.
+- Vercel Preview `dpl_3geicmWMqrznYVSuUD5inyymXWwz` از همین SHA ایجاد شد؛ READY، alias `siteshahab-git-mail-shahabshakerim-7527.vercel.app`، aliasError=null، ۴۲۶ static pages. npm ci و audit صفر آسیب‌پذیری داشتند.
+- web.open روی URL deployment و alias به‌علت محدودیت دسترسی شبکه ابزار Internal Error داد؛ Playwright CI مرورگر Chromium دسکتاپ و موبایل را با موفقیت اجرا کرد. بازبینی بصری دستی بیرونی انجام‌شده تلقی نمی‌شود.
+- Production alias، main و PR #34 دست‌نخورده ماندند. هیچ ایمیلی ارسال نشد؛ feature خبرنامه تا زمان وجود sender domain و secret server-side خاموش باقی می‌ماند.
