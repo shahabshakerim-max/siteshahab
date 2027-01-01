@@ -742,3 +742,9 @@
 - migration source در `supabase/migrations/20270101070119_tighten_newsletter_function_search_path.sql` ثبت و `supabase/schema.sql` نیز همگام شد. commitها: schema repair `090052058d6f9186652420b7d5be618ff1861752`، schema hardening `f7c93d8dad526cb479fb1c0b9da6484b21f30a22`، migration file `836350dc37873308452b7544062371ddde56f7b2`.
 - بررسی مستندات رسمی جاری Supabase نشان می‌دهد برای کد سرور باید secret key جدید (در صورت ایجاد) ترجیح داده شود؛ legacy service_role فقط برای سازگاری قابل استفاده است. هیچ کلید secret/service-role در Vercel موجود نیست؛ هیچ secret ایجاد/خوانده/منتقل نشد.
 - دیتابیس زنده ACTIVE_HEALTHY است؛ subscribers=0 و tokens=0؛ هیچ ایمیلی ارسال نشده است.
+
+
+### 2027-01-01 — حذف اجرای تکراری CI
+- ممیزی Actions نشان داد `lockfile.yml` با هر push روی mail کل زنجیره audit/lint/build/Playwright را اجرا می‌کرد و `site-check.yml` نیز همان build و E2E را اجرا می‌کرد؛ pushهای پشت‌سرهم اسناد باعث چند اجرای موازی و cancellation می‌شدند.
+- `lockfile.yml` اصلاح شد تا فقط در تغییر `package.json` یا `package-lock.json` اجرا شود و صرفاً lockfile را تولید/commit کند؛ کنترل کیفیت کامل به `site-check.yml` واگذار شد. timeout آن از ۴۰ به ۱۰ دقیقه کاهش یافت. commit: `2b62475362bc4fb75c94bbb5224b7b3a3a5384ee`.
+- اجرای کیفیت نهایی باید روی آخرین HEAD پس از این اصلاح تأیید شود؛ runهای قدیمی که در اثر push جدید cancelled شده‌اند، شکست تست محسوب نمی‌شوند.
