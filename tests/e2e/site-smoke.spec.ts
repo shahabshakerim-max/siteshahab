@@ -446,6 +446,7 @@ test("Persian homepage Power BI logo opens its matching software card", async ({
   await page.goto("/");
   const link = page.locator("a.brand-marquee-item").filter({ hasText: "Power BI" }).first();
   await expect(link).toHaveAttribute("href", "/software#catalog-19");
+  await page.locator(".brand-marquee-window").focus();
   await link.click();
   await expect(page).toHaveURL((url) => url.pathname === "/software" && url.hash === "#catalog-19");
   await expect(page.locator("#catalog-19")).toBeVisible();
@@ -455,6 +456,7 @@ test("English homepage Power BI logo opens its matching software card", async ({
   await page.goto("/en");
   const link = page.locator("a.brand-marquee-item").filter({ hasText: "Power BI" }).first();
   await expect(link).toHaveAttribute("href", "/en/software#catalog-19");
+  await page.locator(".brand-marquee-window").focus();
   await link.click();
   await expect(page).toHaveURL((url) => url.pathname === "/en/software" && url.hash === "#catalog-19");
   await expect(page.locator("#catalog-19")).toBeVisible();
