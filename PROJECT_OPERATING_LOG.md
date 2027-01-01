@@ -647,3 +647,13 @@
 - تغییر فقط در `tests/e2e/site-smoke.spec.ts` روی branch `mail` با commit `d9423a8647de037e5f5a3805e38338e795b4c6ee` انجام شد. هنوز نتیجه CI، deployment و alias این commit تأیید نشده‌اند.
 - double opt-in و unsubscribe خبرنامه در این مرحله تغییر نکردند؛ به‌علت نبود تنظیمات ایمیل و نبود چرخه ارسال امن، درخواست‌ها همچنان pending هستند. هیچ ایمیل یا پیام آزمایشی ارسال نشد.
 - `main` و PR #34 دست‌نخورده‌اند؛ هزینه خارجی صفر.
+
+
+### 2027-01-01 — اصلاح و انتشار منوی واکنش‌گرا
+- در `src/components/Header.tsx` به‌روزرسانی state زیرمنو به الگوی تابعی React تغییر کرد: `setActive(current => current === i ? -1 : i)` تا state قدیمی closure در تغییر گروه‌ها دخالت نکند. commit: `643d60cf77ae251c48b940f1b3ea79d2b8f0debc`.
+- تست `tests/e2e/site-smoke.spec.ts` بازنویسی شد: پنج زیرمنو در فارسی و انگلیسی، در عرض‌های ۳۹۰ و ۷۶۸ پیکسل، هرکدام پس از بارگذاری مجدد route؛ کنترل aria-expanded، نمایش dropdown، لینک زبان و بستن drawer با Escape. commit: `8ae02233c81af5ccf65dfee66903dfcf329f42ef`.
+- GitHub Actions: run `53090311832` برای commit اصلاح منو و run `53090314149` برای آخرین commit تست، هر دو success. آخرین branch HEAD هنگام deploy برابر `8ae02233c81af5ccf65dfee66903dfcf329f42ef` بود.
+- Vercel deployment `dpl_HDMjkExRWQRAVv81JW57mh15mK5x`، target=production، source branch `mail` و SHA فوق، state=READY؛ build log شامل `Build Completed` و `Deployment completed`؛ alias `siteshahab.vercel.app` تأیید و `aliasError=null`.
+- محدوده QA: Playwright CI موفق؛ آزمون responsive فعلی viewportهای ۳۹۰ و ۷۶۸ را پوشش می‌دهد. دسکتاپ ۱۰۲۴ در این آزمون پوشش ندارد و بازدید بصری مستقل دامنه زنده انجام‌شده ادعا نمی‌شود.
+- هشدار peer dependency ESLint 10 در برابر peer range پلاگین import هنگام نصب دیده شد؛ build با موفقیت پایان یافت. به‌عنوان کار نگهداری ثبت شود.
+- فقط branch `mail` تغییر کرد؛ `main` دست‌نخورده و PR #34 merge نشده؛ هزینه خارجی صفر؛ این deployment به معنی لانچ عمومی رسمی نیست.
